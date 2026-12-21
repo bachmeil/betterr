@@ -19,6 +19,21 @@ lm:
 base:
 	ldmd2 -i testbase.d -of=base.exe $(LINK)
 
+rcall:
+	ldmd2 -i testrcall.d -of=rcall.exe $(LINK)
+
+newvars:
+	ldmd2 -i testnewvars.d -of=newvars.exe -I$(REPO) $(LINK)
+
+genbase:
+	ldmd2 -i testgenbase.d -of=genbase.exe -I$(REPO) $(LINK)
+
+dfunc:
+	ldmd2 -i testdfunc.d -of=dfunc.exe -I$(REPO) $(LINK)
+
+pkgdata:
+	ldmd2 -i testpkgdata.d -of=pkgdata.exe -I$(REPO) $(LINK)
+
 matrix:
 	ldmd2 -i testmatrix.d -of=matrix.exe $(LINK)
 

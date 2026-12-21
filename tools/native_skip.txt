@@ -1,0 +1,49 @@
+# R function names that already have native D implementations in
+# betterr/baser.d. tools/genbase.py skips these when generating the
+# base/ wrapper tree, so the generated wrappers never clash with the
+# fast native paths. Derived from baser.d (mixins + native defs);
+# update this file when baser.d gains or loses native functions.
+# Notes:
+#   logb   - baser.d maps D logb() onto R log(); R name "log" is skipped.
+#   summary - baser.d defines List summary(Vector); skipped to avoid
+#             ambiguity when both modules are imported.
+#   fastQuantile/fastestQuantile/boolString are D-side helpers in
+#   baser.d, not R exports, so they are not listed here.
+abs
+sqrt
+ceiling
+floor
+trunc
+round
+signif
+sum
+cosh
+sinh
+tanh
+acosh
+asinh
+atanh
+cumsum
+cumprod
+cummax
+cummin
+log
+log10
+log2
+log1p
+exp
+expm1
+prod
+range
+rank
+rev
+sort
+summary
+mean
+median
+max
+min
+sd
+var
+quantile
+seq
