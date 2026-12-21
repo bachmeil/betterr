@@ -183,13 +183,399 @@ Vector NAME(double[] arr, string opt="OPTIONS") {
 `.replace("RNAME", rname).replace("NAME", name).replace("OPTIONS", _default);
 }
 
-mixin(function0("abs"));
-mixin(function0("sqrt"));
-mixin(function0("ceiling"));
-mixin(function0("floor"));
-mixin(function0("trunc"));
-mixin(function4("round", "round", "digits = 0"));
-mixin(function4("signif", "signif", "digits = 6"));
+/* ==========================================================================
+ * Native D versions of abs, sqrt, ceiling, floor, trunc, round and signif.
+ *
+ * The mixin-generated versions of these functions built an R expression and
+ * evaluated it with evalR on every call. The versions below compute in D:
+ *
+ * - The scalar overloads call the D standard library (std.math) and the C
+ *   math library (core.stdc.math).
+ * - The Vector and double[] overloads loop over the elements in D and only
+ *   allocate the result vector on the R side, instead of parsing and
+ *   evaluating an R expression. Note that Vector's constructor still
+ *   allocates by evaluating "double(n)" in R, so one small evalR remains
+ *   per call; allocating through the R API (Rf_allocVector) instead would
+ *   remove it and is a possible follow-up.
+ * - round and signif are ports of R's own compiled routines fround and fprec
+ *   (src/nmath/fround.c and src/nmath/fprec.c in the R sources), so they
+ *   reproduce R's results, including round-half-to-even. The C library
+ *   functions they rely on (log10, logb, nearbyint, ...) are called through
+ *   core.stdc.math, i.e. the same library R itself uses; std.math.log10 is
+ *   a pure D implementation and can differ by 1 ulp.
+ *
+ * Missing values follow R's dispatchers in src/main/arithmetic.c. sqrt,
+ * ceiling, floor and trunc go through R's math1 dispatcher: when the result
+ * is NaN and the input was NaN the incoming value is kept unchanged, which
+ * preserves R's NA_real_. abs follows R's do_abs, a plain fabs() loop with
+ * no NaN handling. For round and signif (R's math2), an NA input gives NA
+ * and any other NaN input gives NaN. Unlike R, no "NaNs produced" warning
+ * is issued (e.g. for sqrt of a negative number).
+ *
+ * The int and long overloads preserve the behavior of the mixin versions,
+ * which sent the value to R and coerced the result back with Rf_asInteger:
+ * truncation toward zero, and NA_integer_ (int.min) for NaN or results
+ * outside the 32-bit integer range (see asIntegerR). This keeps the old
+ * quirks, e.g. sqrt(5) == 2 and long arguments whose result falls outside
+ * the int range give int.min.
+ * ========================================================================== */
+
+static import std.math;
+
+/* R's NA_real_ is a NaN whose low 32 bits hold 1954 (0x7A2); R's ISNA macro
+ * tests exactly this (R_NaN_is_R_NA in src/main/arithmetic.c). */
+private bool isNA(double x) {
+  if (!std.math.isNaN(x)) return false;
+  ulong bits = *cast(ulong*) &x;
+  version (LittleEndian) {
+    return (bits & 0xFFFF_FFFF) == 1954;
+  } else {
+    return (bits >> 32) == 1954;
+  }
+}
+
+/* The canonical NA_real_ bit pattern R produces (R_ValueOfNA in
+ * src/main/arithmetic.c): high word 0x7ff00000, low word 1954. */
+private double naReal() {
+  double na = void;
+  *cast(ulong*) &na = 0x7FF0_0000_0000_07A2;
+  return na;
+}
+
+/* Port of R's IntegerFromReal (src/main/coerce.c), which is what Rf_asInteger
+ * does with a double: NaN and values outside the 32-bit integer range give
+ * NA_INTEGER (int.min); anything else is truncated toward zero. */
+private int asIntegerR(double x) {
+  if (std.math.isNaN(x) || x >= 2147483648.0 || x <= -2147483648.0) {
+    return int.min;
+  }
+  return cast(int) x;
+}
+
+/* R's math1 dispatcher (src/main/arithmetic.c): when f(x) is NaN and x was
+ * NaN, the incoming value is kept as-is so that NA_real_ survives. */
+private double preserveNaN(double x, double y) {
+  return (std.math.isNaN(y) && std.math.isNaN(x)) ? x : y;
+}
+
+/* Port of R's R_pow_di (src/main/arithmetic.c): x^n for integer n by
+ * exponentiation by squaring. fround and fprec use this instead of pow(),
+ * and the results can differ by 1 ulp. */
+private double rPowDi(double x, int n) {
+  import core.stdc.math : pow;
+  if (std.math.isNaN(x)) return x;
+  double xn = 1.0;
+  if (n != 0) {
+    if (!std.math.isFinite(x)) return pow(x, cast(double) n);
+    bool neg = n < 0;
+    if (neg) n = -n;
+    for (;;) {
+      if (n & 1) xn *= x;
+      n >>= 1;
+      if (n) x *= x; else break;
+    }
+    if (neg) xn = 1.0 / xn;
+  }
+  return xn;
+}
+
+/* Port of R's fround (src/nmath/fround.c), the compiled routine behind
+ * round(): x rounded to `digits` decimal digits, rounding half to even. */
+private double froundR(double x, double digits) {
+  import core.stdc.math : floor, ceil, nearbyint, logb;
+  enum MAX_DIGITS = 308 + 15; // DBL_MAX_10_EXP + DBL_DIG
+  enum max10e = 308;         // DBL_MAX_10_EXP
+  enum DBL_DIG = 15;
+
+  if (std.math.isNaN(x) || std.math.isNaN(digits)) return x + digits;
+  if (!std.math.isFinite(x)) return x;
+
+  if (digits > MAX_DIGITS || x == 0.0) {
+    return x;
+  } else if (digits < -max10e) { // includes -Inf
+    return 0.0;
+  } else if (digits == 0.0) {   // common case
+    return nearbyint(x);
+  }
+
+  int dig = cast(int) floor(digits + 0.5);
+  double sgn = 1.0;
+  if (x < 0.0) {
+    sgn = -1.0;
+    x = -x;
+  } // now x > 0
+  double l10x = M_LOG10_2 * (0.5 + logb(x)); // ~= log10(x), but cheaper
+  if (l10x + dig > DBL_DIG) {
+    // rounding to so many digits that no rounding is needed
+    return sgn * x;
+  } else {
+    double pow10, x10, i10, xd, xu; // xd/xu: x rounded down/up
+    if (dig <= max10e) { // 10^dig and x * 10^dig do not overflow
+      pow10 = rPowDi(10.0, dig);
+      x10 = x * pow10;
+      i10 = floor(x10);
+      xd = i10 / pow10;
+      xu = ceil(x10) / pow10;
+    } else { // |x| << 1, around 1e-305
+      int e10 = dig - max10e; // > 0
+      double p10 = rPowDi(10.0, e10);
+      pow10 = rPowDi(10.0, max10e);
+      x10 = (x * pow10) * p10;
+      i10 = floor(x10);
+      xd = i10 / pow10 / p10;
+      xu = ceil(x10) / pow10 / p10;
+    }
+    double du = xu - x;
+    double dd = x - xd;
+    // Round half to even: when x lies exactly halfway between xd and xu,
+    // round up only when i10 is odd, so the retained digit becomes even.
+    return sgn * ((du < dd || (i10 % 2.0 == 1.0 && du == dd)) ? xu : xd);
+  }
+}
+
+/* Port of R's fprec (src/nmath/fprec.c), the compiled routine behind
+ * signif(): x rounded to `digits` significant decimal digits. */
+private double fprecR(double x, double digits) {
+  import core.stdc.math : floor, nearbyint, log10, round, fabs;
+  enum MAX_DIGITS = 22;
+  enum max10e = 308; // DBL_MAX_10_EXP
+
+  if (std.math.isNaN(x) || std.math.isNaN(digits)) return x + digits;
+  if (!std.math.isFinite(x)) return x;
+  if (!std.math.isFinite(digits)) {
+    if (digits > 0.0) return x;
+    else digits = 1.0;
+  }
+  if (x == 0.0) return x;
+
+  // C casts round(digits) to int; out-of-range values are undefined there
+  // and produce INT_MIN on x86, which is then clamped to 1 below. R relies
+  // on this (signif(123.456, 1e10) == 100), so reproduce it deliberately.
+  double rd = round(digits);
+  int dig = (rd >= 2147483648.0 || rd < -2147483648.0) ? int.min : cast(int) rd;
+  if (dig > MAX_DIGITS) {
+    return x;
+  } else if (dig < 1) {
+    dig = 1;
+  }
+
+  double sgn = 1.0;
+  if (x < 0.0) {
+    sgn = -sgn;
+    x = -x;
+  }
+  double l10 = log10(x);
+  int e10 = dig - 1 - cast(int) floor(l10);
+  if (fabs(l10) < max10e - 2) {
+    double p10 = 1.0;
+    if (e10 > max10e) { // numbers less than 10^(dig-1) * 1e-308
+      p10 = rPowDi(10.0, e10 - max10e);
+      e10 = max10e;
+    }
+    double pow10;
+    if (e10 > 0) { // try to keep pow10 >= 1 so it is exactly representable
+      pow10 = rPowDi(10.0, e10);
+      return sgn * (nearbyint((x * pow10) * p10) / pow10) / p10;
+    } else {
+      pow10 = rPowDi(10.0, -e10);
+      return sgn * (nearbyint(x / pow10) * pow10);
+    }
+  } else { // large or small
+    bool doRound = log10(double.max) - l10 >= rPowDi(10.0, -dig);
+    int e2 = dig + (e10 > 0 ? 1 : -1) * MAX_DIGITS;
+    double p10 = rPowDi(10.0, e2);
+    double P10 = rPowDi(10.0, e10 - e2);
+    x *= p10;
+    x *= P10; // p10 * P10 == 10^e10
+    if (doRound) x += 0.5;
+    x = floor(x) / p10;
+    return sgn * x / P10;
+  }
+}
+
+/* R's math2 dispatcher (src/main/arithmetic.c) as applied to round and
+ * signif: an NA in either argument gives NA, any other NaN gives NaN, and
+ * the routine is applied to everything else. */
+private double roundR(double x, double dig) {
+  if (isNA(x) || isNA(dig)) return naReal();
+  if (std.math.isNaN(x) || std.math.isNaN(dig)) return double.nan;
+  return froundR(x, dig);
+}
+
+private double signifR(double x, double dig) {
+  if (isNA(x) || isNA(dig)) return naReal();
+  if (std.math.isNaN(x) || std.math.isNaN(dig)) return double.nan;
+  return fprecR(x, dig);
+}
+
+/* Applies an element-wise function in D, allocating only the result vector
+ * on the R side. f is an alias so the call can be inlined and vectorized. */
+private Vector mapNative(alias f)(Vector v) {
+  auto result = Vector(v.rows);
+  foreach (i; 0..v.rows) {
+    result.ptr[i] = f(v.ptr[i]);
+  }
+  return result;
+}
+
+private Vector mapNative(alias f)(double[] arr) {
+  auto result = Vector(cast(long) arr.length);
+  foreach (i, x; arr) {
+    result.ptr[i] = f(x);
+  }
+  return result;
+}
+
+private Vector roundVec(double[] src, double dig) {
+  auto result = Vector(cast(long) src.length);
+  foreach (i, x; src) {
+    result.ptr[i] = roundR(x, dig);
+  }
+  return result;
+}
+
+private Vector signifVec(double[] src, double dig) {
+  auto result = Vector(cast(long) src.length);
+  foreach (i, x; src) {
+    result.ptr[i] = signifR(x, dig);
+  }
+  return result;
+}
+
+/* Reads the value of the digits argument from an option string such as
+ * "digits=3" or "digits = 0". Returns false when the string has no numeric
+ * digits argument, in which case the caller falls back to evaluating the
+ * string in R, exactly as the mixin-generated versions did. */
+private bool parseDigits(string opt, out double dig) {
+  import std.string : indexOf, strip;
+  import std.conv : parse, ConvException;
+  auto s = opt.strip;
+  auto pos = s.indexOf("digits");
+  if (pos < 0) return false;
+  s = s[pos + 6 .. $].strip; // skip past "digits"
+  if (s.length == 0 || s[0] != '=') return false;
+  s = s[1 .. $].strip;
+  if (s.length == 0) return false;
+  try {
+    dig = parse!double(s);
+    return true;
+  } catch (ConvException) {
+    return false;
+  }
+}
+
+/* Scalar cores for the one-argument functions.
+ *
+ * abs follows R's do_abs (src/main/arithmetic.c), which is a plain fabs()
+ * loop over the elements: no NaN handling at all, so the sign bit is cleared
+ * and the payload of an NA or NaN is kept.
+ *
+ * sqrt, ceiling, floor and trunc go through R's math1 dispatcher (see
+ * preserveNaN). sqrt uses the C library rather than std.math.sqrt because
+ * the two can produce NaNs with different bit patterns for negative inputs;
+ * the C library is what R uses. R additionally wraps sqrt in Rsqrt, which
+ * returns perfect squares up to 11*11 exactly and passes -0. through;
+ * both are guaranteed already by IEEE correct rounding of sqrt. */
+private double absD(double x)     { return std.math.fabs(x); }
+private double sqrtD(double x)    {
+  import core.stdc.math : sqrt;
+  return preserveNaN(x, sqrt(x));
+}
+private double ceilingD(double x) { return preserveNaN(x, std.math.ceil(x)); }
+private double floorD(double x)   { return preserveNaN(x, std.math.floor(x)); }
+private double truncD(double x)   { return preserveNaN(x, std.math.trunc(x)); }
+
+double abs(double x) { return absD(x); }
+int abs(int x) { return asIntegerR(absD(cast(double) x)); }
+long abs(long x) { return cast(long) asIntegerR(absD(cast(double) x)); }
+Vector abs(Vector v) { return mapNative!absD(v); }
+Vector abs(double[] arr) { return mapNative!absD(arr); }
+
+double sqrt(double x) { return sqrtD(x); }
+int sqrt(int x) { return asIntegerR(sqrtD(cast(double) x)); }
+long sqrt(long x) { return cast(long) asIntegerR(sqrtD(cast(double) x)); }
+Vector sqrt(Vector v) { return mapNative!sqrtD(v); }
+Vector sqrt(double[] arr) { return mapNative!sqrtD(arr); }
+
+double ceiling(double x) { return ceilingD(x); }
+int ceiling(int x) { return asIntegerR(ceilingD(cast(double) x)); }
+long ceiling(long x) { return cast(long) asIntegerR(ceilingD(cast(double) x)); }
+Vector ceiling(Vector v) { return mapNative!ceilingD(v); }
+Vector ceiling(double[] arr) { return mapNative!ceilingD(arr); }
+
+double floor(double x) { return floorD(x); }
+int floor(int x) { return asIntegerR(floorD(cast(double) x)); }
+long floor(long x) { return cast(long) asIntegerR(floorD(cast(double) x)); }
+Vector floor(Vector v) { return mapNative!floorD(v); }
+Vector floor(double[] arr) { return mapNative!floorD(arr); }
+
+double trunc(double x) { return truncD(x); }
+int trunc(int x) { return asIntegerR(truncD(cast(double) x)); }
+long trunc(long x) { return cast(long) asIntegerR(truncD(cast(double) x)); }
+Vector trunc(Vector v) { return mapNative!truncD(v); }
+Vector trunc(double[] arr) { return mapNative!truncD(arr); }
+
+/* Typed overloads: the number of digits is a plain integer. */
+double round(double x, int digits) { return roundR(x, cast(double) digits); }
+Vector round(Vector v, int digits) { return roundVec(v.ptr[0..v.rows], cast(double) digits); }
+Vector round(double[] arr, int digits) { return roundVec(arr, cast(double) digits); }
+
+double signif(double x, int digits) { return signifR(x, cast(double) digits); }
+Vector signif(Vector v, int digits) { return signifVec(v.ptr[0..v.rows], cast(double) digits); }
+Vector signif(double[] arr, int digits) { return signifVec(arr, cast(double) digits); }
+
+/* Overloads taking the option string, as the mixin-generated versions did.
+ * When the string contains a numeric digits argument it is parsed and the
+ * computation happens in D; anything else is evaluated in R, as before. */
+double round(double x, string opt = "digits = 0") {
+  double dig;
+  if (parseDigits(opt, dig)) return roundR(x, dig);
+  return evalR("round(" ~ x.to!string ~ ", " ~ opt ~ ")").scalar!double;
+}
+
+double round(long x, string opt = "digits = 0") {
+  double dig;
+  if (parseDigits(opt, dig)) return roundR(cast(double) x, dig);
+  return evalR("round(" ~ x.to!string ~ ", " ~ opt ~ ")").scalar!double;
+}
+
+Vector round(Vector v, string opt = "digits = 0") {
+  double dig;
+  if (parseDigits(opt, dig)) return roundVec(v.ptr[0..v.rows], dig);
+  return Vector("round(" ~ v.name ~ ", " ~ opt ~ ")");
+}
+
+Vector round(double[] arr, string opt = "digits = 0") {
+  double dig;
+  if (parseDigits(opt, dig)) return roundVec(arr, dig);
+  auto v = Vector(arr);
+  return Vector("round(" ~ v.name ~ ", " ~ opt ~ ")");
+}
+
+double signif(double x, string opt = "digits = 6") {
+  double dig;
+  if (parseDigits(opt, dig)) return signifR(x, dig);
+  return evalR("signif(" ~ x.to!string ~ ", " ~ opt ~ ")").scalar!double;
+}
+
+double signif(long x, string opt = "digits = 6") {
+  double dig;
+  if (parseDigits(opt, dig)) return signifR(cast(double) x, dig);
+  return evalR("signif(" ~ x.to!string ~ ", " ~ opt ~ ")").scalar!double;
+}
+
+Vector signif(Vector v, string opt = "digits = 6") {
+  double dig;
+  if (parseDigits(opt, dig)) return signifVec(v.ptr[0..v.rows], dig);
+  return Vector("signif(" ~ v.name ~ ", " ~ opt ~ ")");
+}
+
+Vector signif(double[] arr, string opt = "digits = 6") {
+  double dig;
+  if (parseDigits(opt, dig)) return signifVec(arr, dig);
+  auto v = Vector(arr);
+  return Vector("signif(" ~ v.name ~ ", " ~ opt ~ ")");
+}
 
 /* removeNA: set to true to remove NA values before computing */
 mixin(function1("sum"));
