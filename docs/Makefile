@@ -34,3 +34,4 @@ doc:
 	pandoc -s numerical.md -o numerical.html --template=template.html
 	pandoc -s gslrng.md -o gslrng.html --template=template.html
 	pandoc -s importc.md -o importc.html --template=template.html
+	pandoc -s obsolete.md -o obsolete.html --template=template.html

@@ -268,6 +268,7 @@ extern(C) {
 
 # Thoughts
 
+- [Why keep working on betterr in the age of LLMs?](obsolete.html)
 - [Efficiency](efficiency.html)
 - [Scaling to Zero](scaling.html)
 - [Some Ways To Improve This Project](improve.html)
