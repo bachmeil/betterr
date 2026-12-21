@@ -105,6 +105,10 @@ You might expect this to be slow. After all, you're running interpreted R code, 
 
 # Project Updates
 
+December 21, 2026: I just pushed a bunch of changes. The biggest is that there are now wrappers for every function in base R, and you can generate wrappers for any R package as long as it's installed. There's a generic function to call any R function with any set of arguments. You can pass functions easily from D to R. And some additional base functions now have native versions that should match R's output.
+
+The current AI-assisted coding change might have you thinking this project is obsolete. I disagree. At some point, I'll get around to writing up my thoughts (and I won't be using AI to do the writing). 
+
 August 18, 2026: I haven't pushed any new work to the repo in quite a while, but there have been changes. The biggest is that I've been porting GSL to D. It's true that I broke out some parts of GSL that could be compiled with ImportC. It works (there's an example) for what that's worth. One limitation is that it isn't going to compile on Windows. Another is that it would be painful to convert any additional GSL functionality. This led me to start porting GSL to 100% D code. Once I wrote my skill file, local AI models and cheap cloud AI providers did a good enough job on the first pass that it removed a lot of the pain from the process, allowing me to focus on the edge cases.
 
 Random number generation from all provided distributions, including the multivariate distributions, is working. Big chunks of the matrix, vector, linear algebra, and special functions libraries are working.
