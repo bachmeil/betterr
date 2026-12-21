@@ -16,36 +16,62 @@
 <div id="TOC">
 <h1>Contents</h1>
 <ul>
-<li><a href="#r-api">R API</a>
+<li><a href="#r-api" id="toc-r-api">R API</a>
 <ul>
-<li><a href="#constants">Constants</a></li>
-<li><a href="#probability-distributions">Probability distributions</a></li>
-<li><a href="#special-functions">Special functions</a></li>
-<li><a href="#a-few-others">A few others</a></li>
-<li><a href="#working-with-robj">Working with Robj</a>
+<li><a href="#constants" id="toc-constants">Constants</a></li>
+<li><a href="#probability-distributions"
+id="toc-probability-distributions">Probability distributions</a></li>
+<li><a href="#special-functions" id="toc-special-functions">Special
+functions</a></li>
+<li><a href="#a-few-others" id="toc-a-few-others">A few others</a></li>
+<li><a href="#working-with-robj" id="toc-working-with-robj">Working with
+Robj</a>
 <ul>
-<li><a href="#basics">Basics</a></li>
-<li><a href="#protecting-objects-from-the-r-garbage-collector">Protecting objects from the R garbage collector</a></li>
-<li><a href="#copying-an-object">Copying an object</a></li>
-<li><a href="#scalar-conversions">Scalar conversions</a></li>
-<li><a href="#getting-and-setting-attributes-on-r-objects">Getting and setting attributes on R objects</a></li>
-<li><a href="#creating-a-string-inside-r">Creating a string inside R</a></li>
-<li><a href="#create-an-r-object-that-represents-a-particular-symbol">Create an R object that represents a particular symbol</a></li>
-<li><a href="#working-with-s4-slots">Working with S4 slots</a></li>
-<li><a href="#special-values">Special values</a></li>
-<li><a href="#pointers-to-the-array-holding-data-inside-an-robj">Pointers to the array holding data inside an Robj</a></li>
-<li><a href="#get-the-length-of-an-r-object-and-the-number-of-rows-or-columns-of-a-matrix">Get the length of an R object and the number of rows or columns of a matrix</a></li>
-<li><a href="#convert-d-data-structures-to-robj-and-vice-versa">Convert D data structures to Robj and vice versa</a></li>
-<li><a href="#place-objects-into-r">Place objects into R</a></li>
-<li><a href="#evaluating-r-code">Evaluating R code</a></li>
+<li><a href="#basics" id="toc-basics">Basics</a></li>
+<li><a href="#protecting-objects-from-the-r-garbage-collector"
+id="toc-protecting-objects-from-the-r-garbage-collector">Protecting
+objects from the R garbage collector</a></li>
+<li><a href="#copying-an-object" id="toc-copying-an-object">Copying an
+object</a></li>
+<li><a href="#scalar-conversions" id="toc-scalar-conversions">Scalar
+conversions</a></li>
+<li><a href="#getting-and-setting-attributes-on-r-objects"
+id="toc-getting-and-setting-attributes-on-r-objects">Getting and setting
+attributes on R objects</a></li>
+<li><a href="#creating-a-string-inside-r"
+id="toc-creating-a-string-inside-r">Creating a string inside R</a></li>
+<li><a href="#create-an-r-object-that-represents-a-particular-symbol"
+id="toc-create-an-r-object-that-represents-a-particular-symbol">Create
+an R object that represents a particular symbol</a></li>
+<li><a href="#working-with-s4-slots"
+id="toc-working-with-s4-slots">Working with S4 slots</a></li>
+<li><a href="#special-values" id="toc-special-values">Special
+values</a></li>
+<li><a href="#pointers-to-the-array-holding-data-inside-an-robj"
+id="toc-pointers-to-the-array-holding-data-inside-an-robj">Pointers to
+the array holding data inside an Robj</a></li>
+<li><a
+href="#get-the-length-of-an-r-object-and-the-number-of-rows-or-columns-of-a-matrix"
+id="toc-get-the-length-of-an-r-object-and-the-number-of-rows-or-columns-of-a-matrix">Get
+the length of an R object and the number of rows or columns of a
+matrix</a></li>
+<li><a href="#convert-d-data-structures-to-robj-and-vice-versa"
+id="toc-convert-d-data-structures-to-robj-and-vice-versa">Convert D data
+structures to Robj and vice versa</a></li>
+<li><a href="#place-objects-into-r" id="toc-place-objects-into-r">Place
+objects into R</a></li>
+<li><a href="#evaluating-r-code" id="toc-evaluating-r-code">Evaluating R
+code</a></li>
 </ul></li>
 </ul></li>
 </ul>
 </div>
 <h1 id="r-api">R API</h1>
-<p>There are some useful bits pulled from the R API. They are imported as part of the betterr.r module.</p>
+<p>There are some useful bits pulled from the R API. They are imported
+as part of the betterr.r module.</p>
 <h2 id="constants">Constants</h2>
-<p>Documentation is <a href="https://rstudio.github.io/r-manuals/r-exts/The-R-API.html#mathematical-constants">here</a>.</p>
+<p>Documentation is <a
+href="https://rstudio.github.io/r-manuals/r-exts/The-R-API.html#mathematical-constants">here</a>.</p>
 <pre><code>immutable double M_E
 immutable double M_LOG2E
 immutable double M_LOG10E
@@ -70,7 +96,9 @@ immutable double M_LN_SQRT_PI
 immutable double M_LN_SQRT_2PI
 immutable double M_LN_SQRT_PId2</code></pre>
 <h2 id="probability-distributions">Probability distributions</h2>
-<p>These are C functions, but they work in most cases similar to the R versions. Documentation is <a href="https://rstudio.github.io/r-manuals/r-exts/The-R-API.html#distribution-functions">here</a>.</p>
+<p>These are C functions, but they work in most cases similar to the R
+versions. Documentation is <a
+href="https://rstudio.github.io/r-manuals/r-exts/The-R-API.html#distribution-functions">here</a>.</p>
 <pre><code>/** Same arguments as the R functions */ 
 double dnorm4(double x, double mu, double sigma, int give_log);
 double pnorm(double x, double mu, double sigma, int lower_tail, int log_p);
@@ -174,7 +202,9 @@ double qlogis(double p, double location, double scale, int lower_tail, int log_p
 double ptukey(double q, double nranges, double nmeans, double df, int lower_tail, int log_p);
 double qtukey(double p, double nranges, double nmeans, double df, int lower_tail, int log_p);</code></pre>
 <h2 id="special-functions">Special functions</h2>
-<p>The documentation for these functions <a href="https://rstudio.github.io/r-manuals/r-exts/The-R-API.html#mathematical-functions">can be found here</a>.</p>
+<p>The documentation for these functions <a
+href="https://rstudio.github.io/r-manuals/r-exts/The-R-API.html#mathematical-functions">can
+be found here</a>.</p>
 <pre><code>double gammafn(double);
 double lgammafn(double);
 double lgammafn_sign(double, int *);
@@ -218,7 +248,9 @@ double fround(double x, double digits);
 /** Truncate towards zero */
 double ftrunc(double x);</code></pre>
 <h2 id="working-with-robj">Working with Robj</h2>
-<p>The struct that holds all R data is called <code>Robj</code>, for “R object”. If you want low-level access for performance reasons, you may want some helper functions for working with Robj structs.</p>
+<p>The struct that holds all R data is called <code>Robj</code>, for “R
+object”. If you want low-level access for performance reasons, you may
+want some helper functions for working with Robj structs.</p>
 <h3 id="basics">Basics</h3>
 <pre><code>void Rf_PrintValue(Robj x);
 int Rf_isArray(Robj x);
@@ -232,11 +264,14 @@ int Rf_isNumeric(Robj x);
 int Rf_isReal(Robj x);
 int Rf_isVector(Robj x);
 int Rf_isVectorList(Robj x);</code></pre>
-<h3 id="protecting-objects-from-the-r-garbage-collector">Protecting objects from the R garbage collector</h3>
+<h3 id="protecting-objects-from-the-r-garbage-collector">Protecting
+objects from the R garbage collector</h3>
 <ul>
 <li><code>Robj Rf_protect(Robj x)</code></li>
-<li><code>Robj Rf_unprotect(int n)</code>: Unprotect the n most recent protected objects.</li>
-<li><code>Robj Rf_unprotect_ptr(Robj x)</code>: Unprotect a specific object.</li>
+<li><code>Robj Rf_unprotect(int n)</code>: Unprotect the n most recent
+protected objects.</li>
+<li><code>Robj Rf_unprotect_ptr(Robj x)</code>: Unprotect a specific
+object.</li>
 </ul>
 <h3 id="copying-an-object">Copying an object</h3>
 <ul>
@@ -261,17 +296,20 @@ int scalar(T: int)(string name)
 long scalar(T: long)(string name)
 ulong scalar(T: ulong)(string name)
 string scalar(T: string)(string name)</code></pre>
-<h3 id="getting-and-setting-attributes-on-r-objects">Getting and setting attributes on R objects</h3>
+<h3 id="getting-and-setting-attributes-on-r-objects">Getting and setting
+attributes on R objects</h3>
 <pre><code>Robj Rf_getAttrib(Robj x, Robj attr);
 Robj Rf_setAttrib(Robj x, Robj attr, Robj val);</code></pre>
 <h3 id="creating-a-string-inside-r">Creating a string inside R</h3>
 <ul>
 <li><code>Robj Rf_mkString(const char * str)</code></li>
 </ul>
-<h3 id="create-an-r-object-that-represents-a-particular-symbol">Create an R object that represents a particular symbol</h3>
+<h3 id="create-an-r-object-that-represents-a-particular-symbol">Create
+an R object that represents a particular symbol</h3>
 <ul>
 <li><code>Robj Rf_install(const char * sym)</code></li>
-<li><code>Robj RSymbol(string sym)</code>: Easier than <code>Rf_install</code> because you can pass a string.</li>
+<li><code>Robj RSymbol(string sym)</code>: Easier than
+<code>Rf_install</code> because you can pass a string.</li>
 </ul>
 <h3 id="working-with-s4-slots">Working with S4 slots</h3>
 <pre><code>Robj R_do_slot(Robj obj, Robj symbol);
@@ -280,21 +318,29 @@ Robj R_has_slot(Robj obj, Robj symbol);</code></pre>
 <h3 id="special-values">Special values</h3>
 <ul>
 <li><code>RNil</code>: R NULL</li>
-<li><code>Robj RTrue()</code>: Mostly used as a flag passed to C functions.</li>
+<li><code>Robj RTrue()</code>: Mostly used as a flag passed to C
+functions.</li>
 <li><code>Robj RFalse()</code></li>
-<li><code>R_DimSymbol</code>: R object that refers to the “dim” symbol.</li>
-<li><code>R_GlobalEnv</code>: R object that refers to the global environment.</li>
+<li><code>R_DimSymbol</code>: R object that refers to the “dim”
+symbol.</li>
+<li><code>R_GlobalEnv</code>: R object that refers to the global
+environment.</li>
 </ul>
-<h3 id="pointers-to-the-array-holding-data-inside-an-robj">Pointers to the array holding data inside an Robj</h3>
+<h3 id="pointers-to-the-array-holding-data-inside-an-robj">Pointers to
+the array holding data inside an Robj</h3>
 <pre><code>double * REAL(Robj x);
 int * INTEGER(Robj x);
 const(char) * R_CHAR(Robj x);
 int * LOGICAL(Robj x);</code></pre>
-<h3 id="get-the-length-of-an-r-object-and-the-number-of-rows-or-columns-of-a-matrix">Get the length of an R object and the number of rows or columns of a matrix</h3>
+<h3
+id="get-the-length-of-an-r-object-and-the-number-of-rows-or-columns-of-a-matrix">Get
+the length of an R object and the number of rows or columns of a
+matrix</h3>
 <pre><code>int Rf_length(Robj x);
 int Rf_ncols(Robj x);
 int Rf_nrows(Robj x);</code></pre>
-<h3 id="convert-d-data-structures-to-robj-and-vice-versa">Convert D data structures to Robj and vice versa</h3>
+<h3 id="convert-d-data-structures-to-robj-and-vice-versa">Convert D data
+structures to Robj and vice versa</h3>
 <pre><code>Robj robj(double x)
 Robj robj(double[] v)
 Robj robj(int x)
@@ -310,9 +356,12 @@ void toR(Robj x, string name)
 void toR(string[] s, string name)</code></pre>
 <h3 id="evaluating-r-code">Evaluating R code</h3>
 <ul>
-<li><code>Robj evalR(string cmd)</code>: Evaluate <code>cmd</code> inside R and return an Robj, a pointer to the data.</li>
-<li><code>void evalRQ(string cmd)</code>: Evaluate <code>cmd</code> inside R but return nothing.</li>
-<li><code>void evalRQ(string[] cmds)</code>: Evaluate all of the commands in <code>cmds</code> one at a time, returning nothing.</li>
+<li><code>Robj evalR(string cmd)</code>: Evaluate <code>cmd</code>
+inside R and return an Robj, a pointer to the data.</li>
+<li><code>void evalRQ(string cmd)</code>: Evaluate <code>cmd</code>
+inside R but return nothing.</li>
+<li><code>void evalRQ(string[] cmds)</code>: Evaluate all of the
+commands in <code>cmds</code> one at a time, returning nothing.</li>
 </ul>
 
 <br>

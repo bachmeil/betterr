@@ -16,107 +16,197 @@
 <div id="TOC">
 <h1>Contents</h1>
 <ul>
-<li><a href="#warning">Warning</a></li>
-<li><a href="#struct-ts">struct TS</a></li>
-<li><a href="#construction">Construction</a>
+<li><a href="#warning" id="toc-warning">Warning</a></li>
+<li><a href="#struct-ts" id="toc-struct-ts">struct TS</a></li>
+<li><a href="#construction" id="toc-construction">Construction</a>
 <ul>
-<li><a href="#thisstring-code">this(string code)</a></li>
-<li><a href="#thisstring-code-long-_start">this(string code, long _start)</a></li>
-<li><a href="#thisstring-code-long2-_start-int-_frequency">this(string code, long[2] _start, int _frequency)</a></li>
-<li><a href="#thistt-obj-long-_start">this(T)(T obj, long _start)</a></li>
-<li><a href="#thistt-obj-long2-_start-int-_frequency">this(T)(T obj, long[2] _start, int _frequency)</a></li>
+<li><a href="#thisstring-code" id="toc-thisstring-code">this(string
+code)</a></li>
+<li><a href="#thisstring-code-long-_start"
+id="toc-thisstring-code-long-_start">this(string code, long
+_start)</a></li>
+<li><a href="#thisstring-code-long2-_start-int-_frequency"
+id="toc-thisstring-code-long2-_start-int-_frequency">this(string code,
+long[2] _start, int _frequency)</a></li>
+<li><a href="#thistt-obj-long-_start"
+id="toc-thistt-obj-long-_start">this(T)(T obj, long _start)</a></li>
+<li><a href="#thistt-obj-long2-_start-int-_frequency"
+id="toc-thistt-obj-long2-_start-int-_frequency">this(T)(T obj, long[2]
+_start, int _frequency)</a></li>
 </ul></li>
-<li><a href="#indexing">Indexing</a>
+<li><a href="#indexing" id="toc-indexing">Indexing</a>
 <ul>
-<li><a href="#one-element-of-an-annual-series">One element of an annual series</a></li>
-<li><a href="#one-element-of-a-monthly-or-quarterly-series">One element of a monthly or quarterly series</a></li>
-<li><a href="#slicing-an-annual-series">Slicing an annual series</a></li>
-<li><a href="#slicing-a-monthly-or-quarterly-series">Slicing a monthly or quarterly series</a></li>
-<li><a href="#untillong-e">until(long e)</a></li>
-<li><a href="#ts-untillong2-e">TS until(long[2] e)</a></li>
-<li><a href="#ts-startinglong-s">TS starting(long s)</a></li>
-<li><a href="#ts-startinglong2-s">TS starting(long[2] s)</a></li>
-<li><a href="#ts-laglong-k">TS lag(long k)</a></li>
-<li><a href="#ts-leadlong-k">TS lead(long k)</a></li>
-<li><a href="#ts-difflong-k">TS diff(long k)</a></li>
-<li><a href="#ts-pctlong-k">TS pct(long k)</a></li>
-<li><a href="#void-printstring-msg">void print(string msg="")</a></li>
+<li><a href="#one-element-of-an-annual-series"
+id="toc-one-element-of-an-annual-series">One element of an annual
+series</a></li>
+<li><a href="#one-element-of-a-monthly-or-quarterly-series"
+id="toc-one-element-of-a-monthly-or-quarterly-series">One element of a
+monthly or quarterly series</a></li>
+<li><a href="#slicing-an-annual-series"
+id="toc-slicing-an-annual-series">Slicing an annual series</a></li>
+<li><a href="#slicing-a-monthly-or-quarterly-series"
+id="toc-slicing-a-monthly-or-quarterly-series">Slicing a monthly or
+quarterly series</a></li>
+<li><a href="#untillong-e" id="toc-untillong-e">until(long e)</a></li>
+<li><a href="#ts-untillong2-e" id="toc-ts-untillong2-e">TS until(long[2]
+e)</a></li>
+<li><a href="#ts-startinglong-s" id="toc-ts-startinglong-s">TS
+starting(long s)</a></li>
+<li><a href="#ts-startinglong2-s" id="toc-ts-startinglong2-s">TS
+starting(long[2] s)</a></li>
+<li><a href="#ts-laglong-k" id="toc-ts-laglong-k">TS lag(long
+k)</a></li>
+<li><a href="#ts-leadlong-k" id="toc-ts-leadlong-k">TS lead(long
+k)</a></li>
+<li><a href="#ts-difflong-k" id="toc-ts-difflong-k">TS diff(long
+k)</a></li>
+<li><a href="#ts-pctlong-k" id="toc-ts-pctlong-k">TS pct(long
+k)</a></li>
+<li><a href="#void-printstring-msg" id="toc-void-printstring-msg">void
+print(string msg=““)</a></li>
 </ul></li>
-<li><a href="#transforming-ts-objects">Transforming TS Objects</a></li>
+<li><a href="#transforming-ts-objects"
+id="toc-transforming-ts-objects">Transforming TS Objects</a></li>
 </ul>
 </div>
 <h1 id="warning">Warning</h1>
-<p>This is an experimental module. What’s here will (probably) work correctly, but it’s all subject to breaking changes as I decide what works best for my use cases, so you should expect that any code you write now will fail to compile in the future. You can avoid issues by storing a copy of this file in the project directory with the rest of your source files. Also, there’s no guarantee that this documentation will be accurate or complete while I’m designing the module. In some cases I write documentation before a feature has been added.</p>
+<p>This is an experimental module. What’s here will (probably) work
+correctly, but it’s all subject to breaking changes as I decide what
+works best for my use cases, so you should expect that any code you
+write now will fail to compile in the future. You can avoid issues by
+storing a copy of this file in the project directory with the rest of
+your source files. Also, there’s no guarantee that this documentation
+will be accurate or complete while I’m designing the module. In some
+cases I write documentation before a feature has been added.</p>
 <h1 id="struct-ts">struct TS</h1>
-<p>This struct holds a single time series. Although the underlying data is stored as a vector, it’s required to know the start date, end data, and frequency properties. If you don’t have all that information, the time series is not fully defined, and there were will be some operations you can’t do. For instance, taking the mean of a single time series requires only the vector of data, but taking the lag is only meaningful if you know the frequency and start date. The data array is the same for both the series and its lags. What changes is the interpretation of the dates attached to observations. Operations like summing time series only make sense if they are the same frequency and cover the same dates.</p>
-<p>Since the frequency is required, it’s a required template parameter. There is currently support for the three frequencies I use most often:</p>
+<p>This struct holds a single time series. Although the underlying data
+is stored as a vector, it’s required to know the start date, end data,
+and frequency properties. If you don’t have all that information, the
+time series is not fully defined, and there were will be some operations
+you can’t do. For instance, taking the mean of a single time series
+requires only the vector of data, but taking the lag is only meaningful
+if you know the frequency and start date. The data array is the same for
+both the series and its lags. What changes is the interpretation of the
+dates attached to observations. Operations like summing time series only
+make sense if they are the same frequency and cover the same dates.</p>
+<p>Since the frequency is required, it’s a required template parameter.
+There is currently support for the three frequencies I use most
+often:</p>
 <ul>
 <li>Annual: <code>TS!1</code> or <code>AnnualTS</code></li>
 <li>Quarterly: <code>TS!4</code> or <code>QuarterlyTS</code></li>
 <li>Monthly: <code>TS!12</code> or <code>MonthlyTS</code></li>
 </ul>
-<p>Other frequencies will be supported in the future using the facilities provided by R. One thing to note about these frequencies is that the type of the date depends on the frequency. An annual time series has an integer date such as 2014. Quarterly and monthly time series have dates that are two integers, one for the year and one for the minor item, so that January 2014 and 2014Q1 are represented by the date [2014,1].</p>
-<p>Indexing of time series is done by date. For an annual time series, y[2014] is the observation corresponding to 2014, not element number 2014. For a monthly time series, y[2014, 1] is the observation corresponding to January 2014. Similarly, slicing is done by dates. An annual time series would be sliced using y[2014..2023]. A quarterly time series would be sliced using y[[2014,1]..[2023,4]]. If for some reason you actually want to work with the data array, you’re discarding the time series properties, and the efficient way to do that is to call y.array, which returns a double[] with no allocation or copying of data.</p>
+<p>Other frequencies will be supported in the future using the
+facilities provided by R. One thing to note about these frequencies is
+that the type of the date depends on the frequency. An annual time
+series has an integer date such as 2014. Quarterly and monthly time
+series have dates that are two integers, one for the year and one for
+the minor item, so that January 2014 and 2014Q1 are represented by the
+date [2014,1].</p>
+<p>Indexing of time series is done by date. For an annual time series,
+y[2014] is the observation corresponding to 2014, not element number
+2014. For a monthly time series, y[2014, 1] is the observation
+corresponding to January 2014. Similarly, slicing is done by dates. An
+annual time series would be sliced using y[2014..2023]. A quarterly time
+series would be sliced using y[[2014,1]..[2023,4]]. If for some reason
+you actually want to work with the data array, you’re discarding the
+time series properties, and the efficient way to do that is to call
+y.array, which returns a double[] with no allocation or copying of
+data.</p>
 <h1 id="construction">Construction</h1>
 <h2 id="thisstring-code">this(string code)</h2>
-<p>This is primarily used internally. <code>code</code> is passed to R and the output is captured. It is assumed that the code run inside R produces a ts object. For instance, if you had a vector x inside R and you wanted to convert it to a TS struct accessible from D, you could do something like this:</p>
+<p>This is primarily used internally. <code>code</code> is passed to R
+and the output is captured. It is assumed that the code run inside R
+produces a ts object. For instance, if you had a vector x inside R and
+you wanted to convert it to a TS struct accessible from D, you could do
+something like this:</p>
 <pre><code>auto xx = TS(&quot;ts(x)&quot;);</code></pre>
 <h2 id="thisstring-code-long-_start">this(string code, long _start)</h2>
-<p>Converts <code>code</code> to an annual ts object, with the first observation being <code>_start</code>. If you have vector x inside R and want to convert it to a TS struct starting in 1959:</p>
+<p>Converts <code>code</code> to an annual ts object, with the first
+observation being <code>_start</code>. If you have vector x inside R and
+want to convert it to a TS struct starting in 1959:</p>
 <pre><code>auto xx = TS(&quot;x&quot;, 1959);</code></pre>
-<h2 id="thisstring-code-long2-_start-int-_frequency">this(string code, long[2] _start, int _frequency)</h2>
-<p>If you have vector x inside R and want to convert it to a monthly TS struct starting in January 1959:</p>
+<h2 id="thisstring-code-long2-_start-int-_frequency">this(string code,
+long[2] _start, int _frequency)</h2>
+<p>If you have vector x inside R and want to convert it to a monthly TS
+struct starting in January 1959:</p>
 <pre><code>auto xx = TS(&quot;x&quot;, [1959, 1], 12);</code></pre>
 <h2 id="thistt-obj-long-_start">this(T)(T obj, long _start)</h2>
-<p>Convert the D struct obj into an annual time series starting in <code>_start</code>.</p>
+<p>Convert the D struct obj into an annual time series starting in
+<code>_start</code>.</p>
 <pre><code>auto v = rnorm(20);
 auto x = TS(v, 2003);</code></pre>
-<h2 id="thistt-obj-long2-_start-int-_frequency">this(T)(T obj, long[2] _start, int _frequency)</h2>
-<p>Convert the D struct obj into a monthly or quarterly time series starting in <code>_start</code>.</p>
+<h2 id="thistt-obj-long2-_start-int-_frequency">this(T)(T obj, long[2]
+_start, int _frequency)</h2>
+<p>Convert the D struct obj into a monthly or quarterly time series
+starting in <code>_start</code>.</p>
 <pre><code>auto v = rnorm(120);
 auto x = TS(v, [2013, 1]);</code></pre>
 <h1 id="indexing">Indexing</h1>
-<p>Indexing of TS elements is done by date rather than element number. The underlying data array changes routinely for TS structs, as you take lags, differences, percentage changes, etc., so you want to use dates instead. (If you really want to work with the underlying data array, you can do that as ptr[ii], since ptr is a pointer to the data array.)</p>
-<h2 id="one-element-of-an-annual-series">One element of an annual series</h2>
+<p>Indexing of TS elements is done by date rather than element number.
+The underlying data array changes routinely for TS structs, as you take
+lags, differences, percentage changes, etc., so you want to use dates
+instead. (If you really want to work with the underlying data array, you
+can do that as ptr[ii], since ptr is a pointer to the data array.)</p>
+<h2 id="one-element-of-an-annual-series">One element of an annual
+series</h2>
 <pre><code>double v = x[1987];</code></pre>
-<h2 id="one-element-of-a-monthly-or-quarterly-series">One element of a monthly or quarterly series</h2>
+<h2 id="one-element-of-a-monthly-or-quarterly-series">One element of a
+monthly or quarterly series</h2>
 <pre><code>double v = x[2017, 4];</code></pre>
 <h2 id="slicing-an-annual-series">Slicing an annual series</h2>
 <p>Note: The last date is included.</p>
 <pre><code>TS y = x[1980..2022];</code></pre>
-<h2 id="slicing-a-monthly-or-quarterly-series">Slicing a monthly or quarterly series</h2>
+<h2 id="slicing-a-monthly-or-quarterly-series">Slicing a monthly or
+quarterly series</h2>
 <p>Note: The last date is included.</p>
 <pre><code>TS y = x[ [1980,1]..[2022,6] ];</code></pre>
 <h2 id="untillong-e">until(long e)</h2>
 <p>Returns all observations of an annual series through year e.</p>
 <pre><code>TS y = x.until(2008);</code></pre>
 <h2 id="ts-untillong2-e">TS until(long[2] e)</h2>
-<p>Returns all observations of a quarterly or monthly series through e.</p>
+<p>Returns all observations of a quarterly or monthly series through
+e.</p>
 <pre><code>TS y = x.until(2008, 8);</code></pre>
 <h2 id="ts-startinglong-s">TS starting(long s)</h2>
-<p>Returns all observations of an annual series from year s to the end.</p>
+<p>Returns all observations of an annual series from year s to the
+end.</p>
 <pre><code>TS y = x.starting(2008);</code></pre>
 <h2 id="ts-startinglong2-s">TS starting(long[2] s)</h2>
-<p>Returns all observations of a quarterly or monthly series from year s to the end.</p>
+<p>Returns all observations of a quarterly or monthly series from year s
+to the end.</p>
 <pre><code>TS y = x.starting(2008, 8);</code></pre>
 <h2 id="ts-laglong-k">TS lag(long k)</h2>
-<p>Returns the TS created by taking the kth lag. Creates a new TS struct without mutating this.</p>
-<p>Note that unlike R, this uses the standard definition of a lag, such that lag 1 is the previous observation.</p>
+<p>Returns the TS created by taking the kth lag. Creates a new TS struct
+without mutating this.</p>
+<p>Note that unlike R, this uses the standard definition of a lag, such
+that lag 1 is the previous observation.</p>
 <pre><code>TS y = x.lag(4); // Year earlier observations of a quarterly series</code></pre>
 <h2 id="ts-leadlong-k">TS lead(long k)</h2>
-<p>Returns the series from k time periods in the future. This matches R’s non-standard definition of a lag, so that <code>x.lead(2)</code> is the equivalent of <code>lag(x, 2)</code> in R.</p>
+<p>Returns the series from k time periods in the future. This matches
+R’s non-standard definition of a lag, so that <code>x.lead(2)</code> is
+the equivalent of <code>lag(x, 2)</code> in R.</p>
 <pre><code>TS y = x.lead(4); // Year in the future observations of a quarterly series</code></pre>
 <h2 id="ts-difflong-k">TS diff(long k)</h2>
-<p>Difference between the values of x at time t and t-k. Equivalent to R’s diff function.</p>
+<p>Difference between the values of x at time t and t-k. Equivalent to
+R’s diff function.</p>
 <pre><code>TS dx = x.diff(1);</code></pre>
 <h2 id="ts-pctlong-k">TS pct(long k)</h2>
 <p>Calculates the percentage change from time t-k to time t.</p>
-<h2 id="void-printstring-msg">void print(string msg="")</h2>
-<p>Prints the series and metadata to the screen, optionally preceded by the message msg.</p>
+<h2 id="void-printstring-msg">void print(string msg=““)</h2>
+<p>Prints the series and metadata to the screen, optionally preceded by
+the message msg.</p>
 <pre><code>x.print(&quot;Monthly copper prices from January 1990 to March 2023&quot;);</code></pre>
 <h1 id="transforming-ts-objects">Transforming TS Objects</h1>
-<p>There are basic facilities for taking transformations of a TS struct (lag, lead, difference, etc.) If you have a few series of a few thousand observations, you can take the easy route and bind TS objects together to get an MTS object. That may end up being too slow for a simulation or bootstrap where you’re combining many time series into an MTS struct.</p>
-<p>To provide for greater efficiency, you can define a function that returns a TSTransform struct:</p>
+<p>There are basic facilities for taking transformations of a TS struct
+(lag, lead, difference, etc.) If you have a few series of a few thousand
+observations, you can take the easy route and bind TS objects together
+to get an MTS object. That may end up being too slow for a simulation or
+bootstrap where you’re combining many time series into an MTS
+struct.</p>
+<p>To provide for greater efficiency, you can define a function that
+returns a TSTransform struct:</p>
 <pre><code>struct TSTransform {
     void delegate(ref double[], long, long) compute;
     /* First non-missing observation available for the transformed series */
@@ -124,9 +214,17 @@ auto x = TS(v, [2013, 1]);</code></pre>
     /* Last non-missing observation available for the transformed series */
     long modEnd;
 }</code></pre>
-<p>modStart and modEnd are straightforward; you just calculate how the start and end dates of the series change with the transformation.</p>
-<p>The compute delegate is a little more complicated. You have to create this delegate and return it in the TSTransform struct. The first argument is a <code>double[]</code> that points to a column of the mts object allocated by R that will be storing the data. The second is the date of the first observation to do the transformation, and the third is the date of the last observation to do the transformation.</p>
-<p>It may be more clear looking at how this is implemented for a lag transformation. The user specifies the order of the lag (1, 2, or whatever). The construction function looks like this:</p>
+<p>modStart and modEnd are straightforward; you just calculate how the
+start and end dates of the series change with the transformation.</p>
+<p>The compute delegate is a little more complicated. You have to create
+this delegate and return it in the TSTransform struct. The first
+argument is a <code>double[]</code> that points to a column of the mts
+object allocated by R that will be storing the data. The second is the
+date of the first observation to do the transformation, and the third is
+the date of the last observation to do the transformation.</p>
+<p>It may be more clear looking at how this is implemented for a lag
+transformation. The user specifies the order of the lag (1, 2, or
+whatever). The construction function looks like this:</p>
 <pre><code>TSTransform Lag(long f)(TS!f var, long k=1) {
     double[] source = var.array;
     long arrayStart = var.longStart;
@@ -138,14 +236,29 @@ auto x = TS(v, [2013, 1]);</code></pre>
     
     return TSTransform(&amp;compute, arrayStart+k, arrayEnd+k);
 }</code></pre>
-<p>The user passes a TS struct of arbitrary frequency and the lag order, k. There are three pieces of data stored in the delegate <code>compute</code>. The underlying data array of the TS is stored in source. The start and end dates of the TS are stored in arrayStart and arrayEnd, respectively.</p>
-<p>The compute function does the computation of the kth lag of TS var from time s to time e. In this case, it fills target with the appropriate elements from source.</p>
-<p>The MTSTransform struct holds all of the transformations that will be in the dataset after storing all of the transformed data series.</p>
-<p>As an example, suppose you have a TS named <code>x</code>, and you want an MTS holding the first and second lags of <code>x</code>. You do that with these three lines of code:</p>
+<p>The user passes a TS struct of arbitrary frequency and the lag order,
+k. There are three pieces of data stored in the delegate
+<code>compute</code>. The underlying data array of the TS is stored in
+source. The start and end dates of the TS are stored in arrayStart and
+arrayEnd, respectively.</p>
+<p>The compute function does the computation of the kth lag of TS var
+from time s to time e. In this case, it fills target with the
+appropriate elements from source.</p>
+<p>The MTSTransform struct holds all of the transformations that will be
+in the dataset after storing all of the transformed data series.</p>
+<p>As an example, suppose you have a TS named <code>x</code>, and you
+want an MTS holding the first and second lags of <code>x</code>. You do
+that with these three lines of code:</p>
 <pre><code>MTSTransform transform;
 transform.data = [Lag(x, 1), Lag(x, 2)];
 MTS newts = transform.create();</code></pre>
-<p>This is a simple and efficient approach for combining many transformed time series into one MTS struct when you can use the built-in transformations. It’s general enough that you can do <em>any</em> transformation. For instance, you can create a construction function that takes a group of TS series and creates a new series that is the difference between two of them. You can access arbitrary data from inside the delegate.</p>
+<p>This is a simple and efficient approach for combining many
+transformed time series into one MTS struct when you can use the
+built-in transformations. It’s general enough that you can do
+<em>any</em> transformation. For instance, you can create a construction
+function that takes a group of TS series and creates a new series that
+is the difference between two of them. You can access arbitrary data
+from inside the delegate.</p>
 
 <br>
 <a href="index.html">Index</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/bachmeil/betterr">Repo</a>

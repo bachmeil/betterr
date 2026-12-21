@@ -16,121 +16,232 @@
 <div id="TOC">
 <h1>Contents</h1>
 <ul>
-<li><a href="#matrix">Matrix</a></li>
-<li><a href="#functionality">Functionality</a>
+<li><a href="#matrix" id="toc-matrix">Matrix</a></li>
+<li><a href="#functionality" id="toc-functionality">Functionality</a>
 <ul>
-<li><a href="#construction">Construction</a>
+<li><a href="#construction" id="toc-construction">Construction</a>
 <ul>
-<li><a href="#thislong-r-long-c">this(long r, long c)</a></li>
-<li><a href="#thismatrix-m">this(Matrix m)</a></li>
-<li><a href="#thissubmatrix-sm">this(Submatrix sm)</a></li>
-<li><a href="#thisvector-v">this(Vector v)</a></li>
-<li><a href="#thisvector-v-long-r-long-c">this(Vector v, long r, long c)</a></li>
-<li><a href="#dup">dup</a></li>
-<li><a href="#thisrdata-rd">this(RData rd)</a></li>
-<li><a href="#thisstring-code">this(string code)</a></li>
-<li><a href="#examples">Examples</a></li>
+<li><a href="#thislong-r-long-c" id="toc-thislong-r-long-c">this(long r,
+long c)</a></li>
+<li><a href="#thismatrix-m" id="toc-thismatrix-m">this(Matrix
+m)</a></li>
+<li><a href="#thissubmatrix-sm" id="toc-thissubmatrix-sm">this(Submatrix
+sm)</a></li>
+<li><a href="#thisvector-v" id="toc-thisvector-v">this(Vector
+v)</a></li>
+<li><a href="#thisvector-v-long-r-long-c"
+id="toc-thisvector-v-long-r-long-c">this(Vector v, long r, long
+c)</a></li>
+<li><a href="#dup" id="toc-dup">dup</a></li>
+<li><a href="#thisrdata-rd" id="toc-thisrdata-rd">this(RData
+rd)</a></li>
+<li><a href="#thisstring-code" id="toc-thisstring-code">this(string
+code)</a></li>
+<li><a href="#examples" id="toc-examples">Examples</a></li>
 </ul></li>
-<li><a href="#indexing">Indexing</a>
+<li><a href="#indexing" id="toc-indexing">Indexing</a>
 <ul>
-<li><a href="#overview">Overview</a></li>
-<li><a href="#operations-that-avoid-allocating-a-new-matrix">Operations that avoid allocating a new Matrix</a></li>
-<li><a href="#performance-considerations">Performance considerations</a></li>
-<li><a href="#shouldnt-slicing-return-a-reference">Shouldn’t slicing return a reference?</a></li>
+<li><a href="#overview" id="toc-overview">Overview</a></li>
+<li><a href="#operations-that-avoid-allocating-a-new-matrix"
+id="toc-operations-that-avoid-allocating-a-new-matrix">Operations that
+avoid allocating a new Matrix</a></li>
+<li><a href="#performance-considerations"
+id="toc-performance-considerations">Performance considerations</a></li>
+<li><a href="#shouldnt-slicing-return-a-reference"
+id="toc-shouldnt-slicing-return-a-reference">Shouldn’t slicing return a
+reference?</a></li>
 </ul></li>
-<li><a href="#other-functions">Other Functions</a>
+<li><a href="#other-functions" id="toc-other-functions">Other
+Functions</a>
 <ul>
-<li><a href="#vector-rowsums">Vector rowSums()</a></li>
-<li><a href="#vector-colsums">Vector colSums()</a></li>
-<li><a href="#vector-rowmeans">Vector rowMeans()</a></li>
-<li><a href="#vector-colmeans">Vector colMeans()</a></li>
-<li><a href="#vector-rowlong-ii">Vector row(long ii)</a></li>
-<li><a href="#vector-columnlong-ii">Vector column(long ii)</a></li>
-<li><a href="#vector-lastrow">Vector lastrow()</a></li>
-<li><a href="#vector-lastcolumn">Vector lastcolumn()</a></li>
-<li><a href="#matrix-matmulmatrix-x-matrix-y">Matrix matmul(Matrix x, Matrix y)</a></li>
-<li><a href="#matrix-matmulvector-v-matrix-y">Matrix matmul(Vector v, Matrix y)</a></li>
-<li><a href="#matrix-matmulmatrix-x-vector-v">Matrix matmul(Matrix x, Vector v)</a></li>
-<li><a href="#matrix-elmulmatrix-x-matrix-y">Matrix elmul(Matrix x, Matrix y)</a></li>
-<li><a href="#matrix-plusmatrix-x-matrix-y">Matrix plus(Matrix x, Matrix y)</a></li>
-<li><a href="#matrix-minusmatrix-x-matrix-y">Matrix minus(Matrix x, Matrix y)</a></li>
-<li><a href="#matrix-divmatrix-x-matrix-y">Matrix div(Matrix x, Matrix y)</a></li>
-<li><a href="#matrix-mulmatrix-x-double-a">Matrix mul(Matrix x, double a)</a></li>
-<li><a href="#matrix-plusmatrix-x-double-a">Matrix plus(Matrix x, double a)</a></li>
-<li><a href="#matrix-minusmatrix-x-double-a">Matrix minus(Matrix x, double a)</a></li>
-<li><a href="#matrix-divmatrix-x-double-a">Matrix div(Matrix x, double a)</a></li>
-<li><a href="#matrix-muldouble-a-matrix-x">Matrix mul(double a, Matrix x)</a></li>
-<li><a href="#matrix-plusdouble-a-matrix-x">Matrix plus(double a, Matrix x)</a></li>
-<li><a href="#matrix-minusdouble-a-matrix-x">Matrix minus(double a, Matrix x)</a></li>
-<li><a href="#matrix-divdouble-a-matrix-x">Matrix div(double a, Matrix x)</a></li>
-<li><a href="#matrix-tmatrix-x">Matrix t(Matrix x)</a></li>
-<li><a href="#matrix-solvematrix-x">Matrix solve(Matrix x)</a></li>
-<li><a href="#matrix-solvematrix-a-matrix-b">Matrix solve(Matrix a, Matrix b)</a></li>
-<li><a href="#vector-solvematrix-a-vector-b">Vector solve(Matrix a, Vector b)</a></li>
-<li><a href="#matrix-invmatrix-x">Matrix inv(Matrix x)</a></li>
-<li><a href="#vector-diagmatrix-x">Vector diag(Matrix x)</a></li>
-<li><a href="#matrix-kroneckermatrix-x-matrix-y">Matrix kronecker(Matrix x, Matrix y)</a></li>
-<li><a href="#matrix-crossprodmatrix-x-matrix-y">Matrix crossprod(Matrix x, Matrix y)</a></li>
-<li><a href="#matrix-tcrossprodmatrix-x-matrix-y">Matrix tcrossprod(Matrix x, Matrix y)</a></li>
-<li><a href="#matrix-crossprodmatrix-x">Matrix crossprod(Matrix x)</a></li>
-<li><a href="#matrix-tcrossprodmatrix-x">Matrix tcrossprod(Matrix x)</a></li>
-<li><a href="#double-detmatrix-x">double det(Matrix x)</a></li>
-<li><a href="#matrix-diaglong-ii">Matrix diag(long ii)</a></li>
-<li><a href="#matrix-eyelong-ii">Matrix eye(long ii)</a></li>
-<li><a href="#matrix-cbindmatrix-m-vector-v">Matrix cbind(Matrix m, Vector v)</a></li>
-<li><a href="#matrix-rbindmatrix-m-vector-v">Matrix rbind(Matrix m, Vector v)</a></li>
-<li><a href="#matrix-cbindmatrix-m-double-arr">Matrix cbind(Matrix m, double[] arr)</a></li>
-<li><a href="#matrix-rbindmatrix-m-double-arr">Matrix rbind(Matrix m, double[] arr)</a></li>
+<li><a href="#vector-rowsums" id="toc-vector-rowsums">Vector
+rowSums()</a></li>
+<li><a href="#vector-colsums" id="toc-vector-colsums">Vector
+colSums()</a></li>
+<li><a href="#vector-rowmeans" id="toc-vector-rowmeans">Vector
+rowMeans()</a></li>
+<li><a href="#vector-colmeans" id="toc-vector-colmeans">Vector
+colMeans()</a></li>
+<li><a href="#vector-rowlong-ii" id="toc-vector-rowlong-ii">Vector
+row(long ii)</a></li>
+<li><a href="#vector-columnlong-ii" id="toc-vector-columnlong-ii">Vector
+column(long ii)</a></li>
+<li><a href="#vector-lastrow" id="toc-vector-lastrow">Vector
+lastrow()</a></li>
+<li><a href="#vector-lastcolumn" id="toc-vector-lastcolumn">Vector
+lastcolumn()</a></li>
+<li><a href="#matrix-matmulmatrix-x-matrix-y"
+id="toc-matrix-matmulmatrix-x-matrix-y">Matrix matmul(Matrix x, Matrix
+y)</a></li>
+<li><a href="#matrix-matmulvector-v-matrix-y"
+id="toc-matrix-matmulvector-v-matrix-y">Matrix matmul(Vector v, Matrix
+y)</a></li>
+<li><a href="#matrix-matmulmatrix-x-vector-v"
+id="toc-matrix-matmulmatrix-x-vector-v">Matrix matmul(Matrix x, Vector
+v)</a></li>
+<li><a href="#matrix-elmulmatrix-x-matrix-y"
+id="toc-matrix-elmulmatrix-x-matrix-y">Matrix elmul(Matrix x, Matrix
+y)</a></li>
+<li><a href="#matrix-plusmatrix-x-matrix-y"
+id="toc-matrix-plusmatrix-x-matrix-y">Matrix plus(Matrix x, Matrix
+y)</a></li>
+<li><a href="#matrix-minusmatrix-x-matrix-y"
+id="toc-matrix-minusmatrix-x-matrix-y">Matrix minus(Matrix x, Matrix
+y)</a></li>
+<li><a href="#matrix-divmatrix-x-matrix-y"
+id="toc-matrix-divmatrix-x-matrix-y">Matrix div(Matrix x, Matrix
+y)</a></li>
+<li><a href="#matrix-mulmatrix-x-double-a"
+id="toc-matrix-mulmatrix-x-double-a">Matrix mul(Matrix x, double
+a)</a></li>
+<li><a href="#matrix-plusmatrix-x-double-a"
+id="toc-matrix-plusmatrix-x-double-a">Matrix plus(Matrix x, double
+a)</a></li>
+<li><a href="#matrix-minusmatrix-x-double-a"
+id="toc-matrix-minusmatrix-x-double-a">Matrix minus(Matrix x, double
+a)</a></li>
+<li><a href="#matrix-divmatrix-x-double-a"
+id="toc-matrix-divmatrix-x-double-a">Matrix div(Matrix x, double
+a)</a></li>
+<li><a href="#matrix-muldouble-a-matrix-x"
+id="toc-matrix-muldouble-a-matrix-x">Matrix mul(double a, Matrix
+x)</a></li>
+<li><a href="#matrix-plusdouble-a-matrix-x"
+id="toc-matrix-plusdouble-a-matrix-x">Matrix plus(double a, Matrix
+x)</a></li>
+<li><a href="#matrix-minusdouble-a-matrix-x"
+id="toc-matrix-minusdouble-a-matrix-x">Matrix minus(double a, Matrix
+x)</a></li>
+<li><a href="#matrix-divdouble-a-matrix-x"
+id="toc-matrix-divdouble-a-matrix-x">Matrix div(double a, Matrix
+x)</a></li>
+<li><a href="#matrix-tmatrix-x" id="toc-matrix-tmatrix-x">Matrix
+t(Matrix x)</a></li>
+<li><a href="#matrix-solvematrix-x" id="toc-matrix-solvematrix-x">Matrix
+solve(Matrix x)</a></li>
+<li><a href="#matrix-solvematrix-a-matrix-b"
+id="toc-matrix-solvematrix-a-matrix-b">Matrix solve(Matrix a, Matrix
+b)</a></li>
+<li><a href="#vector-solvematrix-a-vector-b"
+id="toc-vector-solvematrix-a-vector-b">Vector solve(Matrix a, Vector
+b)</a></li>
+<li><a href="#matrix-invmatrix-x" id="toc-matrix-invmatrix-x">Matrix
+inv(Matrix x)</a></li>
+<li><a href="#vector-diagmatrix-x" id="toc-vector-diagmatrix-x">Vector
+diag(Matrix x)</a></li>
+<li><a href="#matrix-kroneckermatrix-x-matrix-y"
+id="toc-matrix-kroneckermatrix-x-matrix-y">Matrix kronecker(Matrix x,
+Matrix y)</a></li>
+<li><a href="#matrix-crossprodmatrix-x-matrix-y"
+id="toc-matrix-crossprodmatrix-x-matrix-y">Matrix crossprod(Matrix x,
+Matrix y)</a></li>
+<li><a href="#matrix-tcrossprodmatrix-x-matrix-y"
+id="toc-matrix-tcrossprodmatrix-x-matrix-y">Matrix tcrossprod(Matrix x,
+Matrix y)</a></li>
+<li><a href="#matrix-crossprodmatrix-x"
+id="toc-matrix-crossprodmatrix-x">Matrix crossprod(Matrix x)</a></li>
+<li><a href="#matrix-tcrossprodmatrix-x"
+id="toc-matrix-tcrossprodmatrix-x">Matrix tcrossprod(Matrix x)</a></li>
+<li><a href="#double-detmatrix-x" id="toc-double-detmatrix-x">double
+det(Matrix x)</a></li>
+<li><a href="#matrix-diaglong-ii" id="toc-matrix-diaglong-ii">Matrix
+diag(long ii)</a></li>
+<li><a href="#matrix-eyelong-ii" id="toc-matrix-eyelong-ii">Matrix
+eye(long ii)</a></li>
+<li><a href="#matrix-cbindmatrix-m-vector-v"
+id="toc-matrix-cbindmatrix-m-vector-v">Matrix cbind(Matrix m, Vector
+v)</a></li>
+<li><a href="#matrix-rbindmatrix-m-vector-v"
+id="toc-matrix-rbindmatrix-m-vector-v">Matrix rbind(Matrix m, Vector
+v)</a></li>
+<li><a href="#matrix-cbindmatrix-m-double-arr"
+id="toc-matrix-cbindmatrix-m-double-arr">Matrix cbind(Matrix m, double[]
+arr)</a></li>
+<li><a href="#matrix-rbindmatrix-m-double-arr"
+id="toc-matrix-rbindmatrix-m-double-arr">Matrix rbind(Matrix m, double[]
+arr)</a></li>
 </ul></li>
-<li><a href="#other-structs">Other structs</a>
+<li><a href="#other-structs" id="toc-other-structs">Other structs</a>
 <ul>
-<li><a href="#struct-svd">struct SVD</a></li>
-<li><a href="#struct-eigen">struct Eigen</a></li>
-<li><a href="#column">Column</a></li>
-<li><a href="#row">Row</a></li>
-<li><a href="#columnfill">ColumnFill</a></li>
-<li><a href="#rowfill">RowFill</a></li>
-<li><a href="#diagonalfill">DiagonalFill</a></li>
-<li><a href="#abovediagonalfill">AboveDiagonalFill</a></li>
-<li><a href="#belowdiagonalfill">BelowDiagonalFill</a></li>
-<li><a href="#matrixfill">MatrixFill</a></li>
-<li><a href="#blockfill">BlockFill</a></li>
+<li><a href="#struct-svd" id="toc-struct-svd">struct SVD</a></li>
+<li><a href="#struct-eigen" id="toc-struct-eigen">struct Eigen</a></li>
+<li><a href="#column" id="toc-column">Column</a></li>
+<li><a href="#row" id="toc-row">Row</a></li>
+<li><a href="#columnfill" id="toc-columnfill">ColumnFill</a></li>
+<li><a href="#rowfill" id="toc-rowfill">RowFill</a></li>
+<li><a href="#diagonalfill" id="toc-diagonalfill">DiagonalFill</a></li>
+<li><a href="#abovediagonalfill"
+id="toc-abovediagonalfill">AboveDiagonalFill</a></li>
+<li><a href="#belowdiagonalfill"
+id="toc-belowdiagonalfill">BelowDiagonalFill</a></li>
+<li><a href="#matrixfill" id="toc-matrixfill">MatrixFill</a></li>
+<li><a href="#blockfill" id="toc-blockfill">BlockFill</a></li>
 </ul></li>
-<li><a href="#intmatrix">IntMatrix</a></li>
-<li><a href="#boolmatrix">BoolMatrix</a></li>
+<li><a href="#intmatrix" id="toc-intmatrix">IntMatrix</a></li>
+<li><a href="#boolmatrix" id="toc-boolmatrix">BoolMatrix</a></li>
 </ul></li>
 </ul>
 </div>
 <h1 id="matrix">Matrix</h1>
-<p>A <code>Matrix</code> is a struct that holds information about a matrix that has been allocated inside R. The data is:</p>
+<p>A <code>Matrix</code> is a struct that holds information about a
+matrix that has been allocated inside R. The data is:</p>
 <pre><code>long rows;
 long cols;
 RData data;
 double * ptr;</code></pre>
-<p>where <code>rows</code> and <code>cols</code> are what you’d expect, <code>data</code> is the reference to the data allocated by R, and <code>ptr</code> is a pointer to the underlying data array. Allocation of a new matrix is done by R. <code>ptr</code> allows access and setting of elements to be done without involving R, which in many cases is the bottleneck when using R for simulations or other situations that require working with individual elements. It also allows speed gains for reasons that may be surprising. Consider this code in R:</p>
+<p>where <code>rows</code> and <code>cols</code> are what you’d expect,
+<code>data</code> is the reference to the data allocated by R, and
+<code>ptr</code> is a pointer to the underlying data array. Allocation
+of a new matrix is done by R. <code>ptr</code> allows access and setting
+of elements to be done without involving R, which in many cases is the
+bottleneck when using R for simulations or other situations that require
+working with individual elements. It also allows speed gains for reasons
+that may be surprising. Consider this code in R:</p>
 <pre><code>m[1:3, 2:4] &lt;- m2</code></pre>
-<p>The underlying data structure might change when you assign to a <code>Matrix</code>, due to R’s delayed copying. Imagine doing that in the middle of a loop that is executed millions of times. The equivalent code in D looks like this:</p>
+<p>The underlying data structure might change when you assign to a
+<code>Matrix</code>, due to R’s delayed copying. Imagine doing that in
+the middle of a loop that is executed millions of times. The equivalent
+code in D looks like this:</p>
 <pre><code>m[1..3, 2..4] = m2;</code></pre>
-<p>The dimensions of <code>m2</code> can be confirmed to match <code>m[1..3, 2..4]</code> and the corresponding elements of <code>m2</code> can be copied into the right place in <code>m</code> directly by using <code>ptr</code>. There is never a need to reallocate <code>m</code> and copy its elements for this operation.</p>
+<p>The dimensions of <code>m2</code> can be confirmed to match
+<code>m[1..3, 2..4]</code> and the corresponding elements of
+<code>m2</code> can be copied into the right place in <code>m</code>
+directly by using <code>ptr</code>. There is never a need to reallocate
+<code>m</code> and copy its elements for this operation.</p>
 <h1 id="functionality">Functionality</h1>
 <h2 id="construction">Construction</h2>
 <h3 id="thislong-r-long-c">this(long r, long c)</h3>
 <pre><code>auto m = Matrix(4, 6);</code></pre>
-<p>Allocates a new (r x c) Matrix in R. It has a unique name that’s stored in <code>data</code>. The pointer <code>ptr</code> points to the underlying data array of length rc. Note that <code>ptr</code> changes over time (even frequently, depending on what you’re doing). It’s rarely a good idea to store <code>ptr</code> anywhere else.</p>
+<p>Allocates a new (r x c) Matrix in R. It has a unique name that’s
+stored in <code>data</code>. The pointer <code>ptr</code> points to the
+underlying data array of length rc. Note that <code>ptr</code> changes
+over time (even frequently, depending on what you’re doing). It’s rarely
+a good idea to store <code>ptr</code> anywhere else.</p>
 <h3 id="thismatrix-m">this(Matrix m)</h3>
-<p>Allocates a new Matrix with the same dimensions as <code>m</code>. Makes a copy of the data in <code>m</code>.</p>
+<p>Allocates a new Matrix with the same dimensions as <code>m</code>.
+Makes a copy of the data in <code>m</code>.</p>
 <h3 id="thissubmatrix-sm">this(Submatrix sm)</h3>
-<p>Allocates a new Matrix with the same dimensions as <code>sm</code>. Makes a copy of the data in <code>sm</code>.</p>
+<p>Allocates a new Matrix with the same dimensions as <code>sm</code>.
+Makes a copy of the data in <code>sm</code>.</p>
 <h3 id="thisvector-v">this(Vector v)</h3>
-<p>Copies the elements of <code>v</code> into a newly allocated Matrix with dimensions (v.length x 1).</p>
+<p>Copies the elements of <code>v</code> into a newly allocated Matrix
+with dimensions (v.length x 1).</p>
 <h3 id="thisvector-v-long-r-long-c">this(Vector v, long r, long c)</h3>
-<p>Copies the elements of <code>v</code> into a newly allocated Matrix with dimensions (r x c). Fills by column, not row.</p>
+<p>Copies the elements of <code>v</code> into a newly allocated Matrix
+with dimensions (r x c). Fills by column, not row.</p>
 <h3 id="dup">dup</h3>
-<p>Allocates a new Matrix of the same dimension and copies the elements into it.</p>
+<p>Allocates a new Matrix of the same dimension and copies the elements
+into it.</p>
 <h3 id="thisrdata-rd">this(RData rd)</h3>
-<p>Should rarely be used in user code. Creates a new Matrix and copies the data into it. If the Robj inside <code>rd</code> is a Matrix, the dimensions will be the same as that Matrix. If the Robj is a Vector, it will be a Matrix with one column.</p>
+<p>Should rarely be used in user code. Creates a new Matrix and copies
+the data into it. If the Robj inside <code>rd</code> is a Matrix, the
+dimensions will be the same as that Matrix. If the Robj is a Vector, it
+will be a Matrix with one column.</p>
 <h3 id="thisstring-code">this(string code)</h3>
-<p>Creates a new Matrix and copies the output of evaluating <code>code</code> into it. If <code>code</code> evaluates to a Matrix, the dimensions will be the same as that Matrix. If the Robj is a Vector, it will be a Matrix with one column.</p>
+<p>Creates a new Matrix and copies the output of evaluating
+<code>code</code> into it. If <code>code</code> evaluates to a Matrix,
+the dimensions will be the same as that Matrix. If the Robj is a Vector,
+it will be a Matrix with one column.</p>
 <h3 id="examples">Examples</h3>
 <pre><code>auto m1 = Matrix(10, 25);
 auto m2 = Matrix(m1); // R creates a copy of m1
@@ -142,52 +253,103 @@ auto m5 = Matrix(v, 2, 2); // Matrix with two columns and two rows
 auto m6 = m5.dup;</code></pre>
 <h2 id="indexing">Indexing</h2>
 <h3 id="overview">Overview</h3>
-<p>Multidimensional slicing allows the use of standard matrix notation. Do keep in mind that D indexing starts at 0, while R indexing starts at 1.</p>
+<p>Multidimensional slicing allows the use of standard matrix notation.
+Do keep in mind that D indexing starts at 0, while R indexing starts at
+1.</p>
 <pre><code>m[1,4]
 m[1..3, 4]
 m[1..3, 4..8]
 m[3, 0..$] // $ has the usual meaning; takes all elements of row 3</code></pre>
-<p>For convenience and readability, there is a special struct type that denotes all elements of a row or column:</p>
+<p>For convenience and readability, there is a special struct type that
+denotes all elements of a row or column:</p>
 <pre><code>m[3, _all] // All elements of the third row
 m[_all, 3] // All elements of the third column
 m[_all, _all] // The entire matrix</code></pre>
-<p>You can pull out a block with non-consecutive rows and/or columns similar to the way it’s done in R:</p>
+<p>You can pull out a block with non-consecutive rows and/or columns
+similar to the way it’s done in R:</p>
 <pre><code>m[3, [1, 4, 9]] // Column 1, 4, and 9 of row 3</code></pre>
 <p>The R equivalent is <code>m[4, c(2, 5, 10)]</code>.</p>
-<h3 id="operations-that-avoid-allocating-a-new-matrix">Operations that avoid allocating a new Matrix</h3>
-<p>Excessive allocation of new Matrix structs will quickly degrade performance. You are assured of not allocating a new matrix if you accessing a single element like this:</p>
+<h3 id="operations-that-avoid-allocating-a-new-matrix">Operations that
+avoid allocating a new Matrix</h3>
+<p>Excessive allocation of new Matrix structs will quickly degrade
+performance. You are assured of not allocating a new matrix if you
+accessing a single element like this:</p>
 <pre><code>double x = m[4,7];</code></pre>
-<p>In fact, that code works directly with the pointer to the underlying data array, so R is not involved in the operation at all. The above is equivalent to something like this:</p>
+<p>In fact, that code works directly with the pointer to the underlying
+data array, so R is not involved in the operation at all. The above is
+equivalent to something like this:</p>
 <pre><code>double x = m.ptr[39];</code></pre>
-<p>As long as you assign to elements directly with D, there will never be a new allocation, and you will get C-levels of performance. This code:</p>
+<p>As long as you assign to elements directly with D, there will never
+be a new allocation, and you will get C-levels of performance. This
+code:</p>
 <pre><code>x[0, 1..4] = [1.1, 2.2, 3.3];</code></pre>
 <p>is the equivalent of something like</p>
 <pre><code>x.ptr[9..12] = [1.1, 2.2, 3.3];</code></pre>
-<p>R is not involved and there is a guarantee that there will not be a new allocation. You can use a Submatrix to create a reference to a Matrix. Operations on a Submatrix do not call into R and do not allocate a new Matrix. A Submatrix is created by calling <code>reference</code> or <code>sub</code>:</p>
+<p>R is not involved and there is a guarantee that there will not be a
+new allocation. You can use a Submatrix to create a reference to a
+Matrix. Operations on a Submatrix do not call into R and do not allocate
+a new Matrix. A Submatrix is created by calling <code>reference</code>
+or <code>sub</code>:</p>
 <pre><code>// These are equivalent
 Submatrix sm = m.reference();
 auto sm = m.sub;</code></pre>
 <h3 id="performance-considerations">Performance considerations</h3>
-<p>This library is designed to facilitate quickly writing code that is correct and reasonably performant by default. Computationally intensive programs that make heavy use of matrix operations may require additional effort to get reasonable performance. Here are a few tips to keep in mind.</p>
-<p>First, avoid allocation where possible. Reuse allocated Matrix and Vector memory as much as possible. There’s nothing specific to this library about this recommendation; this is the most basic optimization for any computationally-intensive program written in any language. You might be tempted to go further and do your own array allocations. That probably won’t be a good use of your time unless you have a faster memory allocator than the one used by R, which seems unlikely.</p>
-<p>Second, most of the time the default operations for matrix multiplication, solution of equations, and so on will be fast. That’s because the underlying calculations are done by C and Fortran libraries such as BLAS. You won’t gain much by rewriting your code to use BLAS for matrix multiplication since that’s already being done. Where that strategy will work is when you allocate Matrix structs at the start of a loop and then reuse them. You can write your own calls to BLAS’s <code>dgemm</code> to do the matrix multiplication. Beyond this type of optimization, though, you’re most likely wasting your time.</p>
-<p>Third, anything that goes through R and returns more than a single element might allocate a new Matrix. As an example, this slicing operation returns a new (2 x 2) matrix:</p>
+<p>This library is designed to facilitate quickly writing code that is
+correct and reasonably performant by default. Computationally intensive
+programs that make heavy use of matrix operations may require additional
+effort to get reasonable performance. Here are a few tips to keep in
+mind.</p>
+<p>First, avoid allocation where possible. Reuse allocated Matrix and
+Vector memory as much as possible. There’s nothing specific to this
+library about this recommendation; this is the most basic optimization
+for any computationally-intensive program written in any language. You
+might be tempted to go further and do your own array allocations. That
+probably won’t be a good use of your time unless you have a faster
+memory allocator than the one used by R, which seems unlikely.</p>
+<p>Second, most of the time the default operations for matrix
+multiplication, solution of equations, and so on will be fast. That’s
+because the underlying calculations are done by C and Fortran libraries
+such as BLAS. You won’t gain much by rewriting your code to use BLAS for
+matrix multiplication since that’s already being done. Where that
+strategy will work is when you allocate Matrix structs at the start of a
+loop and then reuse them. You can write your own calls to BLAS’s
+<code>dgemm</code> to do the matrix multiplication. Beyond this type of
+optimization, though, you’re most likely wasting your time.</p>
+<p>Third, anything that goes through R and returns more than a single
+element might allocate a new Matrix. As an example, this slicing
+operation returns a new (2 x 2) matrix:</p>
 <pre><code>m[0..2, 0..2];</code></pre>
 <p>Suppose you’re doing this operation:</p>
 <pre><code>m1 = m[0..2, 0..2];</code></pre>
-<p>The right side allocates a new Matrix, the elements of that block of <code>m</code> will be copied into that new Matrix, and then those elements will be copied into <code>m1</code>. Since the right side will never be used again, the new Matrix will be destroyed. There is no easy solution to this. In this example</p>
+<p>The right side allocates a new Matrix, the elements of that block of
+<code>m</code> will be copied into that new Matrix, and then those
+elements will be copied into <code>m1</code>. Since the right side will
+never be used again, the new Matrix will be destroyed. There is no easy
+solution to this. In this example</p>
 <pre><code>auto m2 = m[0..2, 0..2];</code></pre>
-<p>you want the right side to return a new Matrix. You can be explicit that you don’t want to allocate a new Matrix by using a Submatrix, which is a reference to the underlying Matrix.</p>
+<p>you want the right side to return a new Matrix. You can be explicit
+that you don’t want to allocate a new Matrix by using a Submatrix, which
+is a reference to the underlying Matrix.</p>
 <pre><code>auto sm = m.reference;
 // Alternative syntax: auto sm = m.sub;
 // Submatrix, avoids a copy
 m2[0..2, 0..2] = sm[0..2, 0..2];
 // New Matrix; calls the Matrix constructor
 Matrix m3 = sm[0..2, 0..2]; </code></pre>
-<p>In general, if you want the best performance, you should be creating Submatrix structs all over and working with them. Why this is not the default behavior is explained in the next section.</p>
-<h3 id="shouldnt-slicing-return-a-reference">Shouldn’t slicing return a reference?</h3>
-<p>One could make the argument that any time you take a slice, it should return a reference to the corresponding parts of the matrix, not a new matrix with those elements copied into it. That’s consistent with D’s array slicing, where <code>v[1..4]</code> is a reference to that part of the array, and if you want a copy, you have to use <code>dup</code>. Indeed, that was the initial design, but this fails spectacularly unless you’re really careful.</p>
-<p>Consider how slices being references can go wrong in vanilla D code:</p>
+<p>In general, if you want the best performance, you should be creating
+Submatrix structs all over and working with them. Why this is not the
+default behavior is explained in the next section.</p>
+<h3 id="shouldnt-slicing-return-a-reference">Shouldn’t slicing return a
+reference?</h3>
+<p>One could make the argument that any time you take a slice, it should
+return a reference to the corresponding parts of the matrix, not a new
+matrix with those elements copied into it. That’s consistent with D’s
+array slicing, where <code>v[1..4]</code> is a reference to that part of
+the array, and if you want a copy, you have to use <code>dup</code>.
+Indeed, that was the initial design, but this fails spectacularly unless
+you’re really careful.</p>
+<p>Consider how slices being references can go wrong in vanilla D
+code:</p>
 <pre><code>import std;
 void main() {
     auto z = [1.1, 2, 3];
@@ -201,11 +363,36 @@ void main() {
     writeln(z.ptr);
     writeln(z2.ptr);
 }</code></pre>
-<p>If you’re not careful, <code>z2</code> might not be pointing to what you think it’s pointing to, and you might end up with a disastrous outcome. The good news is that you’re probably not going to run into many problems writing vanilla D code with slices (at least I don’t).</p>
-<p>The same problem exists when slicing returns a reference to the Matrix, but on a bigger scale. It’s quite common to do things like take a row or a column of a Matrix in numerical code, and operations such as modifying the elements of a Matrix will generally lead to a reallocation, much more so than with D’s built-in arrays. Holding a copy of the pointer simply does not work because the probability of it becoming invalid is so high. It’s more complicated than writing C.</p>
-<p>I considered an alternative solution. Rather than storing a pointer to the underlying data array, I can store the name of the variable in the Submatrix. That adds considerable overhead. On <em>every</em> access, you have to request the Robj that goes with the name, and then you have to get the pointer to the underlying data array. It would be an understatement to say this is inefficient.</p>
-<p>Something that might work is to have the Submatrix hold a pointer to the Matrix. Then on each access, grab the pointer to the data array. While I won’t rule out doing this in the future, since the syntax would be convenient and it would be consistent with other slicing in D, I’m hesitant to add a second pointer. Someone wanting speed, which is really the only reason to put up with the inconvenience of a reference type, is unlikely to want an extra level of indirection.</p>
-<p>For better or worse, the current design requires you to explicitly specify that you want a reference. That’s the clearest for the reader of the code and delivers the best performance. Almost certainly something shorter than <code>reference</code> will be used. You can limit the use of references to only those cases where they’re crucial for performance, and you can limit the set of opportunities to mess things up.</p>
+<p>If you’re not careful, <code>z2</code> might not be pointing to what
+you think it’s pointing to, and you might end up with a disastrous
+outcome. The good news is that you’re probably not going to run into
+many problems writing vanilla D code with slices (at least I don’t).</p>
+<p>The same problem exists when slicing returns a reference to the
+Matrix, but on a bigger scale. It’s quite common to do things like take
+a row or a column of a Matrix in numerical code, and operations such as
+modifying the elements of a Matrix will generally lead to a
+reallocation, much more so than with D’s built-in arrays. Holding a copy
+of the pointer simply does not work because the probability of it
+becoming invalid is so high. It’s more complicated than writing C.</p>
+<p>I considered an alternative solution. Rather than storing a pointer
+to the underlying data array, I can store the name of the variable in
+the Submatrix. That adds considerable overhead. On <em>every</em>
+access, you have to request the Robj that goes with the name, and then
+you have to get the pointer to the underlying data array. It would be an
+understatement to say this is inefficient.</p>
+<p>Something that might work is to have the Submatrix hold a pointer to
+the Matrix. Then on each access, grab the pointer to the data array.
+While I won’t rule out doing this in the future, since the syntax would
+be convenient and it would be consistent with other slicing in D, I’m
+hesitant to add a second pointer. Someone wanting speed, which is really
+the only reason to put up with the inconvenience of a reference type, is
+unlikely to want an extra level of indirection.</p>
+<p>For better or worse, the current design requires you to explicitly
+specify that you want a reference. That’s the clearest for the reader of
+the code and delivers the best performance. Almost certainly something
+shorter than <code>reference</code> will be used. You can limit the use
+of references to only those cases where they’re crucial for performance,
+and you can limit the set of opportunities to mess things up.</p>
 <h2 id="other-functions">Other Functions</h2>
 <p>These work as expected, so there’s not much elaboration needed.</p>
 <h3 id="vector-rowsums">Vector rowSums()</h3>
@@ -213,58 +400,102 @@ void main() {
 <h3 id="vector-rowmeans">Vector rowMeans()</h3>
 <h3 id="vector-colmeans">Vector colMeans()</h3>
 <h3 id="vector-rowlong-ii">Vector row(long ii)</h3>
-<p>Returns a newly allocated Vector with the elements of row ii copied into it.</p>
+<p>Returns a newly allocated Vector with the elements of row ii copied
+into it.</p>
 <h3 id="vector-columnlong-ii">Vector column(long ii)</h3>
-<p>Returns a newly allocated Vector with the elements of column ii copied into it.</p>
+<p>Returns a newly allocated Vector with the elements of column ii
+copied into it.</p>
 <h3 id="vector-lastrow">Vector lastrow()</h3>
-<p>Returns a newly allocated Vector with the elements of the last row copied into it.</p>
+<p>Returns a newly allocated Vector with the elements of the last row
+copied into it.</p>
 <h3 id="vector-lastcolumn">Vector lastcolumn()</h3>
-<p>Returns a newly allocated Vector with the elements of the last column copied into it.</p>
-<h3 id="matrix-matmulmatrix-x-matrix-y">Matrix matmul(Matrix x, Matrix y)</h3>
-<p>Returns a newly allocated Matrix holding the product of <code>x</code> and <code>y</code>. Note that this is matrix multiplication, not element-by-element multiplication. The equivalent of R’s <code>%*%</code> operator.</p>
-<h3 id="matrix-matmulvector-v-matrix-y">Matrix matmul(Vector v, Matrix y)</h3>
-<p>Converts <code>v</code> to a Matrix with one column, then does matrix multiplication.</p>
-<h3 id="matrix-matmulmatrix-x-vector-v">Matrix matmul(Matrix x, Vector v)</h3>
-<p>Converts <code>v</code> to a Matrix with one column, then does matrix multiplication.</p>
-<h3 id="matrix-elmulmatrix-x-matrix-y">Matrix elmul(Matrix x, Matrix y)</h3>
-<p>Element-by-element multiplication of x and y. Explicit naming is used to avoid confusion.</p>
-<h3 id="matrix-plusmatrix-x-matrix-y">Matrix plus(Matrix x, Matrix y)</h3>
-<p>Returns a newly allocated matrix holding the sum of <code>x</code> and <code>y</code>.</p>
-<h3 id="matrix-minusmatrix-x-matrix-y">Matrix minus(Matrix x, Matrix y)</h3>
+<p>Returns a newly allocated Vector with the elements of the last column
+copied into it.</p>
+<h3 id="matrix-matmulmatrix-x-matrix-y">Matrix matmul(Matrix x, Matrix
+y)</h3>
+<p>Returns a newly allocated Matrix holding the product of
+<code>x</code> and <code>y</code>. Note that this is matrix
+multiplication, not element-by-element multiplication. The equivalent of
+R’s <code>%*%</code> operator.</p>
+<h3 id="matrix-matmulvector-v-matrix-y">Matrix matmul(Vector v, Matrix
+y)</h3>
+<p>Converts <code>v</code> to a Matrix with one column, then does matrix
+multiplication.</p>
+<h3 id="matrix-matmulmatrix-x-vector-v">Matrix matmul(Matrix x, Vector
+v)</h3>
+<p>Converts <code>v</code> to a Matrix with one column, then does matrix
+multiplication.</p>
+<h3 id="matrix-elmulmatrix-x-matrix-y">Matrix elmul(Matrix x, Matrix
+y)</h3>
+<p>Element-by-element multiplication of x and y. Explicit naming is used
+to avoid confusion.</p>
+<h3 id="matrix-plusmatrix-x-matrix-y">Matrix plus(Matrix x, Matrix
+y)</h3>
+<p>Returns a newly allocated matrix holding the sum of <code>x</code>
+and <code>y</code>.</p>
+<h3 id="matrix-minusmatrix-x-matrix-y">Matrix minus(Matrix x, Matrix
+y)</h3>
 <p>Returns a newly allocated matrix holding <code>x - y</code>.</p>
 <h3 id="matrix-divmatrix-x-matrix-y">Matrix div(Matrix x, Matrix y)</h3>
-<p>Returns a newly allocated matrix holding the element-by-element division <code>x / y</code>.</p>
+<p>Returns a newly allocated matrix holding the element-by-element
+division <code>x / y</code>.</p>
 <h3 id="matrix-mulmatrix-x-double-a">Matrix mul(Matrix x, double a)</h3>
 <p>Returns a newly allocated matrix holding <code>ax</code>.</p>
-<h3 id="matrix-plusmatrix-x-double-a">Matrix plus(Matrix x, double a)</h3>
-<p>Returns a newly allocated matrix holding the result of adding <code>a</code> to every element of <code>x</code>.</p>
-<h3 id="matrix-minusmatrix-x-double-a">Matrix minus(Matrix x, double a)</h3>
-<p>Returns a newly allocated matrix holding the result of subtracting <code>a</code> from every element of <code>x</code>.</p>
+<h3 id="matrix-plusmatrix-x-double-a">Matrix plus(Matrix x, double
+a)</h3>
+<p>Returns a newly allocated matrix holding the result of adding
+<code>a</code> to every element of <code>x</code>.</p>
+<h3 id="matrix-minusmatrix-x-double-a">Matrix minus(Matrix x, double
+a)</h3>
+<p>Returns a newly allocated matrix holding the result of subtracting
+<code>a</code> from every element of <code>x</code>.</p>
 <h3 id="matrix-divmatrix-x-double-a">Matrix div(Matrix x, double a)</h3>
-<p>Returns a newly allocated matrix holding the result of dividing every element of <code>x</code> by <code>a</code>.</p>
+<p>Returns a newly allocated matrix holding the result of dividing every
+element of <code>x</code> by <code>a</code>.</p>
 <h3 id="matrix-muldouble-a-matrix-x">Matrix mul(double a, Matrix x)</h3>
 <p>Returns a newly allocated matrix holding <code>ax</code>.</p>
-<h3 id="matrix-plusdouble-a-matrix-x">Matrix plus(double a, Matrix x)</h3>
-<p>Returns a newly allocated matrix holding the result of adding <code>a</code> to every element of <code>x</code>.</p>
-<h3 id="matrix-minusdouble-a-matrix-x">Matrix minus(double a, Matrix x)</h3>
-<p>Returns a newly allocated matrix holding the result of subtracting every element of <code>x</code> from <code>a</code>.</p>
+<h3 id="matrix-plusdouble-a-matrix-x">Matrix plus(double a, Matrix
+x)</h3>
+<p>Returns a newly allocated matrix holding the result of adding
+<code>a</code> to every element of <code>x</code>.</p>
+<h3 id="matrix-minusdouble-a-matrix-x">Matrix minus(double a, Matrix
+x)</h3>
+<p>Returns a newly allocated matrix holding the result of subtracting
+every element of <code>x</code> from <code>a</code>.</p>
 <h3 id="matrix-divdouble-a-matrix-x">Matrix div(double a, Matrix x)</h3>
-<p>Returns a newly allocated matrix holding the result of dividing a by every element of <code>x</code>.</p>
+<p>Returns a newly allocated matrix holding the result of dividing a by
+every element of <code>x</code>.</p>
 <h3 id="matrix-tmatrix-x">Matrix t(Matrix x)</h3>
-<p>Returns a newly allocated Matrix holding the transpose of <code>x</code>.</p>
+<p>Returns a newly allocated Matrix holding the transpose of
+<code>x</code>.</p>
 <h3 id="matrix-solvematrix-x">Matrix solve(Matrix x)</h3>
-<p>Following R, returns a newly allocated Matrix holding the inverse of <code>x</code>. See <a href="https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/solve">the R documentation</a>.</p>
-<h3 id="matrix-solvematrix-a-matrix-b">Matrix solve(Matrix a, Matrix b)</h3>
-<p>Solution of a system of equations. Solves <code>aX=b</code> for <code>X</code>. See <a href="https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/solve">the R documentation</a>.</p>
-<h3 id="vector-solvematrix-a-vector-b">Vector solve(Matrix a, Vector b)</h3>
-<p>Solution of a system of equations. Solves <code>aX=b</code> for <code>X</code>. See <a href="https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/solve">the R documentation</a>.</p>
+<p>Following R, returns a newly allocated Matrix holding the inverse of
+<code>x</code>. See <a
+href="https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/solve">the
+R documentation</a>.</p>
+<h3 id="matrix-solvematrix-a-matrix-b">Matrix solve(Matrix a, Matrix
+b)</h3>
+<p>Solution of a system of equations. Solves <code>aX=b</code> for
+<code>X</code>. See <a
+href="https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/solve">the
+R documentation</a>.</p>
+<h3 id="vector-solvematrix-a-vector-b">Vector solve(Matrix a, Vector
+b)</h3>
+<p>Solution of a system of equations. Solves <code>aX=b</code> for
+<code>X</code>. See <a
+href="https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/solve">the
+R documentation</a>.</p>
 <h3 id="matrix-invmatrix-x">Matrix inv(Matrix x)</h3>
 <p>Same as <code>solve(x)</code>.</p>
 <h3 id="vector-diagmatrix-x">Vector diag(Matrix x)</h3>
-<p>Returns a newly allocated Vector holding the elements of the diagonal of <code>x</code>. <code>x</code> is required to be square.</p>
-<h3 id="matrix-kroneckermatrix-x-matrix-y">Matrix kronecker(Matrix x, Matrix y)</h3>
-<h3 id="matrix-crossprodmatrix-x-matrix-y">Matrix crossprod(Matrix x, Matrix y)</h3>
-<h3 id="matrix-tcrossprodmatrix-x-matrix-y">Matrix tcrossprod(Matrix x, Matrix y)</h3>
+<p>Returns a newly allocated Vector holding the elements of the diagonal
+of <code>x</code>. <code>x</code> is required to be square.</p>
+<h3 id="matrix-kroneckermatrix-x-matrix-y">Matrix kronecker(Matrix x,
+Matrix y)</h3>
+<h3 id="matrix-crossprodmatrix-x-matrix-y">Matrix crossprod(Matrix x,
+Matrix y)</h3>
+<h3 id="matrix-tcrossprodmatrix-x-matrix-y">Matrix tcrossprod(Matrix x,
+Matrix y)</h3>
 <h3 id="matrix-crossprodmatrix-x">Matrix crossprod(Matrix x)</h3>
 <h3 id="matrix-tcrossprodmatrix-x">Matrix tcrossprod(Matrix x)</h3>
 <h3 id="double-detmatrix-x">double det(Matrix x)</h3>
@@ -272,44 +503,74 @@ void main() {
 <p>Returns an (ii x ii) identity matrix.</p>
 <h3 id="matrix-eyelong-ii">Matrix eye(long ii)</h3>
 <p>Returns an (ii x ii) identity matrix.</p>
-<h3 id="matrix-cbindmatrix-m-vector-v">Matrix cbind(Matrix m, Vector v)</h3>
-<p>Add v as a new column to m. A new Matrix is allocated. m is not affected.</p>
-<h3 id="matrix-rbindmatrix-m-vector-v">Matrix rbind(Matrix m, Vector v)</h3>
-<p>Add v as a new row to m. A new Matrix is allocated. m is not affected.</p>
-<h3 id="matrix-cbindmatrix-m-double-arr">Matrix cbind(Matrix m, double[] arr)</h3>
-<p>Add arr as a new column to m. A new Matrix is allocated. m is not affected.</p>
-<h3 id="matrix-rbindmatrix-m-double-arr">Matrix rbind(Matrix m, double[] arr)</h3>
-<p>Add arr as a new row to m. A new Matrix is allocated. m is not affected.</p>
+<h3 id="matrix-cbindmatrix-m-vector-v">Matrix cbind(Matrix m, Vector
+v)</h3>
+<p>Add v as a new column to m. A new Matrix is allocated. m is not
+affected.</p>
+<h3 id="matrix-rbindmatrix-m-vector-v">Matrix rbind(Matrix m, Vector
+v)</h3>
+<p>Add v as a new row to m. A new Matrix is allocated. m is not
+affected.</p>
+<h3 id="matrix-cbindmatrix-m-double-arr">Matrix cbind(Matrix m, double[]
+arr)</h3>
+<p>Add arr as a new column to m. A new Matrix is allocated. m is not
+affected.</p>
+<h3 id="matrix-rbindmatrix-m-double-arr">Matrix rbind(Matrix m, double[]
+arr)</h3>
+<p>Add arr as a new row to m. A new Matrix is allocated. m is not
+affected.</p>
 <h2 id="other-structs">Other structs</h2>
 <h3 id="struct-svd">struct SVD</h3>
-<p>A struct holding the results of a call to <code>svd</code>. See <a href="https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/svd">the details here</a>.</p>
+<p>A struct holding the results of a call to <code>svd</code>. See <a
+href="https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/svd">the
+details here</a>.</p>
 <pre><code>auto s = SVD(m);
 Vector d = s.d; // See the R documentation for the interpretation of these members
 Matrix u = s.u;
 Matrix v = s.v;</code></pre>
 <h3 id="struct-eigen">struct Eigen</h3>
-<p>A struct holding the results of a call to <code>eigen</code>. See <a href="https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/eigen">the details here</a>.</p>
+<p>A struct holding the results of a call to <code>eigen</code>. See <a
+href="https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/eigen">the
+details here</a>.</p>
 <pre><code>auto e = Eigen(m);
 Vector values = e.values; // See the R documentation for the interpretation of these members
 Matrix vectors = m.vectors;</code></pre>
 <h3 id="column">Column</h3>
-<p>Creates a reference to one column of a matrix, for convenience. You can get and set individual elements. Is a range, so you can use it with foreach.</p>
+<p>Creates a reference to one column of a matrix, for convenience. You
+can get and set individual elements. Is a range, so you can use it with
+foreach.</p>
 <h3 id="row">Row</h3>
-<p>Creates a reference to one row of a matrix, for convenience. You can get and set individual elements. Is a range, so you can use it with foreach.</p>
+<p>Creates a reference to one row of a matrix, for convenience. You can
+get and set individual elements. Is a range, so you can use it with
+foreach.</p>
 <h3 id="columnfill">ColumnFill</h3>
-<p>Used to fill all the elements of one column of a matrix safely. See the discussion in <a href="vector.html#struct-fill">Fill for Vector</a>.</p>
+<p>Used to fill all the elements of one column of a matrix safely. See
+the discussion in <a href="vector.html#struct-fill">Fill for
+Vector</a>.</p>
 <h3 id="rowfill">RowFill</h3>
-<p>Used to fill all the elements of one column of a matrix safely. See the discussion in <a href="vector.html#struct-fill">Fill for Vector</a>.</p>
+<p>Used to fill all the elements of one column of a matrix safely. See
+the discussion in <a href="vector.html#struct-fill">Fill for
+Vector</a>.</p>
 <h3 id="diagonalfill">DiagonalFill</h3>
-<p>Used to fill all the elements of the diagonal of a matrix safely. See the discussion in <a href="vector.html#struct-fill">Fill for Vector</a>.</p>
+<p>Used to fill all the elements of the diagonal of a matrix safely. See
+the discussion in <a href="vector.html#struct-fill">Fill for
+Vector</a>.</p>
 <h3 id="abovediagonalfill">AboveDiagonalFill</h3>
-<p>Used to fill all the elements above the diagonal of a matrix safely, filling by column. See the discussion in <a href="vector.html#struct-fill">Fill for Vector</a>.</p>
+<p>Used to fill all the elements above the diagonal of a matrix safely,
+filling by column. See the discussion in <a
+href="vector.html#struct-fill">Fill for Vector</a>.</p>
 <h3 id="belowdiagonalfill">BelowDiagonalFill</h3>
-<p>Used to fill all the elements below the diagonal of a matrix safely, filling by column. See the discussion in <a href="vector.html#struct-fill">Fill for Vector</a>.</p>
+<p>Used to fill all the elements below the diagonal of a matrix safely,
+filling by column. See the discussion in <a
+href="vector.html#struct-fill">Fill for Vector</a>.</p>
 <h3 id="matrixfill">MatrixFill</h3>
-<p>Used to fill all the elements of a matrix safely, filling by column. See the discussion in <a href="vector.html#struct-fill">Fill for Vector</a>.</p>
+<p>Used to fill all the elements of a matrix safely, filling by column.
+See the discussion in <a href="vector.html#struct-fill">Fill for
+Vector</a>.</p>
 <h3 id="blockfill">BlockFill</h3>
-<p>Used to fill all the elements of a block of a matrix safely, filling by column. See the discussion in <a href="vector.html#struct-fill">Fill for Vector</a>.</p>
+<p>Used to fill all the elements of a block of a matrix safely, filling
+by column. See the discussion in <a href="vector.html#struct-fill">Fill
+for Vector</a>.</p>
 <h2 id="intmatrix">IntMatrix</h2>
 <p>Holds a matrix of int values.</p>
 <h2 id="boolmatrix">BoolMatrix</h2>

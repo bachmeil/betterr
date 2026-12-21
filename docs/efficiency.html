@@ -16,23 +16,47 @@
 <div id="TOC">
 <h1>Contents</h1>
 <ul>
-<li><a href="#isnt-this-slow">Isn’t this slow?</a>
+<li><a href="#isnt-this-slow" id="toc-isnt-this-slow">Isn’t this
+slow?</a>
 <ul>
-<li><a href="#what-this-library-isnt-doing">What this library isn’t doing</a></li>
-<li><a href="#this-is-the-code-youd-actually-write">This is the code you’d actually write</a></li>
-<li><a href="#if-you-want-to-optimize-it-further">If you want to optimize it further</a></li>
-<li><a href="#youre-actually-calling-a-c-library">You’re actually calling a C library</a></li>
-<li><a href="#but-your-program-probably-wont-be-slow">But your program probably won’t be slow</a></li>
-<li><a href="#there-are-reasons-other-than-performance-to-write-your-program-in-d">There are reasons other than performance to write your program in D</a></li>
+<li><a href="#what-this-library-isnt-doing"
+id="toc-what-this-library-isnt-doing">What this library isn’t
+doing</a></li>
+<li><a href="#this-is-the-code-youd-actually-write"
+id="toc-this-is-the-code-youd-actually-write">This is the code you’d
+actually write</a></li>
+<li><a href="#if-you-want-to-optimize-it-further"
+id="toc-if-you-want-to-optimize-it-further">If you want to optimize it
+further</a></li>
+<li><a href="#youre-actually-calling-a-c-library"
+id="toc-youre-actually-calling-a-c-library">You’re actually calling a C
+library</a></li>
+<li><a href="#but-your-program-probably-wont-be-slow"
+id="toc-but-your-program-probably-wont-be-slow">But your program
+probably won’t be slow</a></li>
+<li><a
+href="#there-are-reasons-other-than-performance-to-write-your-program-in-d"
+id="toc-there-are-reasons-other-than-performance-to-write-your-program-in-d">There
+are reasons other than performance to write your program in D</a></li>
 </ul></li>
 </ul>
 </div>
 <h1 id="isnt-this-slow">Isn’t this slow?</h1>
 <p>No. It isn’t slow.</p>
-<p>One of the frustrating things about this project is the misconception that calling R means you end up with D code that runs at the same speed as equivalent R code. Using betterr is NOT the equivalent of running R code and capturing the output. Here’s a brief explanation that will hopefully clarify why that’s wrong and why betterr code can be very performant.</p>
+<p>One of the frustrating things about this project is the misconception
+that calling R means you end up with D code that runs at the same speed
+as equivalent R code. Using betterr is NOT the equivalent of running R
+code and capturing the output. Here’s a brief explanation that will
+hopefully clarify why that’s wrong and why betterr code can be very
+performant.</p>
 <h2 id="what-this-library-isnt-doing">What this library isn’t doing</h2>
-<p>Let’s start by destroying the notion that betterr runs R code and captures the output.</p>
-<p>Suppose you’re doing a simple simulation. For each replication, you generate random data for variables y and x, do a linear regression of y on x, and save the slope coefficient. In the alternate universe where betterr runs R code and captures the output, you’d write a loop that looks something like this:</p>
+<p>Let’s start by destroying the notion that betterr runs R code and
+captures the output.</p>
+<p>Suppose you’re doing a simple simulation. For each replication, you
+generate random data for variables y and x, do a linear regression of y
+on x, and save the slope coefficient. In the alternate universe where
+betterr runs R code and captures the output, you’d write a loop that
+looks something like this:</p>
 <pre><code>double[] result;
 foreach(ii; 0..1000) {
   R(&quot;y &lt;- rnorm(200)&quot;);
@@ -40,8 +64,16 @@ foreach(ii; 0..1000) {
   R(&quot;fit &lt;- lm(y ~ x)&quot;);
   result ~= R(&quot;coefficients(fit)[2]&quot;).output.to!double;
 }</code></pre>
-<p>In the above code, <code>R</code> is a function that executes a string of code inside the R interpreter. <code>.output</code> converts the R output into a string. The output string is converted to a numeric type and saved. If this example were realistic, it would be pointless to call into R. You’d be writing strings that are snippets of R code. It would be ugly. It would not take advantage of any of D’s nice features. It would be even slower than R (which TBH is pretty fast for many things these days).</p>
-<h2 id="this-is-the-code-youd-actually-write">This is the code you’d actually write</h2>
+<p>In the above code, <code>R</code> is a function that executes a
+string of code inside the R interpreter. <code>.output</code> converts
+the R output into a string. The output string is converted to a numeric
+type and saved. If this example were realistic, it would be pointless to
+call into R. You’d be writing strings that are snippets of R code. It
+would be ugly. It would not take advantage of any of D’s nice features.
+It would be even slower than R (which TBH is pretty fast for many things
+these days).</p>
+<h2 id="this-is-the-code-youd-actually-write">This is the code you’d
+actually write</h2>
 <p>In reality, your program would look like this:</p>
 <pre><code>double[] result;
 foreach(ii; 0..1000) {
@@ -50,11 +82,23 @@ foreach(ii; 0..1000) {
   auto fit = lm(y, x);
   result ~= fit.beta[1];
 }</code></pre>
-<p>The first thing to note is that it looks like regular D code. There’s not a single snippet of R code.</p>
-<p>Further, note that this is pretty fast out of the box. The <code>rnorm</code> function calls into R, but R calls into C to generate the random numbers. Similarly, the <code>lm</code> function calls into R, but the R code calls a Fortran function, with the convenience of doing various checks to make sure things won’t blow up on you.</p>
-<p><code>fit.beta</code> allows you to access the C array holding the estimated coefficients. Since you’re using a pointer to access the array, <code>fit.beta[1]</code> uses pointer arithmetic to return one element of the array, and it does it at the same speed it’d be done in C.</p>
-<h2 id="if-you-want-to-optimize-it-further">If you want to optimize it further</h2>
-<p>The code above will be plenty fast for most purposes. If you want to optimize it, though, you do have that option. Start by creating Vectors like this:</p>
+<p>The first thing to note is that it looks like regular D code. There’s
+not a single snippet of R code.</p>
+<p>Further, note that this is pretty fast out of the box. The
+<code>rnorm</code> function calls into R, but R calls into C to generate
+the random numbers. Similarly, the <code>lm</code> function calls into
+R, but the R code calls a Fortran function, with the convenience of
+doing various checks to make sure things won’t blow up on you.</p>
+<p><code>fit.beta</code> allows you to access the C array holding the
+estimated coefficients. Since you’re using a pointer to access the
+array, <code>fit.beta[1]</code> uses pointer arithmetic to return one
+element of the array, and it does it at the same speed it’d be done in
+C.</p>
+<h2 id="if-you-want-to-optimize-it-further">If you want to optimize it
+further</h2>
+<p>The code above will be plenty fast for most purposes. If you want to
+optimize it, though, you do have that option. Start by creating Vectors
+like this:</p>
 <pre><code>auto y = Vector(200);
 auto x = Vector(200);</code></pre>
 <p>Now fill in the elements using the GNU Scientific Library:</p>
@@ -69,45 +113,121 @@ foreach(ii; 0..200) {
   auto fit = dqrls(y, x);
   result ~= fit.beta[1];
 }</code></pre>
-<p>These optimizations will be incorporated into betterr over time, so that they’ll be used by default if the external libraries are available. The point of this example is to demonstrate that you can do arbitrary optimizations because you have a D program and D has full control of the data. The reason R is involved is because it adds new functionality that otherwise is not available in a D program.</p>
-<h2 id="youre-actually-calling-a-c-library">You’re actually calling a C library</h2>
-<p>The functionality of the R interpreter is provided by a shared library written in C, called libR.so on Linux. When R does something, it calls functions in that library. Consider the creation of a new vector holding 10 elements:</p>
+<p>These optimizations will be incorporated into betterr over time, so
+that they’ll be used by default if the external libraries are available.
+The point of this example is to demonstrate that you can do arbitrary
+optimizations because you have a D program and D has full control of the
+data. The reason R is involved is because it adds new functionality that
+otherwise is not available in a D program.</p>
+<h2 id="youre-actually-calling-a-c-library">You’re actually calling a C
+library</h2>
+<p>The functionality of the R interpreter is provided by a shared
+library written in C, called libR.so on Linux. When R does something, it
+calls functions in that library. Consider the creation of a new vector
+holding 10 elements:</p>
 <pre><code>double(10)</code></pre>
 <p>The vector is created by calling this C function in libR.so:</p>
 <pre><code>Rf_allocVector(14, 10);</code></pre>
-<p>You don’t need R to allocate a vector. You can call the function inside libR.so directly:</p>
+<p>You don’t need R to allocate a vector. You can call the function
+inside libR.so directly:</p>
 <pre><code>Robj x = Rf_allocVector(14, 10);</code></pre>
-<p>That’s as fast as C, and for good reason - it’s 100% C. R is not involved in any way. You can get a pointer to the underlying data array by doing this:</p>
+<p>That’s as fast as C, and for good reason - it’s 100% C. R is not
+involved in any way. You can get a pointer to the underlying data array
+by doing this:</p>
 <pre><code>double * ptr = REAL(x);</code></pre>
 <p>and you can get or set elements like this:</p>
 <pre><code>double z = ptr[2];
 ptr[6] = 4.7;</code></pre>
-<p>Again, R is not involved. Everything here is D calling C functions and working with pointers. What is really nice is that you may want to call a specialized function that is only written in R. You can pass a pointer to the data to the R interpreter like this:</p>
+<p>Again, R is not involved. Everything here is D calling C functions
+and working with pointers. What is really nice is that you may want to
+call a specialized function that is only written in R. You can pass a
+pointer to the data to the R interpreter like this:</p>
 <pre><code>toR(x, &quot;xx&quot;);</code></pre>
 <p>and then you can call an R function using that data:</p>
 <pre><code>evalR(&quot;plot(xx)&quot;);</code></pre>
 <p>To sum this up,</p>
 <ul>
 <li>betterr provides a wrapper over a large number of C functions.</li>
-<li>You can efficiently pass data between D and R, because you’re only passing a single pointer when you do.</li>
-<li>R provides a very, very large amount of functionality that will never be written in D.</li>
+<li>You can efficiently pass data between D and R, because you’re only
+passing a single pointer when you do.</li>
+<li>R provides a very, very large amount of functionality that will
+never be written in D.</li>
 </ul>
-<p>To be useful, you need a complete set of data structures that are common to both languages. Those data structures need to be convenient to use (you should not have to deal with pointers, for instance) and it should feel like you’re writing an idiomtic D program. This library provides that type of access to R matrix, vector, list, array, data frame, and ts objects. Since R is garbage collected, you need to protect data from the garbage collector. The data structures of this library handle all of that for you automatically.</p>
-<h2 id="but-your-program-probably-wont-be-slow">But your program probably won’t be slow</h2>
-<p>Here are some reasons your program is unlikely to be slow - and will almost always be much faster than R.</p>
-<p><em>Access to the underlying data arrays.</em> As demonstrated above, you have direct access to the data. You get and set elements the same as you would the elements of a <code>double[]</code>. Accessing elements through R brings with it considerable overhead. It checks the type of the arguments, checks for valid data, and so on. You bypass that completely. This alone will lead to big speedups over R.</p>
-<p><em>A lot of R is just a thin wrapper over C functions.</em> If you want to multiply two large matrices, there’ll be a little overhead relative to calling into BLAS directly, but the overhead is minimal relative to the work that needs to be done for the multiplication. Numerous operations like reading in data, estimating regression coefficients, and sorting data are similar, with almost all of the work being done in C.</p>
-<p><em>Convenient library for matrix operations and linear algebra using OpenBLAS.</em> Much of the matrix functionality provided by Gretl has been pulled out into a standalone library. The matrix operations are written in C and linear algebra is done by OpenBLAS. As you’d expect, there are wrappers over the C and OpenBLAS functions that make it easier to write correct, efficient code, and any memory allocated with malloc is wrapped in SafeRefCounted structs, freeing you to spend your time doing your work rather than tracking down memory leaks and segfaults.</p>
-<p><em>Efficient random number generation.</em> The random number generation functionality of the GNU Scientific Library has been stripped out and is available for generating random numbers. A GSL-compatible D implementation of one of L’Ecuyer’s parallel RNG functions. You have access to generators for a wide range of distributions, and you can make full use of all cores on your computer.</p>
-<p><em>You can optimize as much as you want.</em> As long as there’s an interface you can call from D (which includes anything you can call from C or R) you can call it with betterr.</p>
-<p><em>The R API exposes many functions written in C.</em> You can use <a href="https://rstudio.github.io/r-manuals/r-exts/The-R-API.html">the R API</a> for random distributions, a variety of functions, and numerical optimization routines.</p>
-<p><em>Access to R’s optimization routines.</em> Not only do you have access to the built-in routines available with <code>optim</code>, you can call other optimization functions for things like constrained optimization. Examples show how to pass a D function that evaluates the objective function for a choice of the parameters.</p>
-<p><em>Thousands of R packages provide an interface to C, Fortran, and C++ code.</em> You can work directly with the R interface provided to these libraries and R will not be involved.</p>
-<p><em>Internally, some of the functions use compiled functions rather than calling R.</em> Some functions have been written in D rather than calling the R version.</p>
-<p>In short, there are not a lot of things you’d want to do where you’re stuck with what we think of as “R performance”. Additional optimizations beyond those provided by betterr are probably (though not necessarily in every case) a waste of your time.</p>
-<h2 id="there-are-reasons-other-than-performance-to-write-your-program-in-d">There are reasons other than performance to write your program in D</h2>
-<p>One of the things that annoys me is the claim that performance is the only benefit of using D. That’s so far from correct that it’s not even wrong. Maybe you want to add a little statistical/numerical functionality to a D program that is otherwise non-numerical. All you need in that case is the functionality, not 100% optimized performance. D is a good general purpose programming language. You can have all of R’s functionality plus the beauty of static typing and everything else that comes with writing a program in D.</p>
-<p>Along these lines, you can read my thoughts on <a href="scaling.md">scaling to zero here</a>.</p>
+<p>To be useful, you need a complete set of data structures that are
+common to both languages. Those data structures need to be convenient to
+use (you should not have to deal with pointers, for instance) and it
+should feel like you’re writing an idiomtic D program. This library
+provides that type of access to R matrix, vector, list, array, data
+frame, and ts objects. Since R is garbage collected, you need to protect
+data from the garbage collector. The data structures of this library
+handle all of that for you automatically.</p>
+<h2 id="but-your-program-probably-wont-be-slow">But your program
+probably won’t be slow</h2>
+<p>Here are some reasons your program is unlikely to be slow - and will
+almost always be much faster than R.</p>
+<p><em>Access to the underlying data arrays.</em> As demonstrated above,
+you have direct access to the data. You get and set elements the same as
+you would the elements of a <code>double[]</code>. Accessing elements
+through R brings with it considerable overhead. It checks the type of
+the arguments, checks for valid data, and so on. You bypass that
+completely. This alone will lead to big speedups over R.</p>
+<p><em>A lot of R is just a thin wrapper over C functions.</em> If you
+want to multiply two large matrices, there’ll be a little overhead
+relative to calling into BLAS directly, but the overhead is minimal
+relative to the work that needs to be done for the multiplication.
+Numerous operations like reading in data, estimating regression
+coefficients, and sorting data are similar, with almost all of the work
+being done in C.</p>
+<p><em>Convenient library for matrix operations and linear algebra using
+OpenBLAS.</em> Much of the matrix functionality provided by Gretl has
+been pulled out into a standalone library. The matrix operations are
+written in C and linear algebra is done by OpenBLAS. As you’d expect,
+there are wrappers over the C and OpenBLAS functions that make it easier
+to write correct, efficient code, and any memory allocated with malloc
+is wrapped in SafeRefCounted structs, freeing you to spend your time
+doing your work rather than tracking down memory leaks and
+segfaults.</p>
+<p><em>Efficient random number generation.</em> The random number
+generation functionality of the GNU Scientific Library has been stripped
+out and is available for generating random numbers. A GSL-compatible D
+implementation of one of L’Ecuyer’s parallel RNG functions. You have
+access to generators for a wide range of distributions, and you can make
+full use of all cores on your computer.</p>
+<p><em>You can optimize as much as you want.</em> As long as there’s an
+interface you can call from D (which includes anything you can call from
+C or R) you can call it with betterr.</p>
+<p><em>The R API exposes many functions written in C.</em> You can use
+<a href="https://rstudio.github.io/r-manuals/r-exts/The-R-API.html">the
+R API</a> for random distributions, a variety of functions, and
+numerical optimization routines.</p>
+<p><em>Access to R’s optimization routines.</em> Not only do you have
+access to the built-in routines available with <code>optim</code>, you
+can call other optimization functions for things like constrained
+optimization. Examples show how to pass a D function that evaluates the
+objective function for a choice of the parameters.</p>
+<p><em>Thousands of R packages provide an interface to C, Fortran, and
+C++ code.</em> You can work directly with the R interface provided to
+these libraries and R will not be involved.</p>
+<p><em>Internally, some of the functions use compiled functions rather
+than calling R.</em> Some functions have been written in D rather than
+calling the R version.</p>
+<p>In short, there are not a lot of things you’d want to do where you’re
+stuck with what we think of as “R performance”. Additional optimizations
+beyond those provided by betterr are probably (though not necessarily in
+every case) a waste of your time.</p>
+<h2
+id="there-are-reasons-other-than-performance-to-write-your-program-in-d">There
+are reasons other than performance to write your program in D</h2>
+<p>One of the things that annoys me is the claim that performance is the
+only benefit of using D. That’s so far from correct that it’s not even
+wrong. Maybe you want to add a little statistical/numerical
+functionality to a D program that is otherwise non-numerical. All you
+need in that case is the functionality, not 100% optimized performance.
+D is a good general purpose programming language. You can have all of
+R’s functionality plus the beauty of static typing and everything else
+that comes with writing a program in D.</p>
+<p>Along these lines, you can read my thoughts on <a
+href="scaling.md">scaling to zero here</a>.</p>
 
 <br>
 <a href="index.html">Index</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/bachmeil/betterr">Repo</a>

@@ -16,21 +16,26 @@
 <div id="TOC">
 <h1>Contents</h1>
 <ul>
-<li><a href="#list">List</a>
+<li><a href="#list" id="toc-list">List</a>
 <ul>
-<li><a href="#constructing">Constructing</a>
+<li><a href="#constructing" id="toc-constructing">Constructing</a>
 <ul>
-<li><a href="#thisstring-code">this(string code)</a></li>
-<li><a href="#thislist-x">this(List x)</a></li>
-<li><a href="#thislong-n">this(long n)</a></li>
-<li><a href="#thisrobj-obj">this(Robj obj)</a></li>
-<li><a href="#thisrdata-rd">this(RData rd)</a></li>
+<li><a href="#thisstring-code" id="toc-thisstring-code">this(string
+code)</a></li>
+<li><a href="#thislist-x" id="toc-thislist-x">this(List x)</a></li>
+<li><a href="#thislong-n" id="toc-thislong-n">this(long n)</a></li>
+<li><a href="#thisrobj-obj" id="toc-thisrobj-obj">this(Robj
+obj)</a></li>
+<li><a href="#thisrdata-rd" id="toc-thisrdata-rd">this(RData
+rd)</a></li>
 </ul></li>
-<li><a href="#indexing">Indexing</a></li>
-<li><a href="#getting-multiple-elements">Getting multiple elements</a></li>
-<li><a href="#duplicating">Duplicating</a></li>
-<li><a href="#setting-elements">Setting elements</a></li>
-<li><a href="#names">Names</a></li>
+<li><a href="#indexing" id="toc-indexing">Indexing</a></li>
+<li><a href="#getting-multiple-elements"
+id="toc-getting-multiple-elements">Getting multiple elements</a></li>
+<li><a href="#duplicating" id="toc-duplicating">Duplicating</a></li>
+<li><a href="#setting-elements" id="toc-setting-elements">Setting
+elements</a></li>
+<li><a href="#names" id="toc-names">Names</a></li>
 </ul></li>
 </ul>
 </div>
@@ -38,11 +43,13 @@
 <p>Basic facilities for working with an R list.</p>
 <h2 id="constructing">Constructing</h2>
 <h3 id="thisstring-code">this(string code)</h3>
-<p>Executes <code>code</code> inside R and stores the result as a List.</p>
+<p>Executes <code>code</code> inside R and stores the result as a
+List.</p>
 <h3 id="thislist-x">this(List x)</h3>
 <p>Puts a copy of x in a new list.</p>
 <h3 id="thislong-n">this(long n)</h3>
-<p>Allocates a new list with n elements. Not important in practice, because R will automatically resize the list as necessary.</p>
+<p>Allocates a new list with n elements. Not important in practice,
+because R will automatically resize the list as necessary.</p>
 <h3 id="thisrobj-obj">this(Robj obj)</h3>
 <p>Mostly for internal use.</p>
 <h3 id="thisrdata-rd">this(RData rd)</h3>
@@ -51,25 +58,31 @@
 <p>You can index by name or number.</p>
 <pre><code>x[&quot;integer element&quot;] = 3;
 x[2] = &quot;Third element of the list&quot;;</code></pre>
-<p>Note that when indexing like this, the return type is unknown, so you always get an element of type <code>RData</code>. To specify the type, as you’ll usually want to do, use the <code>as</code> method:</p>
+<p>Note that when indexing like this, the return type is unknown, so you
+always get an element of type <code>RData</code>. To specify the type,
+as you’ll usually want to do, use the <code>as</code> method:</p>
 <pre><code>auto j = x[&quot;integer element&quot;].as!int;
 auto m = x[3].as!Matrix;</code></pre>
 <h2 id="getting-multiple-elements">Getting multiple elements</h2>
-<p>You can do the usual slicing. It returns a new list holding the elements.</p>
+<p>You can do the usual slicing. It returns a new list holding the
+elements.</p>
 <pre><code>List y = x[0..3]; // First three elements of x
 List z = x[2..$]; // Dollar operator works</code></pre>
-<p>Alternatively, if you want to grab multiple nonconsecutive elements, or multiple elements by name, you can do this:</p>
+<p>Alternatively, if you want to grab multiple nonconsecutive elements,
+or multiple elements by name, you can do this:</p>
 <pre><code>List y = x[[0, 1, 2]];
 List z = x[[&quot;One Element&#39;s Name&quot;, &quot;Another Element&#39;s Name&quot;]];</code></pre>
 <h2 id="duplicating">Duplicating</h2>
 <p>You can use <code>dup</code> to make a copy:</p>
 <pre><code>List y = x.dup();</code></pre>
 <h2 id="setting-elements">Setting elements</h2>
-<p>Just as you can get elements by name or index number, you can also set elements that way.</p>
+<p>Just as you can get elements by name or index number, you can also
+set elements that way.</p>
 <pre><code>x[&quot;Item Name&quot;] = rnorm(100);
 y[4] = 6.2;</code></pre>
 <h2 id="names">Names</h2>
-<p>You can get a string[] holding all names in the list by calling <code>names</code>:</p>
+<p>You can get a string[] holding all names in the list by calling
+<code>names</code>:</p>
 <pre><code>x[&quot;Random&quot;] = rnorm(100);
 x[&quot;Not Random&quot;] = 6.2;
 writeln(x.names);</code></pre>

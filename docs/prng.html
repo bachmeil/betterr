@@ -13,22 +13,45 @@
 </head>
 <body>
 <div class="container"><br><br>
-<h1 id="parallel-random-number-generation">Parallel Random Number Generation</h1>
-<p>R comes with built-in parallel random number generation facilities. It’s quite easy to do PRNG correctly with only a default installation of R. Without getting into the details, which are far outside the scope of this documentation, the goal is to use an appropriate random number generator and an appropriate seed such that you get a new <em>stream</em> that can be treated as independent of other streams.</p>
-<p>The function <code>prngInit</code> does all the setup for you, so that you can generate draws from distributions on multiple processors simultaneously. All you need to do is pass it the number of the stream:</p>
+<h1 id="parallel-random-number-generation">Parallel Random Number
+Generation</h1>
+<p>R comes with built-in parallel random number generation facilities.
+It’s quite easy to do PRNG correctly with only a default installation of
+R. Without getting into the details, which are far outside the scope of
+this documentation, the goal is to use an appropriate random number
+generator and an appropriate seed such that you get a new
+<em>stream</em> that can be treated as independent of other streams.</p>
+<p>The function <code>prngInit</code> does all the setup for you, so
+that you can generate draws from distributions on multiple processors
+simultaneously. All you need to do is pass it the number of the
+stream:</p>
 <pre><code>prngInit(1) // Generate from the first stream
 prngInit(2) // Generate from the second stream
 .
 .
 .</code></pre>
-<p>After that call, you can generate draws using runif, rnorm, etc. as always. If you call prngInit with the same stream number, you’ll always generate the same random draws. Note that <code>prngInit</code> takes an optional second argument that sets the seed. There is typically no value in setting that to anything other than the default, but it doesn’t harm anything to do so, so it’s an option if you want it.</p>
+<p>After that call, you can generate draws using runif, rnorm, etc. as
+always. If you call prngInit with the same stream number, you’ll always
+generate the same random draws. Note that <code>prngInit</code> takes an
+optional second argument that sets the seed. There is typically no value
+in setting that to anything other than the default, but it doesn’t harm
+anything to do so, so it’s an option if you want it.</p>
 <h2 id="additional-details">Additional Details</h2>
-<p>The above has described all you need to know. I’ll provide you here with a few details on R in case they’re of interest.</p>
-<p>You can get the current seed from the variable <code>.Random.seed</code>. What that returns will depend on the generator in use. The function <code>set.seed</code> can be used to convert a single integer value into a seed appropriate for the generator in use. It’s easy to see this if we play with some code. Start R (which is important to replicate these results) and check the current RNG state.</p>
+<p>The above has described all you need to know. I’ll provide you here
+with a few details on R in case they’re of interest.</p>
+<p>You can get the current seed from the variable
+<code>.Random.seed</code>. What that returns will depend on the
+generator in use. The function <code>set.seed</code> can be used to
+convert a single integer value into a seed appropriate for the generator
+in use. It’s easy to see this if we play with some code. Start R (which
+is important to replicate these results) and check the current RNG
+state.</p>
 <pre><code>.Random.seed</code></pre>
 <p>That returns</p>
 <pre><code>Error: object &#39;.Random.seed&#39; not found</code></pre>
-<p>Okay, the RNG state has not yet been set. You need to either generate random numbers or set the seed before it’s initialized. Let’s set the seed to whatever state corresponds with the integer 2745:</p>
+<p>Okay, the RNG state has not yet been set. You need to either generate
+random numbers or set the seed before it’s initialized. Let’s set the
+seed to whatever state corresponds with the integer 2745:</p>
 <pre><code>set.seed(2745)</code></pre>
 <p>Now check the current value of the RNG state:</p>
 <pre><code>  [1]       10403         624 -2010919067 -1516620574 -1509043461  2143531520
@@ -136,7 +159,10 @@ prngInit(2) // Generate from the second stream
 [613]  1786084251 -1292510688 -1525462111  1995160814  -263429993 -1364720660
 [619]  1755979773 -1814530406  -654914733   289867896  2043142169 -1953974010
 [625]  1726445519 -1606454332</code></pre>
-<p>Wow. The state of the default RNG is represented as 626 integers. If you wanted, you could save the current 626 integer state, generate some random draws, reset the state to those 626 integers, and then draw the same numbers.</p>
+<p>Wow. The state of the default RNG is represented as 626 integers. If
+you wanted, you could save the current 626 integer state, generate some
+random draws, reset the state to those 626 integers, and then draw the
+same numbers.</p>
 <p>To save the state:</p>
 <pre><code>rngstate &lt;- .Random.seed</code></pre>
 <p>Generate some draws:</p>
@@ -151,13 +177,28 @@ prngInit(2) // Generate from the second stream
 <pre><code>runif(5)</code></pre>
 <p>we get the same vector:</p>
 <pre><code>[1] 0.39984780 0.04520027 0.40373013 0.02144889 0.02943068</code></pre>
-<p>However, we know that <code>set.seed(2745)</code> corresponds to that RNG state:</p>
+<p>However, we know that <code>set.seed(2745)</code> corresponds to that
+RNG state:</p>
 <pre><code>set.seed(2745)
 runif(5)</code></pre>
 <p>And we verify that we get the same draws:</p>
 <pre><code>[1] 0.39984780 0.04520027 0.40373013 0.02144889 0.02943068</code></pre>
-<p>So that’s really all there is to it. The difficult thing when working on multiple processors is to set the RNG state appropriately to deliver independent streams. You could do <code>set.seed(101)</code> on the first processor, <code>set.seed(102)</code> on the second, and so on, but the draws would almost certainly be correlated, which would invalidate the simulation.</p>
-<p>The magic of the function <code>nextRNGStream</code> is that given the current RNG state, it provides you with a new RNG state that is sufficiently far away that you can take random draws that are independent of the other streams. Thus, with appropriate calls to <code>nextRNGStream</code>, we can set the RNG state in ways that lets us take valid draws on multiple processors simultaneously. It is possibly surprising that the L’Ecuyer generator state is summarized with only six integers. If you want, you can save those six integers and restart the draws from that point in the current stream anywhere else in your program.</p>
+<p>So that’s really all there is to it. The difficult thing when working
+on multiple processors is to set the RNG state appropriately to deliver
+independent streams. You could do <code>set.seed(101)</code> on the
+first processor, <code>set.seed(102)</code> on the second, and so on,
+but the draws would almost certainly be correlated, which would
+invalidate the simulation.</p>
+<p>The magic of the function <code>nextRNGStream</code> is that given
+the current RNG state, it provides you with a new RNG state that is
+sufficiently far away that you can take random draws that are
+independent of the other streams. Thus, with appropriate calls to
+<code>nextRNGStream</code>, we can set the RNG state in ways that lets
+us take valid draws on multiple processors simultaneously. It is
+possibly surprising that the L’Ecuyer generator state is summarized with
+only six integers. If you want, you can save those six integers and
+restart the draws from that point in the current stream anywhere else in
+your program.</p>
 
 <br>
 <a href="index.html">Index</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/bachmeil/betterr">Repo</a>

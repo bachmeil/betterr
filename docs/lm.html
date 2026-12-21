@@ -16,11 +16,12 @@
 <div id="TOC">
 <h1>Contents</h1>
 <ul>
-<li><a href="#lm">lm</a>
+<li><a href="#lm" id="toc-lm">lm</a>
 <ul>
-<li><a href="#struct-lmfit">struct LMFit</a></li>
-<li><a href="#estimation">Estimation</a></li>
-<li><a href="#struct-lmconfig">struct LMConfig</a></li>
+<li><a href="#struct-lmfit" id="toc-struct-lmfit">struct LMFit</a></li>
+<li><a href="#estimation" id="toc-estimation">Estimation</a></li>
+<li><a href="#struct-lmconfig" id="toc-struct-lmconfig">struct
+LMConfig</a></li>
 </ul></li>
 </ul>
 </div>
@@ -30,7 +31,8 @@
 <p>Holds the output of a regression.</p>
 <ul>
 <li><code>Vector beta()</code>: Vector of coefficients</li>
-<li><code>List coefficients()</code>: Coefficients plus standard errors and other information, as provided by <code>summary</code></li>
+<li><code>List coefficients()</code>: Coefficients plus standard errors
+and other information, as provided by <code>summary</code></li>
 <li><code>Vector residuals()</code></li>
 <li><code>Vector fittedValues()</code></li>
 <li><code>int dfResidual()</code></li>
@@ -41,9 +43,16 @@
 <li><code>double fstat()</code><br />
 </li>
 <li><code>List unscaledCov()</code></li>
-<li><code>void print(string msg="")</code>: Print the output provided by <code>lm</code> (not <code>summary</code>), with an optional message</li>
-<li><code>double pred(double x)</code>: Makes a prediction with new data <code>x</code>, assuming this is a simple linear regression (one regressor)</li>
-<li><code>double pred(Vector x)</code>: Makes a prediction with new data <code>x</code>, for any number of regressors. Automatically handles the intercept, so you should not include a 1 or any other number in <code>x</code> to account for the intercept.</li>
+<li><code>void print(string msg="")</code>: Print the output provided by
+<code>lm</code> (not <code>summary</code>), with an optional
+message</li>
+<li><code>double pred(double x)</code>: Makes a prediction with new data
+<code>x</code>, assuming this is a simple linear regression (one
+regressor)</li>
+<li><code>double pred(Vector x)</code>: Makes a prediction with new data
+<code>x</code>, for any number of regressors. Automatically handles the
+intercept, so you should not include a 1 or any other number in
+<code>x</code> to account for the intercept.</li>
 </ul>
 <h2 id="estimation">Estimation</h2>
 <ul>
