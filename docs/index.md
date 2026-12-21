@@ -1,5 +1,7 @@
 # D as a Better R
 
+[Github repo, which provides updates](https://github.com/bachmeil/betterr)
+
 This project is a collection of the things I've been doing since 2013 that
 connect the D and R languages.[^1] There are also some libraries
 that can be used in cases where efficiency is critical. The intended audience
