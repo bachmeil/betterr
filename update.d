@@ -23,7 +23,7 @@ void main(string[] args) {
 			if (exists(fn)) {
 				remove(fn);
 			}
-			copy(src, fn);
+			copy("betterr/" ~ src, fn);
 		}
 	} else {
 		writeln("Updating only these core files: ", args[2..$]);
@@ -33,13 +33,13 @@ void main(string[] args) {
 			if (exists(fn)) {
 				remove(fn);
 			}
-			copy(setExtension(src, "d"), fn);
+			copy("betterr/" ~ setExtension(src, "d"), fn);
 		}
 	}
 }
 
 string[] sourceFiles() {
-	return dirEntries(".", "*.d", SpanMode.shallow)
+	return dirEntries("betterr", "*.d", SpanMode.shallow)
         .filter!(a => a.isFile)
         .filter!(a => (a != "install.d") && (a != "update.d"))
         .map!((return a) => baseName(a.name))

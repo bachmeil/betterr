@@ -769,3 +769,165 @@ The Windows code path in r.d is best-effort. What to verify:
    R_InitialData (no .RData restore) - confirm no surprising loads.
 5. betterr/rwin.d is deprecated; use betterr.r with R.dll's import
    library instead of dynamic loading.
+
+## 8. Dub support + layout consolidation on betterr/ subdir
+
+Goal: clone the repo and use it from a D project via Dub
+(`dub add-local` / `dub add-path`), with usage examples, while keeping
+the install.d (-i compilation) workflow. Approved scope: Dub covers the
+core only (betterr/ + dstats/); generated wrappers (base/, cran/) and
+other trees stay opt-in via install.d. Canonical module layout is the
+betterr/ subdir; repo root keeps tools (install.d, update.d, Makefile,
+README, LICENSE).
+
+Files changed or added:
+
+```
+dub.json                  NEW    (package recipe, see below)
+.gitignore                NEW    (.dub/, dub.selections.json, *.o, *.exe,
+                                  examples/dub/betterr-example)
+betterr/rwin.d            modified (whole body wrapped in version(Windows);
+                                  was breaking dmd/dub builds on Linux)
+install.d                 modified (copies from betterr/ subdir, not root)
+update.d                  modified (same)
+Makefile                  modified (dep target copies betterr/*.d; LINK
+                                  against libR.so; FUNCPTR dropped)
+docs/dub.md               NEW    (full Dub guide)
+docs/compiling.md         modified (pointer to docs/dub.md)
+examples/dub/             NEW    (app.d, dub.sdl, README.md - verified)
+```
+
+### dub.json design
+
+```json
+{
+  "name": "betterr",
+  "description": "Embed R in D programs: R data structures, base R
+                  functions, and installed R packages callable from D",
+  "authors": ["Lance Bachmeier"],
+  "license": "BSL-1.0",
+  "targetType": "sourceLibrary",
+  "sourcePaths": ["betterr", "dstats"],
+  "importPaths": ["."],
+  "lflags": ["-lR"]
+}
+```
+
+- targetType sourceLibrary: consumers compile the modules they import.
+- sourcePaths betterr + dstats only. Excluded: gsl/ and gretl/
+  (ImportC .c files), mir/ (vendored; version(mir) users add mir
+  themselves), cran/ and base/ (generated wrappers, opt-in),
+  testing/ (many main()s), tools/, examples/. install.d/update.d have
+  main() and must never be in a dub sourcePath.
+- importPaths ["."] (repo root) so `import betterr.vector`,
+  `import dstats.summary` etc. all resolve.
+
+### KEY GOTCHA: use lflags, not libs
+
+`"libs": ["R"]` makes dub 1.43 resolve the library via pkg-config
+(`pkg-config --libs libR` comes from R's libR.pc and returns
+`-I/usr/share/R/include -Wl,--export-dynamic -fopenmp -L/usr/lib/R/lib
+-lR`). The `-fopenmp` in that output breaks the link ("-f may not be
+used without -shared"). Using `"lflags": ["-lR"]` avoids pkg-config
+entirely. On machines where libR.so is not on the default linker path
+(this machine has root-owned /lib/libR.so -> R/lib/libR.so symlinks,
+so plain -lR works here), consumers pass the path themselves:
+`DFLAGS="-L-L$(R RHOME)/lib" dub build` (double -L for dmd/LDC).
+
+### Verified example (examples/dub/)
+
+app.d imports betterr.r, betterr.rcall, betterr.vector; starts R,
+builds Vector([1.0,2.0,3.0,4.0]), calls callR("mean", arg("x", v)),
+prints the result, closes R. dub.sdl:
+
+```
+name "betterr-example"
+targetType "executable"
+sourcePaths "."
+importPaths "."
+dependency "betterr" version="*"
+```
+
+Verified end-to-end with both dmd and ldmd2 (LDC 1.39): after
+`dub add-local /path/to/betterr` in the betterr repo, `dub build && 
+R_HOME=$(R RHOME) ./betterr-example` in examples/dub prints
+`mean of 1:4 = 2.5`. Build artifacts cleaned from the example dir.
+
+Consumer flow (docs/dub.md has the full recipes):
+
+```
+# one time, in the betterr clone:
+dub add-local /path/to/betterr        # or: dub add-path /path/to/betterr
+# in the consumer project (dub.sdl/dub.json with dependency "betterr"):
+dub build
+R_HOME=$(R RHOME) ./myapp             # R_HOME is required on Unix
+```
+
+### install.d workflow kept and verified
+
+Root install.d/update.d now copy from the betterr/ subdir (canonical
+layout). Verified: `rdmd ./install.d <dir> myapp.d` copies the full
+current module set (18 files incl. rcall.d, dfunc.d; no install.d/
+update.d) plus dstats/, gsl/, gretl/ and a Makefile into <dir>, and
+`ldmd2 -i myapp.d -L/usr/lib/R/lib/libR.so` compiles cleanly there.
+(The final run of the test binary was blocked by session approval
+timeouts, not by a code problem; the same binary pattern ran fine in
+the dub example.)
+
+### Layout consolidation (main repo)
+
+The main repo was left split by earlier merge scripts: root *.d modules
+are a mix of stale and current, and main-repo betterr/ held only 6
+files. Section 8 establishes betterr/ as canonical. A consolidation
+script (merge8.sh in the working copy) copies the full current
+betterr/*.d set into the main repo's betterr/, git-rms the root module
+files, and copies dub.json, .gitignore, examples/dub/, docs/dub.md and
+the updated install.d/update.d/Makefile/docs. Root keeps only tools.
+
+### Oddities noted (cosmetic, unresolved)
+
+- With DFLAGS set in the environment, dub 1.43 prints
+  `Performing "$DFLAGS" build` instead of `"debug"`; builds still
+  work correctly.
+
+## 9. Canonical setup documentation (docs/setup.md)
+
+Goal: one up-to-date doc covering both project setup workflows (Dub and
+install.d). Previously the information was split across docs/dub.md
+(Dub only), docs/compiling.md (stale symlink-era instructions), and
+docs/installation.md (requirements only, no instructions).
+
+Files changed or added:
+
+```
+docs/setup.md       NEW    (canonical guide: Dub workflow, install.d
+                            workflow, common gotchas - libR linker flags,
+                            libs-vs-lflags pkg-config trap, R_HOME,
+                            R >= 4.5, Windows notes)
+docs/setup.html     NEW    (generated via pandoc + template.html)
+docs/dub.md         modified (now a short pointer to setup.md; full
+                            content moved there - avoids two diverging
+                            copies of the same instructions)
+docs/compiling.md   modified (stale "create a symlink subdirectory"
+                            paragraph replaced with a pointer to
+                            setup.md; libR/Matrix finding reference
+                            sections kept)
+docs/index.md       modified (Usage list: added setup.html link first)
+docs/Makefile       modified (pandoc rule for setup.md)
+docs/*.html         regenerated (setup, dub, compiling, index)
+merge8.sh           modified (copies docs/setup.md; header notes the
+                            manual index.md line for the main repo,
+                            whose index.md is newer than the working
+                            copy's and is therefore not overwritten)
+```
+
+NOTE for the main repo merge: docs/index.md in the main repo is newer
+than the working copy's (Github link, "why keep working" entry), so
+merge8.sh does not copy it. After running merge8.sh, add this line to
+the main repo's docs/index.md Usage list by hand:
+
+```
+- [Setting up a project (Dub or install.d)](setup.html)
+```
+
+Then regenerate HTML in the main repo: `cd docs && make`.

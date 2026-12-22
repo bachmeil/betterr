@@ -1,5 +1,11 @@
 module betterr.rwin;
 
+/* This module is Windows-only (dynamic loading of R.dll) and is
+ * deprecated in favor of betterr.r, which embeds R directly. The whole
+ * module body is gated on version(Windows) so it compiles to nothing
+ * on other platforms. */
+version (Windows) {
+
 import std.algorithm, std.array, std.conv, std.datetime, std.math;
 import std.meta, std.range, std.stdio, std.string, std.sumtype;
 import std.traits, std.utf;
@@ -1428,3 +1434,4 @@ extern (C) {
 	
 	
 	
+}

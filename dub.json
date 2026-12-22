@@ -1,0 +1,10 @@
+{
+  "name": "betterr",
+  "description": "Embed R in D programs: R data structures, base R functions, and installed R packages callable from D",
+  "authors": ["Lance Bachmeier"],
+  "license": "BSL-1.0",
+  "targetType": "sourceLibrary",
+  "sourcePaths": ["betterr", "dstats"],
+  "importPaths": ["."],
+  "lflags": ["-lR"]
+}

@@ -1,0 +1,5 @@
+name "betterr-example"
+targetType "executable"
+sourcePaths "."
+importPaths "."
+dependency "betterr" version="*"

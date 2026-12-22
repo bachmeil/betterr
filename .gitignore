@@ -1,0 +1,10 @@
+# Dub artifacts
+.dub/
+dub.selections.json
+
+# Object files and test binaries
+*.o
+*.exe
+
+# Example binaries
+examples/dub/betterr-example

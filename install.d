@@ -31,10 +31,10 @@ void main(string[] args) {
 	string rhome = executeShell(`R RHOME`).output.strip;
 	assert(rhome.length && !rhome.startsWith("Error "), "You do not have R installed. Install it and then run this program.");
   
-  // Copy the betterr core source files
+  // Copy the betterr core source files (canonical location: betterr/)
 	writeln(executeShell(`mkdir -p ` ~ args[1] ~ `/betterr`).output);
 	foreach(src; sourceFiles) {
-		copy(src, args[1] ~ "/betterr/" ~ src);
+		copy("betterr/" ~ src, args[1] ~ "/betterr/" ~ src);
 	}
 
   // Copy the dstats source file
@@ -63,7 +63,7 @@ void main(string[] args) {
 }
 
 string[] sourceFiles() {
-	return dirEntries(".", "*.d", SpanMode.shallow)
+	return dirEntries("betterr", "*.d", SpanMode.shallow)
         .filter!(a => a.isFile)
         .filter!(a => (a != "install.d") && (a != "update.d"))
         .map!((return a) => baseName(a.name))

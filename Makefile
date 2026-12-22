@@ -1,12 +1,12 @@
 REPO=~/repos/betterr
-LINK=-L/usr/lib/R/site-library/RInside/lib/libRInside.so -L-lR
+# betterr links directly against the R shared library (no RInside).
+LINK=-L/usr/lib/R/lib/libR.so
 MATRIX=-L/usr/lib/R/library/Matrix/libs/Matrix.so
 QUADPROG=-L/usr/local/lib/R/site-library/quadprog/libs/quadprog.so
-FUNCPTR=-L/usr/local/lib/R/site-library/funcptr/libs/funcptr.so
 
 dep:
 	mkdir -p betterr
-	cp $(REPO)/*.d $(shell pwd)/betterr
+	cp $(REPO)/betterr/*.d $(shell pwd)/betterr
 
 cblas:
 	cp $(REPO)/cblas $(shell pwd)/cblas

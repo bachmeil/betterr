@@ -18,10 +18,10 @@
 need to link to the R shared library (<code>libR.so</code> on Unix,
 <code>R.dll</code> on Windows). No helper packages (RInside or similar)
 are needed - betterr embeds R directly through the libR API.</p>
-<p>What works easiest is to create a subdirectory named betterr and
-create a symbolic link in there to all the betterr modules. This is what
-compilation looks like on my Ubuntu machine:</p>
-<pre><code>ldmd2 -i program.d -L$(R RHOME)/lib/libR.so</code></pre>
+<p>Project setup (making the modules available for import) is documented
+in <a href="setup.html">Setting Up a Project</a>, which covers both the
+Dub workflow (recommended) and the install.d script. This page keeps the
+reference material on finding the R shared libraries.</p>
 <p>At runtime, set <code>R_HOME</code> so the embedded R can find its
 installation (on Windows, R.dll discovers R_HOME itself from the
 environment or Registry, so this is not needed there):</p>
