@@ -21,8 +21,8 @@ void main() {
 Compile as described on the [compiling](compiling.html) page and run:
 
 ```
-ldmd2 -i example.d -L/usr/lib/R/library/RInside/lib/libRInside.so -L-lR
-./example
+ldmd2 -i example.d -L$(R RHOME)/lib/libR.so
+R_HOME=$(R RHOME) ./example
 ```
 
 ## Notes

@@ -1,5 +1,8 @@
 REPO=PATH/TO/betterr
-LINK=-L/usr/lib/R/site-library/RInside/lib/libRInside.so -L-lR
+# betterr links directly against the R shared library (no RInside).
+# libR.so lives in $(R RHOME)/lib on Unix; on Windows link R.dll's
+# import library from Rtools instead.
+LINK=-L/usr/lib/R/lib/libR.so
 MATRIX=-L/usr/lib/R/library/Matrix/libs/Matrix.so
 QUADPROG=-L/usr/local/lib/R/site-library/quadprog/libs/quadprog.so
 FUNCPTR=-L/usr/local/lib/R/site-library/funcptr/libs/funcptr.so

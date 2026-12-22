@@ -24,8 +24,12 @@ import std.process, std.stdio, std.string;
 
 void main(string[] args) {
 	assert(args.length > 1, "You need to supply an installation directory");
-	string rinsideLocation = executeShell(`Rscript --no-init-file -e "cat(find.package('RInside'))"`).output;
-	assert(!rinsideLocation.startsWith("Error "), "You do not have RInside installed. Install it and then run this program.");
+	// betterr links directly against the R shared library - no RInside
+	// (or any other helper package) is needed. Locate libR via R itself.
+	// Unix: libR.so lives in $R_HOME/lib. Windows: link R.dll's import
+	// library from Rtools instead (this script's Makefile is Unix-oriented).
+	string rhome = executeShell(`R RHOME`).output.strip;
+	assert(rhome.length && !rhome.startsWith("Error "), "You do not have R installed. Install it and then run this program.");
   
   // Copy the betterr core source files
 	writeln(executeShell(`mkdir -p ` ~ args[1] ~ `/betterr`).output);
@@ -51,7 +55,7 @@ void main(string[] args) {
     appFilename = setExtension(args[2], "d");
   }
 	if (!exists(args[1] ~ "/Makefile")) {
-		std.file.write(args[1] ~ "/Makefile", "LINK=-L" ~ rinsideLocation ~ "/lib/libRInside.so -L-lR -P-Igsl/rng gsl/rng/*.c -P-Igretl/matrix gretl/matrix/*.c gretl/matrix/*.d -L-lopenblas\n\napp:\n\tldmd2 -i " ~ appFilename ~ " $(LINK)\n");
+		std.file.write(args[1] ~ "/Makefile", "LINK=-L" ~ rhome ~ "/lib/libR.so -P-Igsl/rng gsl/rng/*.c -P-Igretl/matrix gretl/matrix/*.c gretl/matrix/*.d -L-lopenblas\n\napp:\n\tldmd2 -i " ~ appFilename ~ " $(LINK)\n");
 	}
   if (!exists(args[1] ~ "/" ~ appFilename)) {
     std.file.write(args[1] ~ "/" ~ appFilename, "");

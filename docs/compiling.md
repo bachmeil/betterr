@@ -1,34 +1,34 @@
 # Compilation
 
-You need to make the betterr modules available for import, and you need to link to `libR.so` and `libRInside.so`.
+You need to make the betterr modules available for import, and you need to link to the R shared library (`libR.so` on Unix, `R.dll` on Windows). No helper packages (RInside or similar) are needed - betterr embeds R directly through the libR API.
 
-What works easiest for me is to create a subdirectory named betterr and create a symbolic link in there to all the betterr modules. `libR.so` should by default be in a standard location, so the linker should be able to find it without a path using the usual gcc syntax `-lR`. In contrast, `libRInside.so` will almost certainly not be in a standard location, so you *will* need to provide the full path. This is what compilation looks like on my Ubuntu 22.04 machine:
-
-```
-ldmd2 -i program.d -L/usr/lib/R/library/RInside/lib/libRInside.so -L-lR
-```
-
-## Finding libRInside.so
-
-If you're not sure where to find `libRInside.so`, you can run this command in the terminal:
+What works easiest is to create a subdirectory named betterr and create a symbolic link in there to all the betterr modules. This is what compilation looks like on my Ubuntu machine:
 
 ```
-R -s -e 'cat(paste0(find.package("RInside"), "/lib/libRInside.so\n"))'
+ldmd2 -i program.d -L$(R RHOME)/lib/libR.so
 ```
 
-You can copy and paste the output into the Makefile. Alternatively, you can run this command inside R:
+At runtime, set `R_HOME` so the embedded R can find its installation (on Windows, R.dll discovers R_HOME itself from the environment or Registry, so this is not needed there):
 
 ```
-find.package("RInside")
+R_HOME=$(R RHOME) ./program
 ```
 
-It's in the /lib subdirectory relative to that directory. On my system, the call to `find.package` returns
+Installed R packages are found through R's usual library paths. betterr also adds the standard site/user library directories to `.libPaths()` at startup if they are missing, so packages installed in the site library are found without extra environment variables.
+
+## Finding libR.so
+
+`libR.so` lives in the `lib` subdirectory of R's home directory. To find R's home directory, run:
 
 ```
-[1] "/usr/lib/R/library/RInside"
+R RHOME
 ```
 
-which translates into the linker directive above.
+On my system this returns `/usr/lib/R`, so the linker directive is `-L/usr/lib/R/lib/libR.so`.
+
+## Windows
+
+On Windows, link against `R.dll`'s import library (provided by Rtools, usually as `libR.dll.a`), and make sure `R.dll` is on `PATH` at runtime (or load it from its full path). R.dll discovers `R_HOME` itself from the environment or the Registry. The Windows code path in betterr is best-effort and untested - see the project log for the checklist.
 
 ## Finding Matrix.so
 
@@ -37,4 +37,3 @@ If you're wanting to do low-level linear algebra operations for performance reas
 ```
 R -s -e 'cat(paste0(find.package("Matrix"), "/libs/Matrix.so\n"))'
 ```
-

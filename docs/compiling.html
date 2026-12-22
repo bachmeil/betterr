@@ -15,27 +15,35 @@
 <div class="container"><br><br>
 <h1 id="compilation">Compilation</h1>
 <p>You need to make the betterr modules available for import, and you
-need to link to <code>libR.so</code> and <code>libRInside.so</code>.</p>
-<p>What works easiest for me is to create a subdirectory named betterr
-and create a symbolic link in there to all the betterr modules.
-<code>libR.so</code> should by default be in a standard location, so the
-linker should be able to find it without a path using the usual gcc
-syntax <code>-lR</code>. In contrast, <code>libRInside.so</code> will
-almost certainly not be in a standard location, so you <em>will</em>
-need to provide the full path. This is what compilation looks like on my
-Ubuntu 22.04 machine:</p>
-<pre><code>ldmd2 -i program.d -L/usr/lib/R/library/RInside/lib/libRInside.so -L-lR</code></pre>
-<h2 id="finding-librinside.so">Finding libRInside.so</h2>
-<p>If you’re not sure where to find <code>libRInside.so</code>, you can
-run this command in the terminal:</p>
-<pre><code>R -s -e &#39;cat(paste0(find.package(&quot;RInside&quot;), &quot;/lib/libRInside.so\n&quot;))&#39;</code></pre>
-<p>You can copy and paste the output into the Makefile. Alternatively,
-you can run this command inside R:</p>
-<pre><code>find.package(&quot;RInside&quot;)</code></pre>
-<p>It’s in the /lib subdirectory relative to that directory. On my
-system, the call to <code>find.package</code> returns</p>
-<pre><code>[1] &quot;/usr/lib/R/library/RInside&quot;</code></pre>
-<p>which translates into the linker directive above.</p>
+need to link to the R shared library (<code>libR.so</code> on Unix,
+<code>R.dll</code> on Windows). No helper packages (RInside or similar)
+are needed - betterr embeds R directly through the libR API.</p>
+<p>What works easiest is to create a subdirectory named betterr and
+create a symbolic link in there to all the betterr modules. This is what
+compilation looks like on my Ubuntu machine:</p>
+<pre><code>ldmd2 -i program.d -L$(R RHOME)/lib/libR.so</code></pre>
+<p>At runtime, set <code>R_HOME</code> so the embedded R can find its
+installation (on Windows, R.dll discovers R_HOME itself from the
+environment or Registry, so this is not needed there):</p>
+<pre><code>R_HOME=$(R RHOME) ./program</code></pre>
+<p>Installed R packages are found through R’s usual library paths.
+betterr also adds the standard site/user library directories to
+<code>.libPaths()</code> at startup if they are missing, so packages
+installed in the site library are found without extra environment
+variables.</p>
+<h2 id="finding-libr.so">Finding libR.so</h2>
+<p><code>libR.so</code> lives in the <code>lib</code> subdirectory of
+R’s home directory. To find R’s home directory, run:</p>
+<pre><code>R RHOME</code></pre>
+<p>On my system this returns <code>/usr/lib/R</code>, so the linker
+directive is <code>-L/usr/lib/R/lib/libR.so</code>.</p>
+<h2 id="windows">Windows</h2>
+<p>On Windows, link against <code>R.dll</code>’s import library
+(provided by Rtools, usually as <code>libR.dll.a</code>), and make sure
+<code>R.dll</code> is on <code>PATH</code> at runtime (or load it from
+its full path). R.dll discovers <code>R_HOME</code> itself from the
+environment or the Registry. The Windows code path in betterr is
+best-effort and untested - see the project log for the checklist.</p>
 <h2 id="finding-matrix.so">Finding Matrix.so</h2>
 <p>If you’re wanting to do low-level linear algebra operations for
 performance reasons (probably not the case), you’ll need to link to

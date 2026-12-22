@@ -31,8 +31,8 @@ void main() {
 }</code></pre>
 <p>Compile as described on the <a href="compiling.html">compiling</a>
 page and run:</p>
-<pre><code>ldmd2 -i example.d -L/usr/lib/R/library/RInside/lib/libRInside.so -L-lR
-./example</code></pre>
+<pre><code>ldmd2 -i example.d -L$(R RHOME)/lib/libR.so
+R_HOME=$(R RHOME) ./example</code></pre>
 <h2 id="notes">Notes</h2>
 <ol type="1">
 <li>Always start your program with <code>startR()</code> and end it with

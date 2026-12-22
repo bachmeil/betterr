@@ -24,29 +24,19 @@ The next step is to [connect to WSL from VS Code](https://code.visualstudio.com/
 
 Windows Terminal Preview is an excellent terminal with built-in support for WSL. You can install it through the Microsoft Store. If you don't like the Microsoft Store, you [have other options](https://github.com/microsoft/terminal).
 
-## Install R and RInside
+## Install R
 
 In Windows Terminal Preview, open your Ubuntu 22.04 WSL.
 
 ![](open-wsl.png)
 
-Now install R and RInside:
+Now install R (no additional R packages are needed - betterr links directly against the R shared library):
 
 ```
 sudo apt install R
 ```
 
 ![](install-r.png)
-
-Open R and install RInside:
-
-```
-R
-
-> install.packages("RInside")
-```
-
-![](install-rinside.png)
 
 ## Install BetterR
 

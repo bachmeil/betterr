@@ -2,11 +2,12 @@ module betterr.dfunc;
 
 /* Passing D functions to R packages that take function arguments.
  *
- * Uses the funcptr package (https://github.com/bachmeil/r-funcptr),
- * which provides the .Call routines 'callfunction' and 'callfunction2'
- * that invoke a D function through an external pointer. Requires
- * R >= 4.5 (R_MakeExternalPtrFn / R_ExternalPtrAddrFn) and the funcptr
- * package to be installed.
+ * This module is self-contained: it registers its own .Call entry
+ * points ('callfunction' and 'callfunction2') with R's embedding DLL
+ * info via R_registerRoutines(R_getEmbeddingDllInfo(), ...), the API
+ * intended for applications embedding R. No external package is
+ * needed (earlier versions used the funcptr package for this).
+ * Requires R >= 4.5 (R_MakeExternalPtrFn / R_ExternalPtrAddrFn).
  *
  * Example - a D objective function optimized by nloptr:
  *
@@ -26,6 +27,8 @@ module betterr.dfunc;
  * R's GC collects the pointer once the closure itself is unreachable.
  *
  * Caveats:
+ * - startR() must have been called before dFunction (routine
+ *   registration needs an initialized R).
  * - The D function must be extern(C) (this fixes the argument order).
  * - D exceptions must not escape the callback (they would unwind
  *   through C frames) - report errors with assertR / Rf_error instead.
@@ -37,23 +40,38 @@ module betterr.dfunc;
  */
 
 import betterr.r, betterr.rdata, betterr.rcall;
-import std.exception : enforce;
 
-private bool funcptrReady = false;
+/* .Call entry points, registered with R below. They replace the
+ * funcptr package's routines of the same names: extract the D
+ * function pointer from the external pointer and invoke it. */
+extern(C) Robj betterrCallFunction(Robj ptr, Robj par) {
+  auto f = cast(Robj function(Robj)) R_ExternalPtrAddrFn(ptr);
+  return f(par);
+}
 
-/* Loads the funcptr namespace on first use. Throws if it is not
- * installed. Loading (not attaching) is enough: .Call with a string
- * name resolves dynamic symbols of loaded DLLs. */
-private void ensureFuncptr() {
-  if (funcptrReady) return;
-  auto ok = callR("base::requireNamespace", arg("package", "funcptr"));
-  enforce(ok.as!bool,
-    "dFunction: the funcptr package is required but not installed " ~
-    "(see https://github.com/bachmeil/r-funcptr). Check .libPaths() - " ~
-    "embedded R (RInside) does not include the site libraries by " ~
-    "default; set R_LIBS_SITE or install funcptr into a library on " ~
-    "the path");
-  funcptrReady = true;
+extern(C) Robj betterrCallFunction2(Robj fnptr, Robj par, Robj data) {
+  auto f = cast(Robj function(Robj, Robj)) R_ExternalPtrAddrFn(fnptr);
+  return f(par, data);
+}
+
+private bool routinesRegistered = false;
+
+/* Registers the .Call entry points with R's embedding DLL info.
+ * Must be called after startR(). The routine list is null-terminated;
+ * R copies the definitions, and the name strings are static string
+ * literals, so the stack array is safe. */
+private void registerRoutines() {
+  if (routinesRegistered) return;
+  R_CallMethodDef[3] defs = [
+    R_CallMethodDef("callfunction\0".ptr,
+                    cast(DL_FUNC) &betterrCallFunction, 2),
+    R_CallMethodDef("callfunction2\0".ptr,
+                    cast(DL_FUNC) &betterrCallFunction2, 3),
+    R_CallMethodDef(null, null, 0)   // null-terminated list
+  ];
+  R_registerRoutines(R_getEmbeddingDllInfo(), null,
+                     cast(const void*) defs.ptr, null, null);
+  routinesRegistered = true;
 }
 
 /* Wraps an extern(C) D function `Robj f(Robj par)` as an R closure
@@ -61,7 +79,7 @@ private void ensureFuncptr() {
  * takes a function argument (nloptr's eval_f, optim's fn, integrate's
  * f, ...). The R closure calls the D function as f(par). */
 RData dFunction(alias f)() {
-  ensureFuncptr();
+  registerRoutines();
   extern(C) void function() fp = cast(void function()) &f;
   Robj ptr = R_MakeExternalPtrFn(fp, RNil, RNil);
   auto ptrRD = RData(ptr, genRName());  // temporary binding, self-protecting
@@ -81,7 +99,7 @@ RData dFunction(alias f)() {
  * call the closure (the D GC does not move objects, but it can collect
  * them - keep a reference in scope). */
 RData dFunction(alias f, T)(T* ctx) {
-  ensureFuncptr();
+  registerRoutines();
   extern(C) void function() fp = cast(void function()) &f;
   Robj fnptr = R_MakeExternalPtrFn(fp, RNil, RNil);
   auto fnRD = RData(fnptr, genRName());

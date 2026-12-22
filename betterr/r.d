@@ -73,15 +73,188 @@ struct ProtectedRObject {
   }
 }
 
+/* ---- Embedded R startup / shutdown / eval (no RInside dependency) ----
+ *
+ * These functions replace the RInside entry points (setupRinC,
+ * teardownRinC, evalInR, evalQuietlyInR, passToR) with direct
+ * implementations over the libR API, so betterr only needs to link
+ * against the R shared library. The D wrappers below (startR, closeR,
+ * evalR, evalRQ, toR) keep their names and signatures, so no caller
+ * needs to change.
+ *
+ * Startup requirements: on Unix, R_HOME must name a valid R
+ * installation (the same requirement RInside had). On Windows, R.dll
+ * discovers R_HOME itself (environment or Registry). The Windows code
+ * path is UNTESTED - see log.md section 7. R >= 4.5 is needed for
+ * R_MakeExternalPtrFn, used by betterr.dfunc.
+ *
+ * Behavior change vs RInside: evalR now throws a catchable D
+ * Exception on R errors instead of aborting the process (RInside
+ * threw a C++ exception through D frames, which terminated the
+ * program). evalRQ ignores errors - it is called from destructors.
+ *
+ * Protection contract for evalR/evalInR: the returned Robj is NOT
+ * protected. Callers must bind it (e.g. via RData) or protect it
+ * before any further R allocation - the same contract RInside had.
+ */
+
+enum ParseStatus : int {
+  PARSE_NULL, PARSE_OK, PARSE_INCOMPLETE, PARSE_ERROR, PARSE_EOF
+}
+
 extern (C) {
-	void passToR(Robj x, char * name);
-	Robj evalInR(char * cmd);
-  // This needs to be @nogc so I can call it from the destructor
-	@nogc void evalQuietlyInR(char * cmd);
-	void setupRinC();
-	void teardownRinC();
-	alias startR = setupRinC;
-	alias closeR = teardownRinC;
+  int Rf_initialize_R(int ac, char** av);
+  void setup_Rmainloop();
+  void Rf_endEmbeddedR(int fatal);
+  @nogc Robj R_ParseVector(Robj text, int n, ParseStatus* status, Robj srcfile);
+  extern __gshared int R_Interactive;   // Rboolean is typedef int
+}
+
+private __gshared bool rStarted = false;
+
+void setupRinC() {
+  if (rStarted) return;
+  version (Windows) {
+    /* R.dll discovers R_HOME itself (environment or Registry, via
+     * get_R_HOME in src/gnuwin32/embeddedR.c, which is compiled into
+     * R.dll). UNTESTED - see log.md section 7 for the Windows
+     * checklist. */
+  } else {
+    import std.process : environment;
+    enforce(environment.get("R_HOME", "") != "",
+      "startR: R_HOME is not set; point it at a valid R installation " ~
+      "(Unix: R_HOME=$(R RHOME)).");
+  }
+  char*[] argv = [
+    cast(char*) "R".ptr,
+    cast(char*) "--slave".ptr,
+    cast(char*) "--no-save".ptr,
+    cast(char*) "--no-restore".ptr
+  ];
+  /* Do NOT use Rf_initEmbeddedR on Unix: it forces R_Interactive = TRUE
+   * before setup_Rmainloop(), and setup_Rmainloop() is where the user
+   * profiles are sourced - so profiles would see interactive()==TRUE
+   * and run interactive-only branches (e.g. rspm::enable() from
+   * ~/.Rprofile) inside the embedded session. Rf_initialize_R +
+   * R_Interactive = FALSE + setup_Rmainloop() replicates it without
+   * the forced TRUE. On Windows, R.dll's own Rf_initialize_R
+   * (src/gnuwin32/embeddedR.c) discovers R_HOME from the environment
+   * or Registry and its Rf_initEmbeddedR does not force
+   * R_Interactive, so the same sequence applies. UNTESTED on Windows. */
+  Rf_initialize_R(cast(int) argv.length, argv.ptr);
+  R_Interactive = 0;   // profiles (sourced in setup_Rmainloop) see interactive()==FALSE
+  setup_Rmainloop();
+  fixLibPaths();
+  rStarted = true;
+}
+
+void teardownRinC() {
+  if (!rStarted) return;
+  Rf_endEmbeddedR(0);
+  rStarted = false;
+}
+
+alias startR = setupRinC;
+alias closeR = teardownRinC;
+
+/* Adds standard site/user library directories to .libPaths() when they
+ * exist but are missing. Embedded R does not pick up the site
+ * libraries the way Rscript does (this bit us when funcptr lived in
+ * /usr/local/lib/R/site-library). Never fails startup: errors here
+ * are swallowed. */
+private void fixLibPaths() {
+  import std.process : environment;
+  import std.file : isDir;
+  import std.path : pathSeparator, buildPath;
+
+  string[] candidates;
+  foreach (var; ["R_LIBS_SITE", "R_LIBS_USER"]) {
+    auto v = environment.get(var, "");
+    if (v.length) {
+      foreach (dir; splitter(v, pathSeparator)) {
+        candidates ~= dir;
+      }
+    }
+  }
+  version (Windows) {
+    candidates ~= buildPath(environment.get("R_HOME", ""), "site-library");
+  } else {
+    candidates ~= "/usr/local/lib/R/site-library";
+    candidates ~= "/usr/lib/R/site-library";
+  }
+
+  string code = ".libPaths(unique(c(.libPaths()";
+  bool any = false;
+  foreach (dir; candidates) {
+    if (dir.length && dir.isDir) {
+      code ~= `, "` ~ dir.replace(`"`, `\"`) ~ `"`;
+      any = true;
+    }
+  }
+  if (!any) return;
+  code ~= "))";
+  try {
+    evalR(code);
+  } catch (Exception) {
+    // Library path setup must never fail startup.
+  }
+}
+
+Robj evalInR(char* cmd) {
+  Robj str = Rf_protect(Rf_mkString(cmd));
+  ParseStatus status = ParseStatus.PARSE_NULL;
+  Robj expr = Rf_protect(R_ParseVector(str, 1, &status, RNil));
+  if (status != ParseStatus.PARSE_OK) {
+    Rf_unprotect(2);
+    throw new Exception("evalR: parse error in command");
+  }
+  /* R's C-level eval() treats an EXPRSXP as self-evaluating (it
+   * returns it unchanged), so the parsed expression vector must be
+   * evaluated element by element - this is what R-level eval() does.
+   * Intermediate results are protected across iterations. */
+  int n = Rf_length(expr);
+  int nprot = 2;
+  int err = 0;
+  Robj result = RNil;
+  for (int i = 0; i < n; i++) {
+    result = R_tryEval(VECTOR_ELT(expr, i), R_GlobalEnv, &err);
+    if (err) break;
+    Rf_protect(result);
+    nprot++;
+  }
+  Rf_unprotect(nprot);
+  if (err) {
+    throw new Exception("evalR: R error: " ~ fromStringz(R_curErrorBuf()).idup);
+  }
+  return result;  // NOT protected: caller must bind or protect before any
+                  // further R allocation (same contract as RInside).
+}
+
+// This needs to be @nogc so it can be called from the destructor.
+@nogc void evalQuietlyInR(char* cmd) {
+  Robj str = Rf_protect(Rf_mkString(cmd));
+  ParseStatus status = ParseStatus.PARSE_NULL;
+  Robj expr = Rf_protect(R_ParseVector(str, 1, &status, RNil));
+  if (status == ParseStatus.PARSE_OK) {
+    int n = Rf_length(expr);
+    int nprot = 2;
+    int err = 0;
+    for (int i = 0; i < n; i++) {
+      Robj r = R_tryEval(VECTOR_ELT(expr, i), R_GlobalEnv, &err);
+      if (err) break;
+      Rf_protect(r);
+      nprot++;
+    }
+    Rf_unprotect(nprot);
+  } else {
+    Rf_unprotect(2);
+  }
+}
+
+void passToR(Robj x, char* name) {
+  Rf_protect(x);
+  Rf_defineVar(Rf_install(name), x, R_GlobalEnv);
+  Rf_unprotect(1);
 }
 
 void toR(T)(T x, string name) {
@@ -1118,10 +1291,10 @@ extern (C) {
   const(char) * R_CHAR(Robj x);
   int * LOGICAL(Robj x);
   Robj STRING_ELT(Robj x, int i);
-  Robj VECTOR_ELT(Robj x, int i);
+  @nogc Robj VECTOR_ELT(Robj x, int i);
   Robj SET_VECTOR_ELT(Robj x, int i, Robj v);
   void SET_STRING_ELT(Robj x, int i, Robj v);
-  int Rf_length(Robj x);
+  @nogc int Rf_length(Robj x);
   int Rf_ncols(Robj x);
   int Rf_nrows(Robj x);
   extern __gshared Robj R_NilValue;
@@ -1141,8 +1314,8 @@ extern (C) {
   int Rf_isReal(Robj x);
   int Rf_isVector(Robj x);
   int Rf_isVectorList(Robj x);
-  Robj Rf_protect(Robj x);
-  Robj Rf_unprotect(int n);
+  @nogc Robj Rf_protect(Robj x);
+  @nogc Robj Rf_unprotect(int n);
   Robj Rf_unprotect_ptr(Robj x);
   Robj Rf_listAppend(Robj x, Robj y);
   Robj Rf_duplicate(Robj x);
@@ -1154,7 +1327,7 @@ extern (C) {
   Robj Rf_getAttrib(Robj x, Robj attr);
   Robj Rf_setAttrib(Robj x, Robj attr, Robj val);
   Robj Rf_mkChar(const char * str);
-  Robj Rf_mkString(const char * str);
+  @nogc Robj Rf_mkString(const char * str);
   void Rf_error(const char * msg);
   void R_CheckUserInterrupt();
   
@@ -1202,9 +1375,10 @@ extern (C) {
 
   /* Building and evaluating calls without going through the R parser.
    * R_tryEval catches R errors instead of letting them abort the
-   * process, which is what evalInR does (it throws a C++ exception). */
+   * process; evalInR (above) uses it the same way and throws a
+   * catchable D Exception on error. */
   Robj Rf_allocSExp(uint type);
-  Robj R_tryEval(Robj e, Robj env, int * ErrorOccurred);
+  @nogc Robj R_tryEval(Robj e, Robj env, int * ErrorOccurred);
   void R_PreserveObject(Robj x);
   int Rf_isFunction(Robj x);
   char * R_curErrorBuf();
@@ -1220,6 +1394,24 @@ extern (C) {
 	void R_SetExternalPtrAddr(Robj s, void *p);
 	void R_SetExternalPtrTag(Robj s, Robj tag);
 	void R_SetExternalPtrProtected(Robj s, Robj p);
+
+  /* Routine registration for embedding applications
+   * (R_ext/Rdynload.h). R_getEmbeddingDllInfo is marked "Not API" in
+   * the header but is documented there as intended "to be used by
+   * applications embedding R to register their symbols" - this is how
+   * betterr.dfunc registers its .Call entry points without needing an
+   * external package (previously the funcptr package). */
+  alias DL_FUNC = void* function();
+  struct DllInfo {}                 // opaque
+  struct R_CallMethodDef {
+    const char* name;
+    DL_FUNC fun;
+    int numArgs;
+  }
+  DllInfo* R_getEmbeddingDllInfo();
+  int R_registerRoutines(DllInfo* info, const void* croutines,
+                         const void* callRoutines, const void* fortranRoutines,
+                         const void* externalRoutines);
 	
   // I don't use these, and don't know enough about them to mess with them
   // They are documented in the R extensions manual.
