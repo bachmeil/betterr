@@ -107,7 +107,7 @@ You might expect this to be slow. After all, you're running interpreted R code, 
 
 December 22, 2026: Eliminated the dependency on the RInside and funcptr packages. That was never a big deal on Linux, but on Windows you could only count on it working if you compiled the RInside package yourself, and the funcptr package was another dependency that needed installation. betterr is in a sense now "self-contained".
 
-Should work with Dub [documentation](docs/setup.md). The install.d script still works too. I may at some point put a package on the official Dub registry but don't have plans for it right now.
+Should work with Dub [(100% AI-written documentation)](docs/setup.md). The install.d script still works too. I may at some point put a package on the official Dub registry but don't have plans for it right now.
 
 December 21, 2026: I just pushed a bunch of changes. The biggest is that there are now wrappers for every function in base R, and you can generate wrappers for any R package as long as it's installed. There's a generic function to call any R function with any set of arguments. You can pass functions easily from D to R. And some additional base functions now have native versions that should match R's output.
 
