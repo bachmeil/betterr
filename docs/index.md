@@ -227,7 +227,7 @@ extern(C) {
 
 # Usage
 
-- [Setting up a project (Dub or install.d)](setup.html)
+- [{AI Writing} Setting up a project (Dub or install.d)](setup.html)
 - [Installation](installation.html)
 - [Compiling](compiling.html)
 - [Example](example.html)
