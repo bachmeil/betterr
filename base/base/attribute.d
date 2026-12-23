@@ -19,7 +19,7 @@ struct asNull {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.null", args);
   }
@@ -32,7 +32,7 @@ struct asNullDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.null.default", args);
   }
@@ -46,8 +46,8 @@ struct attr {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (which.data !is null) args ~= arg("which", which);
+    if (x.isSet) args ~= arg("x", x);
+    if (which.isSet) args ~= arg("which", which);
     if (exact != -1) args ~= arg("exact", exact != 0);
     return callR("base::attr", args);
   }
@@ -59,7 +59,7 @@ struct attributes {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::attributes", args);
   }
 }
@@ -70,7 +70,7 @@ struct comment {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::comment", args);
   }
 }
@@ -81,7 +81,7 @@ struct isNull {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.null", args);
   }
 }
@@ -92,7 +92,7 @@ struct length {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::length", args);
   }
 }
@@ -104,7 +104,7 @@ struct lengths {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (useNames != -1) args ~= arg("use.names", useNames != 0);
     return callR("base::lengths", args);
   }
@@ -116,7 +116,7 @@ struct mode {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::mode", args);
   }
 }
@@ -127,7 +127,7 @@ struct names {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::names", args);
   }
 }
@@ -138,7 +138,7 @@ struct storageMode {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::storage.mode", args);
   }
 }
@@ -150,7 +150,7 @@ struct structure {
 
   RData send() {
     NamedArg[] args;
-    if (Data.data !is null) args ~= arg(".Data", Data);
+    if (Data.isSet) args ~= arg(".Data", Data);
     args ~= dots;
     return callR("base::structure", args);
   }
@@ -162,7 +162,7 @@ struct typeof_ {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::typeof", args);
   }
 }

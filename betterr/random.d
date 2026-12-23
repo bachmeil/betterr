@@ -9,7 +9,7 @@ parallel random number generators, since they're built into base R.
 +/
 module betterr.random;
 
-import betterr.r;
+import betterr.r, betterr.rcall;
 import betterr.matrix, betterr.vector;
 import std.conv, std.exception, std.stdio;
 
@@ -42,31 +42,31 @@ struct Sample {
 	}
 
 	Vector draw() {
-		string cmd = "sample(";
 		/* sample has a questionable implementation where a length of one
 		 * for x causes x to be silently converted to 1:as.integer(x). That
 		 * kind of thing is not consistent with D values. This eliminates
-		 * that behavior. */
+		 * that behavior. Calls go through callR, so no variable names are
+		 * bound in R (migration step 4, see docs/rdata-redesign.md). */
+		NamedArg[] args;
 		if (x.rows == 1) {
-			cmd ~= "c(" ~ x[0].to!string ~ ", " ~ x[0].to!string ~ ")";
+			args ~= arg("", rawCode("c(" ~ x[0].to!string ~ ", " ~ x[0].to!string ~ ")"));
 		} else {
-			cmd ~= x.name;
+			args ~= arg("", x);
 		}
-		cmd ~= ", size=" ~ size.to!string;
+		args ~= arg("size", size);
 		if (replace) {
-			cmd ~= ", replace=TRUE";
+			args ~= arg("replace", true);
 		} else {
 			enforce(x.rows >= size, "Cannot take " ~ size.to!string ~ " draws from " ~ x.rows.to!string ~ " elements of x unless you're sampling with replacement. Set replace to true if you want to do this.");
-			cmd ~= ", replace=FALSE";
+			args ~= arg("replace", false);
 		}
 		if (prob.rows == x.rows) {
-			cmd ~= ", prob=" ~ prob.name;
+			args ~= arg("prob", prob);
 		} else {
 			enforce(prob.rows == 0, "prob inside Sample struct needs to be empty
 or the same length as x");
 		}
-		cmd ~= ")";
-		return Vector(cmd);
+		return Vector(callR("sample", args));
 	}
 }
 
@@ -140,8 +140,7 @@ Vector rf(long n, long df1, long df2) {
 /* prob needs to be a vector or anything that converts to a Vector */
 IntVector rgeom(T)(long n, T prob) {
   auto p = Vector(prob);
-  string cmd = "rgeom(" ~ n.to!string ~ ", " ~ p.name ~ ")";
-  return IntVector(cmd);
+  return IntVector(callR("rgeom", [arg("", n), arg("", p)]));
 }
 
 IntVector rhyper(long nn, long m, long n, long k) {
@@ -165,8 +164,7 @@ Vector rlnorm(long n, double meanlog=0, double sdlog=1) {
 
 IntMatrix rmultinom(T)(long n, long size, T prob) {
   auto p = Vector(prob);
-  string cmd = "rmultinom(" ~ n.to!string ~ ", " ~ size.to!string ~ ", " ~ p.name ~ ")";
-  return IntMatrix(cmd);
+  return IntMatrix(callR("rmultinom", [arg("", n), arg("", size), arg("", p)]));
 }
 
 /* R's implementation allows for the specification of either prob or mu,

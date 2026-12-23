@@ -20,9 +20,9 @@ struct RNGkind {
 
   RData send() {
     NamedArg[] args;
-    if (kind.data !is null) args ~= arg("kind", kind);
-    if (normalKind.data !is null) args ~= arg("normal.kind", normalKind);
-    if (sampleKind.data !is null) args ~= arg("sample.kind", sampleKind);
+    if (kind.isSet) args ~= arg("kind", kind);
+    if (normalKind.isSet) args ~= arg("normal.kind", normalKind);
+    if (sampleKind.isSet) args ~= arg("sample.kind", sampleKind);
     return callR("base::RNGkind", args);
   }
 }
@@ -33,7 +33,7 @@ struct RNGversion {
 
   RData send() {
     NamedArg[] args;
-    if (vstr.data !is null) args ~= arg("vstr", vstr);
+    if (vstr.isSet) args ~= arg("vstr", vstr);
     return callR("base::RNGversion", args);
   }
 }
@@ -47,10 +47,10 @@ struct sample {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (size.data !is null) args ~= arg("size", size);
+    if (x.isSet) args ~= arg("x", x);
+    if (size.isSet) args ~= arg("size", size);
     if (replace != -1) args ~= arg("replace", replace != 0);
-    if (prob.data !is null) args ~= arg("prob", prob);
+    if (prob.isSet) args ~= arg("prob", prob);
     return callR("base::sample", args);
   }
 }
@@ -65,11 +65,11 @@ struct sampleInt {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
-    if (size.data !is null) args ~= arg("size", size);
+    if (n.isSet) args ~= arg("n", n);
+    if (size.isSet) args ~= arg("size", size);
     if (replace != -1) args ~= arg("replace", replace != 0);
-    if (prob.data !is null) args ~= arg("prob", prob);
-    if (useHash.data !is null) args ~= arg("useHash", useHash);
+    if (prob.isSet) args ~= arg("prob", prob);
+    if (useHash.isSet) args ~= arg("useHash", useHash);
     return callR("base::sample.int", args);
   }
 }
@@ -83,10 +83,10 @@ struct setSeed {
 
   RData send() {
     NamedArg[] args;
-    if (seed.data !is null) args ~= arg("seed", seed);
-    if (kind.data !is null) args ~= arg("kind", kind);
-    if (normalKind.data !is null) args ~= arg("normal.kind", normalKind);
-    if (sampleKind.data !is null) args ~= arg("sample.kind", sampleKind);
+    if (seed.isSet) args ~= arg("seed", seed);
+    if (kind.isSet) args ~= arg("kind", kind);
+    if (normalKind.isSet) args ~= arg("normal.kind", normalKind);
+    if (sampleKind.isSet) args ~= arg("sample.kind", sampleKind);
     return callR("base::set.seed", args);
   }
 }

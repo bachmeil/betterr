@@ -1,6 +1,6 @@
 module betterr.array;
 import betterr.rdata;
-import betterr.r;
+import betterr.r, betterr.rcall;
 import betterr.matrix, betterr.vector;
 import std.conv, std.exception, std.range, std.stdio;
 
@@ -14,6 +14,12 @@ struct RArray {
 
   this(string code) {
     data = RData(code);
+    ptr = REAL(data.x);
+  }
+
+  /* Migration step 4: construct directly from an R object. */
+  this(RData rd) {
+    data = rd;
     ptr = REAL(data.x);
   }
 
@@ -112,69 +118,78 @@ struct Subarray {
    * the opIndex above, in which case you lose the ability to work with
    * scalar elements directly - a huge efficiency problem. */
   RArray opIndex(...) {
-    string a = _arguments.to!string;
     enforce(_arguments.length == rarray.dims, "Wrong number of index arguments");
     import core.vararg;
-    string cmd = rarray.name ~ "[";
+    /* Migration step 4: the subscript call is built with callR and
+     * the array object is passed directly; no name is bound. Index
+     * values become R doubles, matching the old numeric literals.
+     * The if/else chain is also fixed - the original had a plain
+     * `if` before the int branch, so long arguments fell through to
+     * the else and always threw (pre-existing bug). */
+    NamedArg[] args;
+    args ~= arg("", rarray.data);
     foreach(dim; 0.._arguments.length) {
-      if (dim > 0) {
-        cmd ~= ", ";
-      }
       if (_arguments[dim] == typeid(long)) {
-        cmd ~= (va_arg!(long)(_argptr)+1).to!string;
-      } 
-      if (_arguments[dim] == typeid(int)) {
-        cmd ~= (va_arg!(int)(_argptr)+1).to!string;
-      } 
-      else if (_arguments[dim] == typeid(string)) {
-        cmd ~= va_arg!(string)(_argptr);
-      }
-      else if (_arguments[dim] == typeid(AllElements)) {
-        cmd ~= "1:" ~ lengths[dim].to!string;
-      }
-      else {
+        args ~= arg("", va_arg!(long)(_argptr)+1);
+      } else if (_arguments[dim] == typeid(int)) {
+        args ~= arg("", cast(double)(va_arg!(int)(_argptr)+1));
+      } else if (_arguments[dim] == typeid(string)) {
+        args ~= arg("", rawCode(va_arg!(string)(_argptr)));
+      } else if (_arguments[dim] == typeid(AllElements)) {
+        args ~= arg("", rawCode("1:" ~ lengths[dim].to!string));
+      } else {
         enforce(false, "Index argument needs to be type long, int, string, or AllElements");
       }
     }
-    cmd ~= "]";
-    writeln(cmd);
-    auto result = RArray(cmd);
-    auto v = IntVector("dim(" ~ rarray.name ~ ")");
-    result.dims = v.length;
-    foreach(ii; 0..v.length) {
-      result.lengths ~= v.ptr[ii];
+    auto result = RArray(callR("[", args));
+    /* The old code initialized the result's dims/lengths from
+     * dim() of the PARENT array, which is wrong for sliced results,
+     * and never set result.length at all (pre-existing bugs, fixed
+     * here). dims/lengths now come from the result object itself;
+     * a dropped-to-vector result has no dim, so treat it as 1-d. */
+    auto dm = callR("dim", arg("", result.data));
+    if (Rf_isNull(dm.x)) {
+      result.dims = 1;
+      result.lengths = [callR("length", arg("", result.data)).as!long];
+    } else {
+      auto v = IntVector(dm);
+      result.dims = v.rows;
+      foreach(ii; 0..v.rows) {
+        result.lengths ~= v.ptr[ii];
+      }
+    }
+    result.length = 1;
+    foreach(l; result.lengths) {
+      result.length *= l;
     }
     return result;
   }
   
   void opIndexAssign(T)(T obj, ...) {
-    string argno = _arguments.length.to!string;
-    enforce(_arguments.length == dims, "Wrong number of index arguments " ~ argno);
+    enforce(_arguments.length == dims, "Wrong number of index arguments " ~ _arguments.length.to!string);
     import core.vararg;
-    string cmd = rarray.name ~ "[";
+    NamedArg[] args;
+    args ~= arg("", rarray.data);
     foreach(dim; 0.._arguments.length) {
-      if (dim > 0) {
-        cmd ~= ", ";
-      }
       if (_arguments[dim] == typeid(long)) {
-        cmd ~= (va_arg!(long)(_argptr)+1).to!string;
-      } 
-      if (_arguments[dim] == typeid(int)) {
-        cmd ~= (va_arg!(int)(_argptr)+1).to!string;
-      } 
-      else if (_arguments[dim] == typeid(string)) {
-        cmd ~= va_arg!(string)(_argptr);
-      }
-      else if (_arguments[dim] == typeid(AllElements)) {
-        cmd ~= "1:" ~ lengths[dim].to!string;
-      }
-      else {
+        args ~= arg("", va_arg!(long)(_argptr)+1);
+      } else if (_arguments[dim] == typeid(int)) {
+        args ~= arg("", cast(double)(va_arg!(int)(_argptr)+1));
+      } else if (_arguments[dim] == typeid(string)) {
+        args ~= arg("", rawCode(va_arg!(string)(_argptr)));
+      } else if (_arguments[dim] == typeid(AllElements)) {
+        args ~= arg("", rawCode("1:" ~ lengths[dim].to!string));
+      } else {
         enforce(false, "Index argument needs to be type long, int, string, or AllElements");
       }
     }
-    cmd ~= "] <- " ~ obj.name;
-    writeln(cmd);
-    evalRQ(cmd);
-    rarray.data.x = evalR(rarray.data.name);
+    args ~= arg("value", obj);
+    /* Migration step 4: the replacement result is captured
+     * directly instead of re-reading through a bound name. The
+     * cached pointer is refreshed because R may have moved the
+     * object. */
+    auto result = callR("[<-", args);
+    rarray.data.reset(result.x);
+    rarray.ptr = REAL(rarray.data.x);
   }
 }

@@ -1,7 +1,7 @@
 module betterr.lm;
 
 import std.array, std.conv, std.exception, std.stdio;
-import betterr.r;
+import betterr.r, betterr.rcall;
 import betterr.dataframe, betterr.list, betterr.matrix, betterr.rdata, betterr.vector;
 
 /* This is a configuration. Additional options will be added in the
@@ -75,30 +75,91 @@ struct LMConfig {
 }
 
 LMFit lm(T1, T2)(T1 y, T2 x) {
-	return lm(y.name, x.name, "", "", true);
-}	
+	IntVector noSubset;
+	return lmObjects(y, x, noSubset, false, true);
+}
 
 LMFit lm(T1, T2)(T1 y, T2 x, LMConfig conf) {
 	if ( (conf.subset !is null) & (conf.subset.length > 0) ) {
 		auto s = conf.subset.vec;
-		LMFit result = lm(y.name, x.name, s.name, "", conf.intercept);
-		s.free();
-		return result;
+		return lmObjects(y, x, s, true, conf.intercept);
 	} else {
-		return lm(y.name, x.name, "", "", conf.intercept);
+		IntVector noSubset;
+		return lmObjects(y, x, noSubset, false, conf.intercept);
 	}
+}
+
+/* Object-based fitting core. The formula's symbols resolve in the
+ * closure's execution environment, so no global variable names are
+ * bound (migration step 4). subset is only read when hasSubset is
+ * true; pass a default-constructed IntVector otherwise. The stored
+ * call stays clean (lm(formula = y ~ x)) because lm is called with
+ * symbols inside the closure. */
+private LMFit lmObjects(T1, T2)(T1 y, T2 x, IntVector subset, bool hasSubset, bool intercept) {
+	string params = "y, x";
+	string extras;
+	NamedArg[] args;
+	args ~= arg("y", y);
+	args ~= arg("x", x);
+	if (hasSubset) {
+		params ~= ", ..subset";
+		extras ~= ", subset=..subset";
+		args ~= arg("..subset", subset);
+	}
+	string rhs = intercept ? "x" : "x - 1";
+	auto lmFn = rwrap(rawCode("function(" ~ params ~ ") lm(y ~ " ~ rhs ~ extras ~ ")"));
+	LMFit result;
+	result.fit = List(callR(lmFn.x, args));
+	result.summary = List(callR("summary", arg("", result.fit)));
+	result.intercept = intercept;
+	return result;
 }
 
 LMFit lm(DataFrame df, LMConfig conf) {
+	/* The formula references df's columns by name; they resolve
+	 * through the data argument (the data mask), so no global
+	 * variable names are bound (migration step 4). data goes
+	 * through a closure parameter so the stored call stays clean
+	 * instead of inlining the whole data.frame. ..subset is dotted
+	 * so a data column cannot realistically shadow it when lm
+	 * evaluates subset in the data mask. */
+	string formula = conf.lhs ~ " ~ " ~ conf.rhsFormula;
+	if (!conf.intercept) {
+		formula ~= " - 1";
+	}
 	if (conf.subset.length > 0) {
-		return lm(conf.lhs, conf.rhsFormula, conf.subset.vec.name, df.name, conf.intercept);
+		auto s = conf.subset.vec;
+		return lmDataFrame(df, formula, s, true, conf.intercept);
 	} else {
-		return lm(conf.lhs, conf.rhsFormula, "", df.name, conf.intercept);
+		IntVector noSubset;
+		return lmDataFrame(df, formula, noSubset, false, conf.intercept);
 	}
 }
 
-/* These regressions should work down to this. Arguments are variable 
- * names as they appear inside R. */
+private LMFit lmDataFrame(DataFrame df, string formula, IntVector subset, bool hasSubset, bool intercept) {
+	string params = "data";
+	string extras;
+	NamedArg[] args;
+	args ~= arg("data", df);
+	if (hasSubset) {
+		params ~= ", ..subset";
+		extras ~= ", subset=..subset";
+		args ~= arg("..subset", subset);
+	}
+	auto lmFn = rwrap(rawCode("function(" ~ params ~ ") lm(" ~ formula ~ ", data=data" ~ extras ~ ")"));
+	LMFit result;
+	result.fit = List(callR(lmFn.x, args));
+	result.summary = List(callR("summary", arg("", result.fit)));
+	result.intercept = intercept;
+	return result;
+}
+
+/* These regressions should work down to this. Arguments are variable
+ * names as they appear inside R. This is the deliberate name-based
+ * escape hatch: the names must exist in R's global environment, and
+ * subset/data are evaluated as R expressions (so they may reference
+ * data columns). Every entry point above is name-free (migration
+ * step 4). */
 LMFit lm(string y, string x, string subset, string data, bool intercept=true) {
 	string optional;
 	if (subset.length > 0) {
@@ -115,7 +176,7 @@ LMFit lm(string y, string x, string subset, string data, bool intercept=true) {
 	
 	LMFit result;
 	result.fit = List(cmd);
-	result.summary = List(`summary(` ~ result.fit.name ~ `)`);
+	result.summary = List(callR("summary", arg("", result.fit)));
 	result.intercept = intercept;
 	return result;
 }		
@@ -168,7 +229,7 @@ struct LMFit {
 	}
 	
 	Matrix coefficients() {
-		return Matrix(summary.name ~ "[['coefficients']]");
+		return Matrix(callR("[[", [arg("", summary), arg("", "coefficients")]));
 	}
 	
 	Vector residuals() {
@@ -184,7 +245,7 @@ struct LMFit {
 	}
 	
 	List model() {
-		return List(fit.name ~ "['model']");
+		return List(callR("[", [arg("", fit), arg("", "model")]));
 	}
 	
 	double sigma() {
@@ -204,37 +265,52 @@ struct LMFit {
 	}
 	
 	List unscaledCov() {
-		return List(summary.name ~ "['cov.unscaled']");
+		return List(callR("[", [arg("", summary), arg("", "cov.unscaled")]));
 	}
   
   Matrix nwCov() {
-    return Matrix("sandwich::NeweyWest(" ~ fit.name ~ ")");
+    return Matrix(callR("sandwich::NeweyWest", arg("", fit)));
   }
   
   Vector nwStdErrors() {
-    return Vector("sqrt(diag(sandwich::NeweyWest(" ~ fit.name ~ ")))");
+    auto nw = callR("sandwich::NeweyWest", arg("", fit));
+    auto dg = callR("diag", arg("", nw));
+    return Vector(callR("sqrt", arg("", dg)));
   }
   
   Matrix nwCoefficients() {
-    evalRQ([
-      `tmp <- ` ~ summary.name ~ `[["coefficients"]]`,
-      `tmp[,2] <- sqrt(diag(sandwich::NeweyWest(` ~ fit.name ~ `)))`,
-      `tmp[,3] <- tmp[,1]/tmp[,2]`,
-      `tmp2 <- tmp[,-4]`]);
-    return Matrix("tmp2");
+    // Step-by-step equivalent of the old multi-statement R block
+    // (migration step 4): tmp <- summary[["coefficients"]];
+    // tmp[,2] <- sqrt(diag(NeweyWest(fit))); tmp[,3] <- tmp[,1]/tmp[,2];
+    // tmp2 <- tmp[,-4]. No global tmp/tmp2 variables are leaked now.
+    auto tmp = callR("[[", [arg("", summary), arg("", "coefficients")]);
+    auto nw = callR("sandwich::NeweyWest", arg("", fit));
+    auto se = callR("sqrt", arg("", callR("diag", arg("", nw))));
+    tmp = callR("[<-", [arg("", tmp), arg("", missingArg()), arg("", 2), arg("value", se)]);
+    auto col1 = callR("[", [arg("", tmp), arg("", missingArg()), arg("", 1)]);
+    auto col2 = callR("[", [arg("", tmp), arg("", missingArg()), arg("", 2)]);
+    auto col3 = callR("/", [arg("", col1), arg("", col2)]);
+    tmp = callR("[<-", [arg("", tmp), arg("", missingArg()), arg("", 3), arg("value", col3)]);
+    auto tmp2 = callR("[", [arg("", tmp), arg("", missingArg()), arg("", rawCode("-4"))]);
+    return Matrix(tmp2);
   }
   
   Matrix whiteCov() {
-    return Matrix("sandwich::vcovHC(" ~ fit.name ~ ")");
+    return Matrix(callR("sandwich::vcovHC", arg("", fit)));
   }
   
   Matrix whiteCoefficients() {
-    evalRQ([
-      `tmp <- ` ~ summary.name ~ `[["coefficients"]]`,
-      `tmp[,2] <- sqrt(diag(sandwich::vcovHC(` ~ fit.name ~ `)))`,
-      `tmp[,3] <- tmp[,1]/tmp[,2]`,
-      `tmp2 <- tmp[,-4]`]);
-    return Matrix("tmp2");
+    // Same pipeline as nwCoefficients but with vcovHC (migration step 4).
+    auto tmp = callR("[[", [arg("", summary), arg("", "coefficients")]);
+    auto wc = callR("sandwich::vcovHC", arg("", fit));
+    auto se = callR("sqrt", arg("", callR("diag", arg("", wc))));
+    tmp = callR("[<-", [arg("", tmp), arg("", missingArg()), arg("", 2), arg("value", se)]);
+    auto col1 = callR("[", [arg("", tmp), arg("", missingArg()), arg("", 1)]);
+    auto col2 = callR("[", [arg("", tmp), arg("", missingArg()), arg("", 2)]);
+    auto col3 = callR("/", [arg("", col1), arg("", col2)]);
+    tmp = callR("[<-", [arg("", tmp), arg("", missingArg()), arg("", 3), arg("value", col3)]);
+    auto tmp2 = callR("[", [arg("", tmp), arg("", missingArg()), arg("", rawCode("-4"))]);
+    return Matrix(tmp2);
   }
 }
 

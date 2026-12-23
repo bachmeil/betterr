@@ -21,9 +21,9 @@ struct S3method {
 
   RData send() {
     NamedArg[] args;
-    if (generic.data !is null) args ~= arg("generic", generic);
-    if (class_.data !is null) args ~= arg("class", class_);
-    if (method.data !is null) args ~= arg("method", method);
+    if (generic.isSet) args ~= arg("generic", generic);
+    if (class_.isSet) args ~= arg("class", class_);
+    if (method.isSet) args ~= arg("method", method);
     return callR("base::.S3method", args);
   }
 }
@@ -35,7 +35,7 @@ struct anyNA {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (recursive != -1) args ~= arg("recursive", recursive != 0);
     return callR("base::anyNA", args);
   }
@@ -48,7 +48,7 @@ struct anyNADataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (recursive != -1) args ~= arg("recursive", recursive != 0);
     return callR("base::anyNA.data.frame", args);
   }
@@ -72,7 +72,7 @@ struct curlGetHeaders {
 
   RData send() {
     NamedArg[] args;
-    if (url.data !is null) args ~= arg("url", url);
+    if (url.isSet) args ~= arg("url", url);
     if (redirect != -1) args ~= arg("redirect", redirect != 0);
     if (verify != -1) args ~= arg("verify", verify != 0);
     if (!isNaN(timeout)) args ~= arg("timeout", timeout);
@@ -96,8 +96,8 @@ struct intersect {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     return callR("base::intersect", args);
   }
 }
@@ -109,8 +109,8 @@ struct isElement {
 
   RData send() {
     NamedArg[] args;
-    if (el.data !is null) args ~= arg("el", el);
-    if (set.data !is null) args ~= arg("set", set);
+    if (el.isSet) args ~= arg("el", el);
+    if (set.isSet) args ~= arg("set", set);
     return callR("base::is.element", args);
   }
 }
@@ -121,7 +121,7 @@ struct isNa {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.na", args);
   }
 }
@@ -132,7 +132,7 @@ struct isNaDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.na.data.frame", args);
   }
 }
@@ -167,7 +167,7 @@ struct mtfrm {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::mtfrm", args);
   }
 }
@@ -178,7 +178,7 @@ struct mtfrmDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::mtfrm.Date", args);
   }
 }
@@ -189,7 +189,7 @@ struct mtfrmDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::mtfrm.default", args);
   }
 }
@@ -200,7 +200,7 @@ struct mtfrmPOSIXct {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::mtfrm.POSIXct", args);
   }
 }
@@ -211,7 +211,7 @@ struct mtfrmPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::mtfrm.POSIXlt", args);
   }
 }
@@ -231,8 +231,8 @@ struct setdiff {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     return callR("base::setdiff", args);
   }
 }
@@ -244,8 +244,8 @@ struct setequal {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     return callR("base::setequal", args);
   }
 }
@@ -257,8 +257,8 @@ struct union_ {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     return callR("base::union", args);
   }
 }
@@ -269,7 +269,7 @@ struct units {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::units", args);
   }
 }
@@ -281,8 +281,8 @@ struct use {
 
   RData send() {
     NamedArg[] args;
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (includeOnly.data !is null) args ~= arg("include.only", includeOnly);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (includeOnly.isSet) args ~= arg("include.only", includeOnly);
     return callR("base::use", args);
   }
 }
@@ -293,7 +293,7 @@ struct validEnc {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::validEnc", args);
   }
 }
@@ -304,7 +304,7 @@ struct validUTF8 {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::validUTF8", args);
   }
 }

@@ -29,18 +29,22 @@ id="toc-functionality">Functionality</a></li>
 reason is that there is little motivation to do so. If you want to make
 a plot in R, you can do something like this:</p>
 <pre><code>evalRQ(`pdf(&quot;myplot.pdf&quot;)`);
-evalRQ(`plot(` ~ x.name ~ `, main=&quot;A Plot of My Data&quot;)`);
+evalRQ(`plot(x, main=&quot;A Plot of My Data&quot;)`);   // x must exist in R
 evalRQ(`dev.off()`);</code></pre>
+<p>Or, without any R variable names, through callR (betterr.rcall):</p>
+<pre><code>callR(&quot;pdf&quot;, [arg(&quot;&quot;, &quot;myplot.pdf&quot;)]);
+callR(&quot;plot&quot;, [arg(&quot;&quot;, x), arg(&quot;main&quot;, &quot;A Plot of My Data&quot;)]);
+callR(&quot;dev.off&quot;);</code></pre>
 <p>D doesn’t bring a lot to the table when making R plots like this.
 Perhaps in the future I will decide that’s not true, but for now I don’t
 have too much motivation to add wrappers to existing R plotting
 functions.</p>
 <h2 id="functionality">Functionality</h2>
 <p>The betterr.plot module provides a struct for simple plots. It holds
-the following data, all of which are optional, other than
-<code>name</code>:</p>
+the following data, all of which are optional, other than the data to
+plot:</p>
 <ul>
-<li>string name: The R name of the variable to be plotted.</li>
+<li>RData data: The object to be plotted (set via the constructor).</li>
 <li>string type: Plot type, for instance, <code>l</code> produces a line
 plot.</li>
 <li>string main: The main title</li>
@@ -52,7 +56,7 @@ plot.</li>
 <p>This creates a file called myplot.pdf holding a plot of the data in
 x.</p>
 <pre><code>Vector x = [1.7, -0.2, 3.4, -0.2, 6.8, 1.2];
-auto p = Plot(x.name);
+auto p = Plot(x);
 p.main = &quot;Plot of random points&quot;;
 p.sub = &quot;Just some test data, actually&quot;;
 p.type = &quot;b&quot;;

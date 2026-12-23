@@ -21,9 +21,9 @@ struct addTaskCallback {
 
   RData send() {
     NamedArg[] args;
-    if (f.data !is null) args ~= arg("f", f);
-    if (data.data !is null) args ~= arg("data", data);
-    if (name.data !is null) args ~= arg("name", name);
+    if (f.isSet) args ~= arg("f", f);
+    if (data.isSet) args ~= arg("data", data);
+    if (name.isSet) args ~= arg("name", name);
     return callR("base::addTaskCallback", args);
   }
 }
@@ -47,7 +47,7 @@ struct gc {
 
   RData send() {
     NamedArg[] args;
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
     if (reset != -1) args ~= arg("reset", reset != 0);
     if (full != -1) args ~= arg("full", full != 0);
     return callR("base::gc", args);
@@ -60,7 +60,7 @@ struct gcinfo {
 
   RData send() {
     NamedArg[] args;
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
     return callR("base::gcinfo", args);
   }
 }
@@ -84,8 +84,8 @@ struct gctorture2 {
 
   RData send() {
     NamedArg[] args;
-    if (step.data !is null) args ~= arg("step", step);
-    if (wait.data !is null) args ~= arg("wait", wait);
+    if (step.isSet) args ~= arg("step", step);
+    if (wait.isSet) args ~= arg("wait", wait);
     if (inhibit_release != -1) args ~= arg("inhibit_release", inhibit_release != 0);
     return callR("base::gctorture2", args);
   }
@@ -106,8 +106,8 @@ struct getOption {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (default_.data !is null) args ~= arg("default", default_);
+    if (x.isSet) args ~= arg("x", x);
+    if (default_.isSet) args ~= arg("default", default_);
     return callR("base::getOption", args);
   }
 }
@@ -139,11 +139,11 @@ struct ls {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     if (!isNaN(pos)) args ~= arg("pos", pos);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (envir.isSet) args ~= arg("envir", envir);
     if (allNames != -1) args ~= arg("all.names", allNames != 0);
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
     if (sorted != -1) args ~= arg("sorted", sorted != 0);
     return callR("base::ls", args);
   }
@@ -160,11 +160,11 @@ struct objects {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     if (!isNaN(pos)) args ~= arg("pos", pos);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (envir.isSet) args ~= arg("envir", envir);
     if (allNames != -1) args ~= arg("all.names", allNames != 0);
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
     if (sorted != -1) args ~= arg("sorted", sorted != 0);
     return callR("base::objects", args);
   }
@@ -238,9 +238,9 @@ struct remove {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (list.data !is null) args ~= arg("list", list);
+    if (list.isSet) args ~= arg("list", list);
     if (!isNaN(pos)) args ~= arg("pos", pos);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (envir.isSet) args ~= arg("envir", envir);
     if (inherits != -1) args ~= arg("inherits", inherits != 0);
     return callR("base::remove", args);
   }
@@ -252,7 +252,7 @@ struct removeTaskCallback {
 
   RData send() {
     NamedArg[] args;
-    if (id.data !is null) args ~= arg("id", id);
+    if (id.isSet) args ~= arg("id", id);
     return callR("base::removeTaskCallback", args);
   }
 }
@@ -268,9 +268,9 @@ struct rm {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (list.data !is null) args ~= arg("list", list);
+    if (list.isSet) args ~= arg("list", list);
     if (!isNaN(pos)) args ~= arg("pos", pos);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (envir.isSet) args ~= arg("envir", envir);
     if (inherits != -1) args ~= arg("inherits", inherits != 0);
     return callR("base::rm", args);
   }
@@ -286,7 +286,7 @@ struct stop {
     NamedArg[] args;
     args ~= dots;
     if (call_ != -1) args ~= arg("call.", call_ != 0);
-    if (domain.data !is null) args ~= arg("domain", domain);
+    if (domain.isSet) args ~= arg("domain", domain);
     return callR("base::stop", args);
   }
 }
@@ -301,8 +301,8 @@ struct stopifnot {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (exprs.data !is null) args ~= arg("exprs", exprs);
-    if (exprObject.data !is null) args ~= arg("exprObject", exprObject);
+    if (exprs.isSet) args ~= arg("exprs", exprs);
+    if (exprObject.isSet) args ~= arg("exprObject", exprObject);
     if (local != -1) args ~= arg("local", local != 0);
     return callR("base::stopifnot", args);
   }
@@ -316,9 +316,9 @@ struct SysGetenv {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (unset !is null) args ~= arg("unset", unset);
-    if (names.data !is null) args ~= arg("names", names);
+    if (names.isSet) args ~= arg("names", names);
     return callR("base::Sys.getenv", args);
   }
 }
@@ -340,7 +340,7 @@ struct SysUnsetenv {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::Sys.unsetenv", args);
   }
 }
@@ -353,7 +353,7 @@ struct taskCallbackManager {
 
   RData send() {
     NamedArg[] args;
-    if (handlers.data !is null) args ~= arg("handlers", handlers);
+    if (handlers.isSet) args ~= arg("handlers", handlers);
     if (registered != -1) args ~= arg("registered", registered != 0);
     if (verbose != -1) args ~= arg("verbose", verbose != 0);
     return callR("base::taskCallbackManager", args);

@@ -19,7 +19,7 @@ struct Internal {
 
   RData send() {
     NamedArg[] args;
-    if (call.data !is null) args ~= arg("call", call);
+    if (call.isSet) args ~= arg("call", call);
     return callR("base::.Internal", args);
   }
 }
@@ -30,7 +30,7 @@ struct Primitive {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     return callR("base::.Primitive", args);
   }
 }
@@ -44,9 +44,9 @@ struct Script {
 
   RData send() {
     NamedArg[] args;
-    if (interpreter.data !is null) args ~= arg("interpreter", interpreter);
-    if (script.data !is null) args ~= arg("script", script);
-    if (args_.data !is null) args ~= arg("args", args_);
+    if (interpreter.isSet) args ~= arg("interpreter", interpreter);
+    if (script.isSet) args ~= arg("script", script);
+    if (args_.isSet) args ~= arg("args", args_);
     args ~= dots;
     return callR("base::.Script", args);
   }
@@ -61,7 +61,7 @@ struct dynLoad {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (local != -1) args ~= arg("local", local != 0);
     if (now != -1) args ~= arg("now", now != 0);
     args ~= dots;
@@ -75,7 +75,7 @@ struct dynUnload {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::dyn.unload", args);
   }
 }
@@ -87,7 +87,7 @@ struct getDLLRegisteredRoutines {
 
   RData send() {
     NamedArg[] args;
-    if (dll.data !is null) args ~= arg("dll", dll);
+    if (dll.isSet) args ~= arg("dll", dll);
     if (addNames != -1) args ~= arg("addNames", addNames != 0);
     return callR("base::getDLLRegisteredRoutines", args);
   }
@@ -100,7 +100,7 @@ struct getDLLRegisteredRoutinesCharacter {
 
   RData send() {
     NamedArg[] args;
-    if (dll.data !is null) args ~= arg("dll", dll);
+    if (dll.isSet) args ~= arg("dll", dll);
     if (addNames != -1) args ~= arg("addNames", addNames != 0);
     return callR("base::getDLLRegisteredRoutines.character", args);
   }
@@ -113,7 +113,7 @@ struct getDLLRegisteredRoutinesDLLInfo {
 
   RData send() {
     NamedArg[] args;
-    if (dll.data !is null) args ~= arg("dll", dll);
+    if (dll.isSet) args ~= arg("dll", dll);
     if (addNames != -1) args ~= arg("addNames", addNames != 0);
     return callR("base::getDLLRegisteredRoutines.DLLInfo", args);
   }
@@ -136,8 +136,8 @@ struct getNativeSymbolInfo {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
-    if (PACKAGE.data !is null) args ~= arg("PACKAGE", PACKAGE);
+    if (name.isSet) args ~= arg("name", name);
+    if (PACKAGE.isSet) args ~= arg("PACKAGE", PACKAGE);
     if (unlist != -1) args ~= arg("unlist", unlist != 0);
     if (withRegistrationInfo != -1) args ~= arg("withRegistrationInfo", withRegistrationInfo != 0);
     return callR("base::getNativeSymbolInfo", args);
@@ -152,7 +152,7 @@ struct isLoaded {
 
   RData send() {
     NamedArg[] args;
-    if (symbol.data !is null) args ~= arg("symbol", symbol);
+    if (symbol.isSet) args ~= arg("symbol", symbol);
     if (PACKAGE !is null) args ~= arg("PACKAGE", PACKAGE);
     if (type !is null) args ~= arg("type", type);
     return callR("base::is.loaded", args);
@@ -166,7 +166,7 @@ struct printDLLInfo {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.DLLInfo", args);
   }
@@ -179,7 +179,7 @@ struct printDLLInfoList {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.DLLInfoList", args);
   }
@@ -192,7 +192,7 @@ struct printDLLRegisteredRoutines {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.DLLRegisteredRoutines", args);
   }
@@ -205,7 +205,7 @@ struct printNativeRoutineList {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.NativeRoutineList", args);
   }
@@ -227,17 +227,17 @@ struct system {
 
   RData send() {
     NamedArg[] args;
-    if (command.data !is null) args ~= arg("command", command);
+    if (command.isSet) args ~= arg("command", command);
     if (intern != -1) args ~= arg("intern", intern != 0);
     if (ignoreStdout != -1) args ~= arg("ignore.stdout", ignoreStdout != 0);
     if (ignoreStderr != -1) args ~= arg("ignore.stderr", ignoreStderr != 0);
     if (wait != -1) args ~= arg("wait", wait != 0);
-    if (input.data !is null) args ~= arg("input", input);
+    if (input.isSet) args ~= arg("input", input);
     if (showOutputOnConsole != -1) args ~= arg("show.output.on.console", showOutputOnConsole != 0);
     if (minimized != -1) args ~= arg("minimized", minimized != 0);
     if (invisible != -1) args ~= arg("invisible", invisible != 0);
     if (!isNaN(timeout)) args ~= arg("timeout", timeout);
-    if (receiveConsoleSignals.data !is null) args ~= arg("receive.console.signals", receiveConsoleSignals);
+    if (receiveConsoleSignals.isSet) args ~= arg("receive.console.signals", receiveConsoleSignals);
     return callR("base::system", args);
   }
 }
@@ -259,18 +259,18 @@ struct system2 {
 
   RData send() {
     NamedArg[] args;
-    if (command.data !is null) args ~= arg("command", command);
-    if (args_.data !is null) args ~= arg("args", args_);
+    if (command.isSet) args ~= arg("command", command);
+    if (args_.isSet) args ~= arg("args", args_);
     if (stdout !is null) args ~= arg("stdout", stdout);
     if (stderr !is null) args ~= arg("stderr", stderr);
     if (stdin !is null) args ~= arg("stdin", stdin);
-    if (input.data !is null) args ~= arg("input", input);
-    if (env.data !is null) args ~= arg("env", env);
+    if (input.isSet) args ~= arg("input", input);
+    if (env.isSet) args ~= arg("env", env);
     if (wait != -1) args ~= arg("wait", wait != 0);
     if (minimized != -1) args ~= arg("minimized", minimized != 0);
     if (invisible != -1) args ~= arg("invisible", invisible != 0);
     if (!isNaN(timeout)) args ~= arg("timeout", timeout);
-    if (receiveConsoleSignals.data !is null) args ~= arg("receive.console.signals", receiveConsoleSignals);
+    if (receiveConsoleSignals.isSet) args ~= arg("receive.console.signals", receiveConsoleSignals);
     return callR("base::system2", args);
   }
 }

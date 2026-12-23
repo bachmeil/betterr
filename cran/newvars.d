@@ -19,7 +19,7 @@ struct A {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("vars::A", args);
   }
 }
@@ -30,7 +30,7 @@ struct Acoef {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("vars::Acoef", args);
   }
 }
@@ -44,7 +44,7 @@ struct arch {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(lagsSingle)) args ~= arg("lags.single", lagsSingle);
     if (!isNaN(lagsMulti)) args ~= arg("lags.multi", lagsMulti);
     if (multivariateOnly != -1) args ~= arg("multivariate.only", multivariateOnly != 0);
@@ -61,7 +61,7 @@ struct archTest {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(lagsSingle)) args ~= arg("lags.single", lagsSingle);
     if (!isNaN(lagsMulti)) args ~= arg("lags.multi", lagsMulti);
     if (multivariateOnly != -1) args ~= arg("multivariate.only", multivariateOnly != 0);
@@ -75,7 +75,7 @@ struct B {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("vars::B", args);
   }
 }
@@ -86,7 +86,7 @@ struct Bcoef {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("vars::Bcoef", args);
   }
 }
@@ -97,7 +97,7 @@ struct BQ {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("vars::BQ", args);
   }
 }
@@ -112,9 +112,9 @@ struct causality {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (cause.data !is null) args ~= arg("cause", cause);
-    if (vcov_.data !is null) args ~= arg("vcov.", vcov_);
+    if (x.isSet) args ~= arg("x", x);
+    if (cause.isSet) args ~= arg("cause", cause);
+    if (vcov_.isSet) args ~= arg("vcov.", vcov_);
     if (boot != -1) args ~= arg("boot", boot != 0);
     if (!isNaN(bootRuns)) args ~= arg("boot.runs", bootRuns);
     return callR("vars::causality", args);
@@ -139,18 +139,18 @@ struct fanchart {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (colors.data !is null) args ~= arg("colors", colors);
-    if (cis.data !is null) args ~= arg("cis", cis);
-    if (names.data !is null) args ~= arg("names", names);
-    if (main.data !is null) args ~= arg("main", main);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
-    if (xlab.data !is null) args ~= arg("xlab", xlab);
-    if (colY.data !is null) args ~= arg("col.y", colY);
-    if (nc.data !is null) args ~= arg("nc", nc);
+    if (x.isSet) args ~= arg("x", x);
+    if (colors.isSet) args ~= arg("colors", colors);
+    if (cis.isSet) args ~= arg("cis", cis);
+    if (names.isSet) args ~= arg("names", names);
+    if (main.isSet) args ~= arg("main", main);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
+    if (xlab.isSet) args ~= arg("xlab", xlab);
+    if (colY.isSet) args ~= arg("col.y", colY);
+    if (nc.isSet) args ~= arg("nc", nc);
     if (plotType !is null) args ~= arg("plot.type", plotType);
-    if (mar.data !is null) args ~= arg("mar", mar);
-    if (oma.data !is null) args ~= arg("oma", oma);
+    if (mar.isSet) args ~= arg("mar", mar);
+    if (oma.isSet) args ~= arg("oma", oma);
     args ~= dots;
     return callR("vars::fanchart", args);
   }
@@ -164,7 +164,7 @@ struct fevd {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(nAhead)) args ~= arg("n.ahead", nAhead);
     args ~= dots;
     return callR("vars::fevd", args);
@@ -187,16 +187,16 @@ struct irf {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (impulse.data !is null) args ~= arg("impulse", impulse);
-    if (response.data !is null) args ~= arg("response", response);
+    if (x.isSet) args ~= arg("x", x);
+    if (impulse.isSet) args ~= arg("impulse", impulse);
+    if (response.isSet) args ~= arg("response", response);
     if (!isNaN(nAhead)) args ~= arg("n.ahead", nAhead);
     if (ortho != -1) args ~= arg("ortho", ortho != 0);
     if (cumulative != -1) args ~= arg("cumulative", cumulative != 0);
     if (boot != -1) args ~= arg("boot", boot != 0);
     if (!isNaN(ci)) args ~= arg("ci", ci);
     if (!isNaN(runs)) args ~= arg("runs", runs);
-    if (seed.data !is null) args ~= arg("seed", seed);
+    if (seed.isSet) args ~= arg("seed", seed);
     args ~= dots;
     return callR("vars::irf", args);
   }
@@ -209,7 +209,7 @@ struct normality {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (multivariateOnly != -1) args ~= arg("multivariate.only", multivariateOnly != 0);
     return callR("vars::normality", args);
   }
@@ -222,7 +222,7 @@ struct normalityTest {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (multivariateOnly != -1) args ~= arg("multivariate.only", multivariateOnly != 0);
     return callR("vars::normality.test", args);
   }
@@ -236,7 +236,7 @@ struct Phi {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(nstep)) args ~= arg("nstep", nstep);
     args ~= dots;
     return callR("vars::Phi", args);
@@ -251,7 +251,7 @@ struct Psi {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(nstep)) args ~= arg("nstep", nstep);
     args ~= dots;
     return callR("vars::Psi", args);
@@ -267,10 +267,10 @@ struct restrict {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (method !is null) args ~= arg("method", method);
     if (!isNaN(thresh)) args ~= arg("thresh", thresh);
-    if (resmat.data !is null) args ~= arg("resmat", resmat);
+    if (resmat.isSet) args ~= arg("resmat", resmat);
     return callR("vars::restrict", args);
   }
 }
@@ -282,7 +282,7 @@ struct roots {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (modulus != -1) args ~= arg("modulus", modulus != 0);
     return callR("vars::roots", args);
   }
@@ -297,7 +297,7 @@ struct serial {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(lagsPt)) args ~= arg("lags.pt", lagsPt);
     if (!isNaN(lagsBg)) args ~= arg("lags.bg", lagsBg);
     if (type !is null) args ~= arg("type", type);
@@ -314,7 +314,7 @@ struct serialTest {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(lagsPt)) args ~= arg("lags.pt", lagsPt);
     if (!isNaN(lagsBg)) args ~= arg("lags.bg", lagsBg);
     if (type !is null) args ~= arg("type", type);
@@ -329,7 +329,7 @@ struct stability {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("vars::stability", args);
   }
@@ -350,11 +350,11 @@ struct SVAR {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (estmethod !is null) args ~= arg("estmethod", estmethod);
-    if (Amat.data !is null) args ~= arg("Amat", Amat);
-    if (Bmat.data !is null) args ~= arg("Bmat", Bmat);
-    if (start.data !is null) args ~= arg("start", start);
+    if (Amat.isSet) args ~= arg("Amat", Amat);
+    if (Bmat.isSet) args ~= arg("Bmat", Bmat);
+    if (start.isSet) args ~= arg("start", start);
     if (!isNaN(maxIter)) args ~= arg("max.iter", maxIter);
     if (!isNaN(convCrit)) args ~= arg("conv.crit", convCrit);
     if (!isNaN(maxls)) args ~= arg("maxls", maxls);
@@ -380,11 +380,11 @@ struct SVEC {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (LR.data !is null) args ~= arg("LR", LR);
-    if (SR.data !is null) args ~= arg("SR", SR);
+    if (x.isSet) args ~= arg("x", x);
+    if (LR.isSet) args ~= arg("LR", LR);
+    if (SR.isSet) args ~= arg("SR", SR);
     if (!isNaN(r)) args ~= arg("r", r);
-    if (start.data !is null) args ~= arg("start", start);
+    if (start.isSet) args ~= arg("start", start);
     if (!isNaN(maxIter)) args ~= arg("max.iter", maxIter);
     if (!isNaN(convCrit)) args ~= arg("conv.crit", convCrit);
     if (!isNaN(maxls)) args ~= arg("maxls", maxls);
@@ -407,12 +407,12 @@ struct VAR {
 
   RData send() {
     NamedArg[] args;
-    if (y.data !is null) args ~= arg("y", y);
+    if (y.isSet) args ~= arg("y", y);
     if (!isNaN(p)) args ~= arg("p", p);
     if (type !is null) args ~= arg("type", type);
-    if (season.data !is null) args ~= arg("season", season);
-    if (exogen.data !is null) args ~= arg("exogen", exogen);
-    if (lagMax.data !is null) args ~= arg("lag.max", lagMax);
+    if (season.isSet) args ~= arg("season", season);
+    if (exogen.isSet) args ~= arg("exogen", exogen);
+    if (lagMax.isSet) args ~= arg("lag.max", lagMax);
     if (ic !is null) args ~= arg("ic", ic);
     return callR("vars::VAR", args);
   }
@@ -428,11 +428,11 @@ struct VARselect {
 
   RData send() {
     NamedArg[] args;
-    if (y.data !is null) args ~= arg("y", y);
+    if (y.isSet) args ~= arg("y", y);
     if (!isNaN(lagMax)) args ~= arg("lag.max", lagMax);
     if (type !is null) args ~= arg("type", type);
-    if (season.data !is null) args ~= arg("season", season);
-    if (exogen.data !is null) args ~= arg("exogen", exogen);
+    if (season.isSet) args ~= arg("season", season);
+    if (exogen.isSet) args ~= arg("exogen", exogen);
     return callR("vars::VARselect", args);
   }
 }
@@ -444,7 +444,7 @@ struct vec2var {
 
   RData send() {
     NamedArg[] args;
-    if (z.data !is null) args ~= arg("z", z);
+    if (z.isSet) args ~= arg("z", z);
     if (!isNaN(r)) args ~= arg("r", r);
     return callR("vars::vec2var", args);
   }

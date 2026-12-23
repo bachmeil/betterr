@@ -19,7 +19,7 @@ struct dynLibs {
 
   RData send() {
     NamedArg[] args;
-    if (new_.data !is null) args ~= arg("new", new_);
+    if (new_.isSet) args ~= arg("new", new_);
     return callR("base::.dynLibs", args);
   }
 }
@@ -31,7 +31,7 @@ struct libPaths {
 
   RData send() {
     NamedArg[] args;
-    if (new_.data !is null) args ~= arg("new", new_);
+    if (new_.isSet) args ~= arg("new", new_);
     if (includeSite != -1) args ~= arg("include.site", includeSite != 0);
     return callR("base::.libPaths", args);
   }
@@ -45,7 +45,7 @@ struct packages {
   RData send() {
     NamedArg[] args;
     if (allAvailable != -1) args ~= arg("all.available", allAvailable != 0);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
     return callR("base::.packages", args);
   }
 }
@@ -56,7 +56,7 @@ struct asEnvironment {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::as.environment", args);
   }
 }
@@ -72,10 +72,10 @@ struct assign {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (value.data !is null) args ~= arg("value", value);
+    if (x.isSet) args ~= arg("x", x);
+    if (value.isSet) args ~= arg("value", value);
     if (!isNaN(pos)) args ~= arg("pos", pos);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (envir.isSet) args ~= arg("envir", envir);
     if (inherits != -1) args ~= arg("inherits", inherits != 0);
     if (immediate != -1) args ~= arg("immediate", immediate != 0);
     return callR("base::assign", args);
@@ -91,9 +91,9 @@ struct attach {
 
   RData send() {
     NamedArg[] args;
-    if (what.data !is null) args ~= arg("what", what);
+    if (what.isSet) args ~= arg("what", what);
     if (!isNaN(pos)) args ~= arg("pos", pos);
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     if (warnConflicts != -1) args ~= arg("warn.conflicts", warnConflicts != 0);
     return callR("base::attach", args);
   }
@@ -109,11 +109,11 @@ struct attachNamespace {
 
   RData send() {
     NamedArg[] args;
-    if (ns.data !is null) args ~= arg("ns", ns);
+    if (ns.isSet) args ~= arg("ns", ns);
     if (!isNaN(pos)) args ~= arg("pos", pos);
-    if (depends.data !is null) args ~= arg("depends", depends);
-    if (exclude.data !is null) args ~= arg("exclude", exclude);
-    if (includeOnly.data !is null) args ~= arg("include.only", includeOnly);
+    if (depends.isSet) args ~= arg("depends", depends);
+    if (exclude.isSet) args ~= arg("exclude", exclude);
+    if (includeOnly.isSet) args ~= arg("include.only", includeOnly);
     return callR("base::attachNamespace", args);
   }
 }
@@ -127,8 +127,8 @@ struct autoload {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
-    if (package_.data !is null) args ~= arg("package", package_);
+    if (name.isSet) args ~= arg("name", name);
+    if (package_.isSet) args ~= arg("package", package_);
     if (reset != -1) args ~= arg("reset", reset != 0);
     args ~= dots;
     return callR("base::autoload", args);
@@ -143,8 +143,8 @@ struct autoloader {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
-    if (package_.data !is null) args ~= arg("package", package_);
+    if (name.isSet) args ~= arg("name", name);
+    if (package_.isSet) args ~= arg("package", package_);
     args ~= dots;
     return callR("base::autoloader", args);
   }
@@ -166,9 +166,9 @@ struct conflictRules {
 
   RData send() {
     NamedArg[] args;
-    if (pkg.data !is null) args ~= arg("pkg", pkg);
-    if (maskOk.data !is null) args ~= arg("mask.ok", maskOk);
-    if (exclude.data !is null) args ~= arg("exclude", exclude);
+    if (pkg.isSet) args ~= arg("pkg", pkg);
+    if (maskOk.isSet) args ~= arg("mask.ok", maskOk);
+    if (exclude.isSet) args ~= arg("exclude", exclude);
     return callR("base::conflictRules", args);
   }
 }
@@ -183,7 +183,7 @@ struct detach {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     if (!isNaN(pos)) args ~= arg("pos", pos);
     if (unload != -1) args ~= arg("unload", unload != 0);
     if (characterOnly != -1) args ~= arg("character.only", characterOnly != 0);
@@ -201,8 +201,8 @@ struct dynGet {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (ifnotfound.data !is null) args ~= arg("ifnotfound", ifnotfound);
+    if (x.isSet) args ~= arg("x", x);
+    if (ifnotfound.isSet) args ~= arg("ifnotfound", ifnotfound);
     if (!isNaN(minframe)) args ~= arg("minframe", minframe);
     if (inherits != -1) args ~= arg("inherits", inherits != 0);
     return callR("base::dynGet", args);
@@ -223,7 +223,7 @@ struct envProfile {
 
   RData send() {
     NamedArg[] args;
-    if (env.data !is null) args ~= arg("env", env);
+    if (env.isSet) args ~= arg("env", env);
     return callR("base::env.profile", args);
   }
 }
@@ -234,7 +234,7 @@ struct environment {
 
   RData send() {
     NamedArg[] args;
-    if (fun.data !is null) args ~= arg("fun", fun);
+    if (fun.isSet) args ~= arg("fun", fun);
     return callR("base::environment", args);
   }
 }
@@ -245,7 +245,7 @@ struct environmentName {
 
   RData send() {
     NamedArg[] args;
-    if (env.data !is null) args ~= arg("env", env);
+    if (env.isSet) args ~= arg("env", env);
     return callR("base::environmentName", args);
   }
 }
@@ -258,9 +258,9 @@ struct eval {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
-    if (envir.data !is null) args ~= arg("envir", envir);
-    if (enclos.data !is null) args ~= arg("enclos", enclos);
+    if (expr.isSet) args ~= arg("expr", expr);
+    if (envir.isSet) args ~= arg("envir", envir);
+    if (enclos.isSet) args ~= arg("enclos", enclos);
     return callR("base::eval", args);
   }
 }
@@ -272,7 +272,7 @@ struct evalParent {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     if (!isNaN(n)) args ~= arg("n", n);
     return callR("base::eval.parent", args);
   }
@@ -286,9 +286,9 @@ struct evalq {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
-    if (envir.data !is null) args ~= arg("envir", envir);
-    if (enclos.data !is null) args ~= arg("enclos", enclos);
+    if (expr.isSet) args ~= arg("expr", expr);
+    if (envir.isSet) args ~= arg("envir", envir);
+    if (enclos.isSet) args ~= arg("enclos", enclos);
     return callR("base::evalq", args);
   }
 }
@@ -304,10 +304,10 @@ struct exists {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(where)) args ~= arg("where", where);
-    if (envir.data !is null) args ~= arg("envir", envir);
-    if (frame.data !is null) args ~= arg("frame", frame);
+    if (envir.isSet) args ~= arg("envir", envir);
+    if (frame.isSet) args ~= arg("frame", frame);
     if (mode !is null) args ~= arg("mode", mode);
     if (inherits != -1) args ~= arg("inherits", inherits != 0);
     return callR("base::exists", args);
@@ -320,7 +320,7 @@ struct force {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::force", args);
   }
 }
@@ -332,7 +332,7 @@ struct formatLibraryIQR {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::format.libraryIQR", args);
   }
@@ -345,7 +345,7 @@ struct formatPackageInfo {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::format.packageInfo", args);
   }
@@ -361,9 +361,9 @@ struct get {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(pos)) args ~= arg("pos", pos);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (envir.isSet) args ~= arg("envir", envir);
     if (mode !is null) args ~= arg("mode", mode);
     if (inherits != -1) args ~= arg("inherits", inherits != 0);
     return callR("base::get", args);
@@ -380,11 +380,11 @@ struct get0 {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (x.isSet) args ~= arg("x", x);
+    if (envir.isSet) args ~= arg("envir", envir);
     if (mode !is null) args ~= arg("mode", mode);
     if (inherits != -1) args ~= arg("inherits", inherits != 0);
-    if (ifnotfound.data !is null) args ~= arg("ifnotfound", ifnotfound);
+    if (ifnotfound.isSet) args ~= arg("ifnotfound", ifnotfound);
     return callR("base::get0", args);
   }
 }
@@ -403,7 +403,7 @@ struct isEnvironment {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.environment", args);
   }
 }
@@ -414,7 +414,7 @@ struct isNamespaceLoaded {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     return callR("base::isNamespaceLoaded", args);
   }
 }
@@ -437,19 +437,19 @@ struct library {
 
   RData send() {
     NamedArg[] args;
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (help.data !is null) args ~= arg("help", help);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (help.isSet) args ~= arg("help", help);
     if (!isNaN(pos)) args ~= arg("pos", pos);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
     if (characterOnly != -1) args ~= arg("character.only", characterOnly != 0);
     if (logicalReturn != -1) args ~= arg("logical.return", logicalReturn != 0);
-    if (warnConflicts.data !is null) args ~= arg("warn.conflicts", warnConflicts);
+    if (warnConflicts.isSet) args ~= arg("warn.conflicts", warnConflicts);
     if (quietly != -1) args ~= arg("quietly", quietly != 0);
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
-    if (maskOk.data !is null) args ~= arg("mask.ok", maskOk);
-    if (exclude.data !is null) args ~= arg("exclude", exclude);
-    if (includeOnly.data !is null) args ~= arg("include.only", includeOnly);
-    if (attachRequired.data !is null) args ~= arg("attach.required", attachRequired);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
+    if (maskOk.isSet) args ~= arg("mask.ok", maskOk);
+    if (exclude.isSet) args ~= arg("exclude", exclude);
+    if (includeOnly.isSet) args ~= arg("include.only", includeOnly);
+    if (attachRequired.isSet) args ~= arg("attach.required", attachRequired);
     return callR("base::library", args);
   }
 }
@@ -465,11 +465,11 @@ struct libraryDynam {
 
   RData send() {
     NamedArg[] args;
-    if (chname.data !is null) args ~= arg("chname", chname);
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
-    if (fileExt.data !is null) args ~= arg("file.ext", fileExt);
+    if (chname.isSet) args ~= arg("chname", chname);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
+    if (fileExt.isSet) args ~= arg("file.ext", fileExt);
     args ~= dots;
     return callR("base::library.dynam", args);
   }
@@ -484,10 +484,10 @@ struct libraryDynamUnload {
 
   RData send() {
     NamedArg[] args;
-    if (chname.data !is null) args ~= arg("chname", chname);
-    if (libpath.data !is null) args ~= arg("libpath", libpath);
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
-    if (fileExt.data !is null) args ~= arg("file.ext", fileExt);
+    if (chname.isSet) args ~= arg("chname", chname);
+    if (libpath.isSet) args ~= arg("libpath", libpath);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
+    if (fileExt.isSet) args ~= arg("file.ext", fileExt);
     return callR("base::library.dynam.unload", args);
   }
 }
@@ -502,11 +502,11 @@ struct list2env {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (envir.data !is null) args ~= arg("envir", envir);
-    if (parent.data !is null) args ~= arg("parent", parent);
-    if (hash.data !is null) args ~= arg("hash", hash);
-    if (size.data !is null) args ~= arg("size", size);
+    if (x.isSet) args ~= arg("x", x);
+    if (envir.isSet) args ~= arg("envir", envir);
+    if (parent.isSet) args ~= arg("parent", parent);
+    if (hash.isSet) args ~= arg("hash", hash);
+    if (size.isSet) args ~= arg("size", size);
     return callR("base::list2env", args);
   }
 }
@@ -530,12 +530,12 @@ struct loadNamespace {
 
   RData send() {
     NamedArg[] args;
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (keepSource.data !is null) args ~= arg("keep.source", keepSource);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (keepSource.isSet) args ~= arg("keep.source", keepSource);
     if (partial != -1) args ~= arg("partial", partial != 0);
-    if (versionCheck.data !is null) args ~= arg("versionCheck", versionCheck);
-    if (keepParseData.data !is null) args ~= arg("keep.parse.data", keepParseData);
+    if (versionCheck.isSet) args ~= arg("versionCheck", versionCheck);
+    if (keepParseData.isSet) args ~= arg("keep.parse.data", keepParseData);
     return callR("base::loadNamespace", args);
   }
 }
@@ -547,8 +547,8 @@ struct local {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (expr.isSet) args ~= arg("expr", expr);
+    if (envir.isSet) args ~= arg("envir", envir);
     return callR("base::local", args);
   }
 }
@@ -564,10 +564,10 @@ struct mget {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (x.isSet) args ~= arg("x", x);
+    if (envir.isSet) args ~= arg("envir", envir);
     if (mode !is null) args ~= arg("mode", mode);
-    if (ifnotfound.data !is null) args ~= arg("ifnotfound", ifnotfound);
+    if (ifnotfound.isSet) args ~= arg("ifnotfound", ifnotfound);
     if (inherits != -1) args ~= arg("inherits", inherits != 0);
     if (!isNaN(pos)) args ~= arg("pos", pos);
     return callR("base::mget", args);
@@ -583,7 +583,7 @@ struct newEnv {
   RData send() {
     NamedArg[] args;
     if (hash != -1) args ~= arg("hash", hash != 0);
-    if (parent.data !is null) args ~= arg("parent", parent);
+    if (parent.isSet) args ~= arg("parent", parent);
     if (!isNaN(size)) args ~= arg("size", size);
     return callR("base::new.env", args);
   }
@@ -595,7 +595,7 @@ struct parentEnv {
 
   RData send() {
     NamedArg[] args;
-    if (env.data !is null) args ~= arg("env", env);
+    if (env.isSet) args ~= arg("env", env);
     return callR("base::parent.env", args);
   }
 }
@@ -607,7 +607,7 @@ struct printLibraryIQR {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.libraryIQR", args);
   }
@@ -620,7 +620,7 @@ struct printPackageInfo {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.packageInfo", args);
   }
@@ -640,15 +640,15 @@ struct require {
 
   RData send() {
     NamedArg[] args;
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
     if (quietly != -1) args ~= arg("quietly", quietly != 0);
-    if (warnConflicts.data !is null) args ~= arg("warn.conflicts", warnConflicts);
+    if (warnConflicts.isSet) args ~= arg("warn.conflicts", warnConflicts);
     if (characterOnly != -1) args ~= arg("character.only", characterOnly != 0);
-    if (maskOk.data !is null) args ~= arg("mask.ok", maskOk);
-    if (exclude.data !is null) args ~= arg("exclude", exclude);
-    if (includeOnly.data !is null) args ~= arg("include.only", includeOnly);
-    if (attachRequired.data !is null) args ~= arg("attach.required", attachRequired);
+    if (maskOk.isSet) args ~= arg("mask.ok", maskOk);
+    if (exclude.isSet) args ~= arg("exclude", exclude);
+    if (includeOnly.isSet) args ~= arg("include.only", includeOnly);
+    if (attachRequired.isSet) args ~= arg("attach.required", attachRequired);
     return callR("base::require", args);
   }
 }
@@ -661,7 +661,7 @@ struct requireNamespace {
 
   RData send() {
     NamedArg[] args;
-    if (package_.data !is null) args ~= arg("package", package_);
+    if (package_.isSet) args ~= arg("package", package_);
     args ~= dots;
     if (quietly != -1) args ~= arg("quietly", quietly != 0);
     return callR("base::requireNamespace", args);
@@ -690,7 +690,7 @@ struct unloadNamespace {
 
   RData send() {
     NamedArg[] args;
-    if (ns.data !is null) args ~= arg("ns", ns);
+    if (ns.isSet) args ~= arg("ns", ns);
     return callR("base::unloadNamespace", args);
   }
 }
@@ -703,8 +703,8 @@ struct with_ {
 
   RData send() {
     NamedArg[] args;
-    if (data.data !is null) args ~= arg("data", data);
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (data.isSet) args ~= arg("data", data);
+    if (expr.isSet) args ~= arg("expr", expr);
     args ~= dots;
     return callR("base::with", args);
   }
@@ -718,8 +718,8 @@ struct withDefault {
 
   RData send() {
     NamedArg[] args;
-    if (data.data !is null) args ~= arg("data", data);
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (data.isSet) args ~= arg("data", data);
+    if (expr.isSet) args ~= arg("expr", expr);
     args ~= dots;
     return callR("base::with.default", args);
   }
@@ -733,8 +733,8 @@ struct within {
 
   RData send() {
     NamedArg[] args;
-    if (data.data !is null) args ~= arg("data", data);
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (data.isSet) args ~= arg("data", data);
+    if (expr.isSet) args ~= arg("expr", expr);
     args ~= dots;
     return callR("base::within", args);
   }
@@ -748,8 +748,8 @@ struct withinDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (data.data !is null) args ~= arg("data", data);
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (data.isSet) args ~= arg("data", data);
+    if (expr.isSet) args ~= arg("expr", expr);
     args ~= dots;
     return callR("base::within.data.frame", args);
   }
@@ -764,8 +764,8 @@ struct withinList {
 
   RData send() {
     NamedArg[] args;
-    if (data.data !is null) args ~= arg("data", data);
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (data.isSet) args ~= arg("data", data);
+    if (expr.isSet) args ~= arg("expr", expr);
     if (keepAttrs != -1) args ~= arg("keepAttrs", keepAttrs != 0);
     args ~= dots;
     return callR("base::within.list", args);

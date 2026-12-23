@@ -34,32 +34,36 @@ void main() {
   /* dots: base::c(...) via NamedArg[] */
   auto cv = c(dots: [arg("a", 1), arg("b", 2)]).send;
   check("base.base.manip: c(dots: [arg(\"a\",1), arg(\"b\",2)]) builds a named vector",
-    evalR("length(" ~ cv.name ~ ")").scalar!int == 2 &&
-    evalR("sum(" ~ cv.name ~ ")").scalar!double == 3.0);
+    callR("length", arg("", cv)).as!int == 2 &&
+    callR("sum", arg("", cv)).as!double == 3.0);
 
   /* stats package */
   auto rn = rnorm(n: rwrap(10), mean: 5).send;
   check("base.stats: rnorm(n: rwrap(10), mean: 5) has length 10",
-    evalR("length(" ~ rn.name ~ ")").scalar!int == 10);
+    callR("length", arg("", rn)).as!int == 10);
 
   /* relaxed required args: no-default formals that R treats as
    * optional via missing() may be omitted - lm needs only the
    * arguments R itself needs */
   auto fit = lm(formula: rwrap(rawCode("dist ~ speed")),
                 data: rwrap(rawCode("cars"))).send;
+  auto refFit = callR("lm", [arg("", rawCode("dist ~ speed")), arg("data", rawCode("cars"))]);
   check("base.stats: lm(formula: ..., data: ...) matches direct R call",
-    evalR("isTRUE(all.equal(coef(" ~ fit.name ~ "), coef(lm(dist ~ speed, cars))))").scalar!int == 1);
+    callR("isTRUE", arg("", callR("all.equal", [
+      arg("", callR("coef", arg("", fit))),
+      arg("", callR("coef", arg("", refFit)))
+    ]))).as!int == 1);
 
   /* utils package */
   auto si = sessionInfo().send;
   check("base.utils: sessionInfo() returns a list",
-    evalR("is.list(" ~ si.name ~ ")").scalar!int == 1);
+    callR("is.list", arg("", si)).as!int == 1);
 
   /* graphics + grDevices: pdf device, module-qualified plot (the name
    * is ambiguous between base.graphics and base.base.hplot), devOff
    * (mangled from dev.off). plot(x) without y works because unset
    * no-default formals are omitted and R handles missing(y). */
-  auto pts = RData(evalR("rnorm(10)"), genRName());
+  auto pts = RData(evalR("rnorm(10)"));
   pdf(file: rwrap("/tmp/testgenbase_plots.pdf")).send;
   base.graphics.plot(x: pts).send;
   devOff().send;

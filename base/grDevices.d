@@ -21,7 +21,7 @@ struct axisPars {
 
   RData send() {
     NamedArg[] args;
-    if (usr.data !is null) args ~= arg("usr", usr);
+    if (usr.isSet) args ~= arg("usr", usr);
     if (log != -1) args ~= arg("log", log != 0);
     if (!isNaN(nintLog)) args ~= arg("nintLog", nintLog);
     return callR("grDevices::.axisPars", args);
@@ -35,8 +35,8 @@ struct clipPath {
 
   RData send() {
     NamedArg[] args;
-    if (fun.data !is null) args ~= arg("fun", fun);
-    if (rule.data !is null) args ~= arg("rule", rule);
+    if (fun.isSet) args ~= arg("fun", fun);
+    if (rule.isSet) args ~= arg("rule", rule);
     return callR("grDevices::.clipPath", args);
   }
 }
@@ -49,9 +49,9 @@ struct defineGroup {
 
   RData send() {
     NamedArg[] args;
-    if (source.data !is null) args ~= arg("source", source);
-    if (op.data !is null) args ~= arg("op", op);
-    if (destination.data !is null) args ~= arg("destination", destination);
+    if (source.isSet) args ~= arg("source", source);
+    if (op.isSet) args ~= arg("op", op);
+    if (destination.isSet) args ~= arg("destination", destination);
     return callR("grDevices::.defineGroup", args);
   }
 }
@@ -77,7 +77,7 @@ struct linearGradientPattern {
   RData send() {
     NamedArg[] args;
     if (colours !is null) args ~= arg("colours", colours);
-    if (stops.data !is null) args ~= arg("stops", stops);
+    if (stops.isSet) args ~= arg("stops", stops);
     if (!isNaN(x1)) args ~= arg("x1", x1);
     if (!isNaN(y1)) args ~= arg("y1", y1);
     if (!isNaN(x2)) args ~= arg("x2", x2);
@@ -94,8 +94,8 @@ struct mask {
 
   RData send() {
     NamedArg[] args;
-    if (fun.data !is null) args ~= arg("fun", fun);
-    if (type.data !is null) args ~= arg("type", type);
+    if (fun.isSet) args ~= arg("fun", fun);
+    if (type.isSet) args ~= arg("type", type);
     return callR("grDevices::.mask", args);
   }
 }
@@ -106,7 +106,7 @@ struct opIndex {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("grDevices::.opIndex", args);
   }
 }
@@ -126,7 +126,7 @@ struct radialGradientPattern {
   RData send() {
     NamedArg[] args;
     if (colours !is null) args ~= arg("colours", colours);
-    if (stops.data !is null) args ~= arg("stops", stops);
+    if (stops.isSet) args ~= arg("stops", stops);
     if (!isNaN(cx1)) args ~= arg("cx1", cx1);
     if (!isNaN(cy1)) args ~= arg("cy1", cy1);
     if (!isNaN(r1)) args ~= arg("r1", r1);
@@ -144,7 +144,7 @@ struct ruleIndex {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("grDevices::.ruleIndex", args);
   }
 }
@@ -156,8 +156,8 @@ struct setClipPath {
 
   RData send() {
     NamedArg[] args;
-    if (path.data !is null) args ~= arg("path", path);
-    if (index.data !is null) args ~= arg("index", index);
+    if (path.isSet) args ~= arg("path", path);
+    if (index.isSet) args ~= arg("index", index);
     return callR("grDevices::.setClipPath", args);
   }
 }
@@ -169,8 +169,8 @@ struct setMask {
 
   RData send() {
     NamedArg[] args;
-    if (mask.data !is null) args ~= arg("mask", mask);
-    if (ref_.data !is null) args ~= arg("ref", ref_);
+    if (mask.isSet) args ~= arg("mask", mask);
+    if (ref_.isSet) args ~= arg("ref", ref_);
     return callR("grDevices::.setMask", args);
   }
 }
@@ -181,7 +181,7 @@ struct setPattern {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
     return callR("grDevices::.setPattern", args);
   }
 }
@@ -197,12 +197,12 @@ struct tilingPattern {
 
   RData send() {
     NamedArg[] args;
-    if (fun.data !is null) args ~= arg("fun", fun);
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (width.data !is null) args ~= arg("width", width);
-    if (height.data !is null) args ~= arg("height", height);
-    if (extend.data !is null) args ~= arg("extend", extend);
+    if (fun.isSet) args ~= arg("fun", fun);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (width.isSet) args ~= arg("width", width);
+    if (height.isSet) args ~= arg("height", height);
+    if (extend.isSet) args ~= arg("extend", extend);
     return callR("grDevices::.tilingPattern", args);
   }
 }
@@ -214,8 +214,8 @@ struct useGroup {
 
   RData send() {
     NamedArg[] args;
-    if (ref_.data !is null) args ~= arg("ref", ref_);
-    if (trans.data !is null) args ~= arg("trans", trans);
+    if (ref_.isSet) args ~= arg("ref", ref_);
+    if (trans.isSet) args ~= arg("trans", trans);
     return callR("grDevices::.useGroup", args);
   }
 }
@@ -232,13 +232,13 @@ struct adjustcolor {
 
   RData send() {
     NamedArg[] args;
-    if (col.data !is null) args ~= arg("col", col);
+    if (col.isSet) args ~= arg("col", col);
     if (!isNaN(alphaF)) args ~= arg("alpha.f", alphaF);
     if (!isNaN(redF)) args ~= arg("red.f", redF);
     if (!isNaN(greenF)) args ~= arg("green.f", greenF);
     if (!isNaN(blueF)) args ~= arg("blue.f", blueF);
     if (!isNaN(offset)) args ~= arg("offset", offset);
-    if (transform.data !is null) args ~= arg("transform", transform);
+    if (transform.isSet) args ~= arg("transform", transform);
     return callR("grDevices::adjustcolor", args);
   }
 }
@@ -249,7 +249,7 @@ struct asGraphicsAnnot {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("grDevices::as.graphicsAnnot", args);
   }
 }
@@ -261,7 +261,7 @@ struct asRaster {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("grDevices::as.raster", args);
   }
@@ -276,9 +276,9 @@ struct axisTicks {
 
   RData send() {
     NamedArg[] args;
-    if (usr.data !is null) args ~= arg("usr", usr);
-    if (log.data !is null) args ~= arg("log", log);
-    if (axp.data !is null) args ~= arg("axp", axp);
+    if (usr.isSet) args ~= arg("usr", usr);
+    if (log.isSet) args ~= arg("log", log);
+    if (axp.isSet) args ~= arg("axp", axp);
     if (!isNaN(nint)) args ~= arg("nint", nint);
     return callR("grDevices::axisTicks", args);
   }
@@ -299,15 +299,15 @@ struct bitmap {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
+    if (file.isSet) args ~= arg("file", file);
     if (type !is null) args ~= arg("type", type);
     if (!isNaN(height)) args ~= arg("height", height);
     if (!isNaN(width)) args ~= arg("width", width);
     if (!isNaN(res)) args ~= arg("res", res);
     if (units !is null) args ~= arg("units", units);
-    if (pointsize.data !is null) args ~= arg("pointsize", pointsize);
-    if (taa.data !is null) args ~= arg("taa", taa);
-    if (gaa.data !is null) args ~= arg("gaa", gaa);
+    if (pointsize.isSet) args ~= arg("pointsize", pointsize);
+    if (taa.isSet) args ~= arg("taa", taa);
+    if (gaa.isSet) args ~= arg("gaa", gaa);
     args ~= dots;
     return callR("grDevices::bitmap", args);
   }
@@ -334,10 +334,10 @@ struct bmp {
     if (units !is null) args ~= arg("units", units);
     if (!isNaN(pointsize)) args ~= arg("pointsize", pointsize);
     if (bg !is null) args ~= arg("bg", bg);
-    if (res.data !is null) args ~= arg("res", res);
+    if (res.isSet) args ~= arg("res", res);
     args ~= dots;
     if (type !is null) args ~= arg("type", type);
-    if (antialias.data !is null) args ~= arg("antialias", antialias);
+    if (antialias.isSet) args ~= arg("antialias", antialias);
     return callR("grDevices::bmp", args);
   }
 }
@@ -351,7 +351,7 @@ struct boxplotStats {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(coef)) args ~= arg("coef", coef);
     if (doConf != -1) args ~= arg("do.conf", doConf != 0);
     if (doOut != -1) args ~= arg("do.out", doOut != 0);
@@ -374,7 +374,7 @@ struct cairo_pdf {
 
   RData send() {
     NamedArg[] args;
-    if (filename.data !is null) args ~= arg("filename", filename);
+    if (filename.isSet) args ~= arg("filename", filename);
     if (!isNaN(width)) args ~= arg("width", width);
     if (!isNaN(height)) args ~= arg("height", height);
     if (!isNaN(pointsize)) args ~= arg("pointsize", pointsize);
@@ -383,7 +383,7 @@ struct cairo_pdf {
     if (bg !is null) args ~= arg("bg", bg);
     if (antialias !is null) args ~= arg("antialias", antialias);
     if (!isNaN(fallback_resolution)) args ~= arg("fallback_resolution", fallback_resolution);
-    if (symbolfamily.data !is null) args ~= arg("symbolfamily", symbolfamily);
+    if (symbolfamily.isSet) args ~= arg("symbolfamily", symbolfamily);
     return callR("grDevices::cairo_pdf", args);
   }
 }
@@ -403,7 +403,7 @@ struct cairo_ps {
 
   RData send() {
     NamedArg[] args;
-    if (filename.data !is null) args ~= arg("filename", filename);
+    if (filename.isSet) args ~= arg("filename", filename);
     if (!isNaN(width)) args ~= arg("width", width);
     if (!isNaN(height)) args ~= arg("height", height);
     if (!isNaN(pointsize)) args ~= arg("pointsize", pointsize);
@@ -412,7 +412,7 @@ struct cairo_ps {
     if (bg !is null) args ~= arg("bg", bg);
     if (antialias !is null) args ~= arg("antialias", antialias);
     if (!isNaN(fallback_resolution)) args ~= arg("fallback_resolution", fallback_resolution);
-    if (symbolfamily.data !is null) args ~= arg("symbolfamily", symbolfamily);
+    if (symbolfamily.isSet) args ~= arg("symbolfamily", symbolfamily);
     return callR("grDevices::cairo_ps", args);
   }
 }
@@ -424,7 +424,7 @@ struct cairoSymbolFont {
 
   RData send() {
     NamedArg[] args;
-    if (family.data !is null) args ~= arg("family", family);
+    if (family.isSet) args ~= arg("family", family);
     if (usePUA != -1) args ~= arg("usePUA", usePUA != 0);
     return callR("grDevices::cairoSymbolFont", args);
   }
@@ -442,11 +442,11 @@ struct checkOptions {
 
   RData send() {
     NamedArg[] args;
-    if (new_.data !is null) args ~= arg("new", new_);
-    if (nameOpt.data !is null) args ~= arg("name.opt", nameOpt);
+    if (new_.isSet) args ~= arg("new", new_);
+    if (nameOpt.isSet) args ~= arg("name.opt", nameOpt);
     if (reset != -1) args ~= arg("reset", reset != 0);
     if (assignOpt != -1) args ~= arg("assign.opt", assignOpt != 0);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (envir.isSet) args ~= arg("envir", envir);
     if (checkAttributes !is null) args ~= arg("check.attributes", checkAttributes);
     if (overrideCheck != -1) args ~= arg("override.check", overrideCheck != 0);
     return callR("grDevices::check.options", args);
@@ -460,8 +460,8 @@ struct chull {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     return callR("grDevices::chull", args);
   }
 }
@@ -475,9 +475,9 @@ struct CIDFont {
 
   RData send() {
     NamedArg[] args;
-    if (family.data !is null) args ~= arg("family", family);
-    if (cmap.data !is null) args ~= arg("cmap", cmap);
-    if (cmapEncoding.data !is null) args ~= arg("cmapEncoding", cmapEncoding);
+    if (family.isSet) args ~= arg("family", family);
+    if (cmap.isSet) args ~= arg("cmap", cmap);
+    if (cmapEncoding.isSet) args ~= arg("cmapEncoding", cmapEncoding);
     if (pdfresource !is null) args ~= arg("pdfresource", pdfresource);
     return callR("grDevices::CIDFont", args);
   }
@@ -489,7 +489,7 @@ struct cm {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("grDevices::cm", args);
   }
 }
@@ -502,8 +502,8 @@ struct cmColors {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
-    if (alpha.data !is null) args ~= arg("alpha", alpha);
+    if (n.isSet) args ~= arg("n", n);
+    if (alpha.isSet) args ~= arg("alpha", alpha);
     if (rev != -1) args ~= arg("rev", rev != 0);
     return callR("grDevices::cm.colors", args);
   }
@@ -516,7 +516,7 @@ struct col2rgb {
 
   RData send() {
     NamedArg[] args;
-    if (col.data !is null) args ~= arg("col", col);
+    if (col.isSet) args ~= arg("col", col);
     if (alpha != -1) args ~= arg("alpha", alpha != 0);
     return callR("grDevices::col2rgb", args);
   }
@@ -532,10 +532,10 @@ struct colorConverter {
 
   RData send() {
     NamedArg[] args;
-    if (toXYZ.data !is null) args ~= arg("toXYZ", toXYZ);
-    if (fromXYZ.data !is null) args ~= arg("fromXYZ", fromXYZ);
-    if (name.data !is null) args ~= arg("name", name);
-    if (white.data !is null) args ~= arg("white", white);
+    if (toXYZ.isSet) args ~= arg("toXYZ", toXYZ);
+    if (fromXYZ.isSet) args ~= arg("fromXYZ", fromXYZ);
+    if (name.isSet) args ~= arg("name", name);
+    if (white.isSet) args ~= arg("white", white);
     if (vectorized != -1) args ~= arg("vectorized", vectorized != 0);
     return callR("grDevices::colorConverter", args);
   }
@@ -551,7 +551,7 @@ struct colorRamp {
 
   RData send() {
     NamedArg[] args;
-    if (colors.data !is null) args ~= arg("colors", colors);
+    if (colors.isSet) args ~= arg("colors", colors);
     if (!isNaN(bias)) args ~= arg("bias", bias);
     if (space !is null) args ~= arg("space", space);
     if (interpolate !is null) args ~= arg("interpolate", interpolate);
@@ -567,7 +567,7 @@ struct colorRampPalette {
 
   RData send() {
     NamedArg[] args;
-    if (colors.data !is null) args ~= arg("colors", colors);
+    if (colors.isSet) args ~= arg("colors", colors);
     args ~= dots;
     return callR("grDevices::colorRampPalette", args);
   }
@@ -605,11 +605,11 @@ struct contourLines {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (z.data !is null) args ~= arg("z", z);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (z.isSet) args ~= arg("z", z);
     if (!isNaN(nlevels)) args ~= arg("nlevels", nlevels);
-    if (levels.data !is null) args ~= arg("levels", levels);
+    if (levels.isSet) args ~= arg("levels", levels);
     return callR("grDevices::contourLines", args);
   }
 }
@@ -627,11 +627,11 @@ struct convertColor {
 
   RData send() {
     NamedArg[] args;
-    if (color.data !is null) args ~= arg("color", color);
-    if (from.data !is null) args ~= arg("from", from);
-    if (to.data !is null) args ~= arg("to", to);
-    if (fromRefWhite.data !is null) args ~= arg("from.ref.white", fromRefWhite);
-    if (toRefWhite.data !is null) args ~= arg("to.ref.white", toRefWhite);
+    if (color.isSet) args ~= arg("color", color);
+    if (from.isSet) args ~= arg("from", from);
+    if (to.isSet) args ~= arg("to", to);
+    if (fromRefWhite.isSet) args ~= arg("from.ref.white", fromRefWhite);
+    if (toRefWhite.isSet) args ~= arg("to.ref.white", toRefWhite);
     if (!isNaN(scaleIn)) args ~= arg("scale.in", scaleIn);
     if (!isNaN(scaleOut)) args ~= arg("scale.out", scaleOut);
     if (clip != -1) args ~= arg("clip", clip != 0);
@@ -649,11 +649,11 @@ struct densCols {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     if (!isNaN(nbin)) args ~= arg("nbin", nbin);
-    if (bandwidth.data !is null) args ~= arg("bandwidth", bandwidth);
-    if (colramp.data !is null) args ~= arg("colramp", colramp);
+    if (bandwidth.isSet) args ~= arg("bandwidth", bandwidth);
+    if (colramp.isSet) args ~= arg("colramp", colramp);
     return callR("grDevices::densCols", args);
   }
 }
@@ -664,7 +664,7 @@ struct devCapabilities {
 
   RData send() {
     NamedArg[] args;
-    if (what.data !is null) args ~= arg("what", what);
+    if (what.isSet) args ~= arg("what", what);
     return callR("grDevices::dev.capabilities", args);
   }
 }
@@ -699,9 +699,9 @@ struct devCopy {
 
   RData send() {
     NamedArg[] args;
-    if (device.data !is null) args ~= arg("device", device);
+    if (device.isSet) args ~= arg("device", device);
     args ~= dots;
-    if (which.data !is null) args ~= arg("which", which);
+    if (which.isSet) args ~= arg("which", which);
     return callR("grDevices::dev.copy", args);
   }
 }
@@ -798,7 +798,7 @@ struct devNext {
 
   RData send() {
     NamedArg[] args;
-    if (which.data !is null) args ~= arg("which", which);
+    if (which.isSet) args ~= arg("which", which);
     return callR("grDevices::dev.next", args);
   }
 }
@@ -809,7 +809,7 @@ struct devOff {
 
   RData send() {
     NamedArg[] args;
-    if (which.data !is null) args ~= arg("which", which);
+    if (which.isSet) args ~= arg("which", which);
     return callR("grDevices::dev.off", args);
   }
 }
@@ -820,7 +820,7 @@ struct devPrev {
 
   RData send() {
     NamedArg[] args;
-    if (which.data !is null) args ~= arg("which", which);
+    if (which.isSet) args ~= arg("which", which);
     return callR("grDevices::dev.prev", args);
   }
 }
@@ -832,7 +832,7 @@ struct devPrint {
 
   RData send() {
     NamedArg[] args;
-    if (device.data !is null) args ~= arg("device", device);
+    if (device.isSet) args ~= arg("device", device);
     args ~= dots;
     return callR("grDevices::dev.print", args);
   }
@@ -844,7 +844,7 @@ struct devSet {
 
   RData send() {
     NamedArg[] args;
-    if (which.data !is null) args ~= arg("which", which);
+    if (which.isSet) args ~= arg("which", which);
     return callR("grDevices::dev.set", args);
   }
 }
@@ -876,17 +876,17 @@ struct dev2bitmap {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
+    if (file.isSet) args ~= arg("file", file);
     if (type !is null) args ~= arg("type", type);
     if (!isNaN(height)) args ~= arg("height", height);
     if (!isNaN(width)) args ~= arg("width", width);
     if (!isNaN(res)) args ~= arg("res", res);
     if (units !is null) args ~= arg("units", units);
-    if (pointsize.data !is null) args ~= arg("pointsize", pointsize);
+    if (pointsize.isSet) args ~= arg("pointsize", pointsize);
     args ~= dots;
     if (method !is null) args ~= arg("method", method);
-    if (taa.data !is null) args ~= arg("taa", taa);
-    if (gaa.data !is null) args ~= arg("gaa", gaa);
+    if (taa.isSet) args ~= arg("taa", taa);
+    if (gaa.isSet) args ~= arg("gaa", gaa);
     return callR("grDevices::dev2bitmap", args);
   }
 }
@@ -897,7 +897,7 @@ struct devAskNewPage {
 
   RData send() {
     NamedArg[] args;
-    if (ask.data !is null) args ~= arg("ask", ask);
+    if (ask.isSet) args ~= arg("ask", ask);
     return callR("grDevices::devAskNewPage", args);
   }
 }
@@ -908,7 +908,7 @@ struct deviceIsInteractive {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     return callR("grDevices::deviceIsInteractive", args);
   }
 }
@@ -923,11 +923,11 @@ struct embedFonts {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
-    if (format.data !is null) args ~= arg("format", format);
-    if (outfile.data !is null) args ~= arg("outfile", outfile);
-    if (fontpaths.data !is null) args ~= arg("fontpaths", fontpaths);
-    if (options.data !is null) args ~= arg("options", options);
+    if (file.isSet) args ~= arg("file", file);
+    if (format.isSet) args ~= arg("format", format);
+    if (outfile.isSet) args ~= arg("outfile", outfile);
+    if (fontpaths.isSet) args ~= arg("fontpaths", fontpaths);
+    if (options.isSet) args ~= arg("options", options);
     return callR("grDevices::embedFonts", args);
   }
 }
@@ -941,10 +941,10 @@ struct embedGlyphs {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
-    if (glyphInfo.data !is null) args ~= arg("glyphInfo", glyphInfo);
-    if (outfile.data !is null) args ~= arg("outfile", outfile);
-    if (options.data !is null) args ~= arg("options", options);
+    if (file.isSet) args ~= arg("file", file);
+    if (glyphInfo.isSet) args ~= arg("glyphInfo", glyphInfo);
+    if (outfile.isSet) args ~= arg("outfile", outfile);
+    if (options.isSet) args ~= arg("options", options);
     return callR("grDevices::embedGlyphs", args);
   }
 }
@@ -957,8 +957,8 @@ struct extendrange {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (r.data !is null) args ~= arg("r", r);
+    if (x.isSet) args ~= arg("x", x);
+    if (r.isSet) args ~= arg("r", r);
     if (!isNaN(f)) args ~= arg("f", f);
     return callR("grDevices::extendrange", args);
   }
@@ -977,12 +977,12 @@ struct getGraphicsEvent {
   RData send() {
     NamedArg[] args;
     if (prompt !is null) args ~= arg("prompt", prompt);
-    if (onMouseDown.data !is null) args ~= arg("onMouseDown", onMouseDown);
-    if (onMouseMove.data !is null) args ~= arg("onMouseMove", onMouseMove);
-    if (onMouseUp.data !is null) args ~= arg("onMouseUp", onMouseUp);
-    if (onKeybd.data !is null) args ~= arg("onKeybd", onKeybd);
-    if (onIdle.data !is null) args ~= arg("onIdle", onIdle);
-    if (consolePrompt.data !is null) args ~= arg("consolePrompt", consolePrompt);
+    if (onMouseDown.isSet) args ~= arg("onMouseDown", onMouseDown);
+    if (onMouseMove.isSet) args ~= arg("onMouseMove", onMouseMove);
+    if (onMouseUp.isSet) args ~= arg("onMouseUp", onMouseUp);
+    if (onKeybd.isSet) args ~= arg("onKeybd", onKeybd);
+    if (onIdle.isSet) args ~= arg("onIdle", onIdle);
+    if (consolePrompt.isSet) args ~= arg("consolePrompt", consolePrompt);
     return callR("grDevices::getGraphicsEvent", args);
   }
 }
@@ -993,7 +993,7 @@ struct getGraphicsEventEnv {
 
   RData send() {
     NamedArg[] args;
-    if (which.data !is null) args ~= arg("which", which);
+    if (which.isSet) args ~= arg("which", which);
     return callR("grDevices::getGraphicsEventEnv", args);
   }
 }
@@ -1005,8 +1005,8 @@ struct glyphAnchor {
 
   RData send() {
     NamedArg[] args;
-    if (value.data !is null) args ~= arg("value", value);
-    if (label.data !is null) args ~= arg("label", label);
+    if (value.isSet) args ~= arg("value", value);
+    if (label.isSet) args ~= arg("label", label);
     return callR("grDevices::glyphAnchor", args);
   }
 }
@@ -1023,13 +1023,13 @@ struct glyphFont {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
-    if (index.data !is null) args ~= arg("index", index);
-    if (family.data !is null) args ~= arg("family", family);
-    if (weight.data !is null) args ~= arg("weight", weight);
-    if (style.data !is null) args ~= arg("style", style);
-    if (PSname.data !is null) args ~= arg("PSname", PSname);
-    if (variations.data !is null) args ~= arg("variations", variations);
+    if (file.isSet) args ~= arg("file", file);
+    if (index.isSet) args ~= arg("index", index);
+    if (family.isSet) args ~= arg("family", family);
+    if (weight.isSet) args ~= arg("weight", weight);
+    if (style.isSet) args ~= arg("style", style);
+    if (PSname.isSet) args ~= arg("PSname", PSname);
+    if (variations.isSet) args ~= arg("variations", variations);
     return callR("grDevices::glyphFont", args);
   }
 }
@@ -1064,7 +1064,7 @@ struct glyphHeight {
 
   RData send() {
     NamedArg[] args;
-    if (h.data !is null) args ~= arg("h", h);
+    if (h.isSet) args ~= arg("h", h);
     if (label !is null) args ~= arg("label", label);
     if (bottom !is null) args ~= arg("bottom", bottom);
     return callR("grDevices::glyphHeight", args);
@@ -1078,8 +1078,8 @@ struct glyphHeightBottom {
 
   RData send() {
     NamedArg[] args;
-    if (h.data !is null) args ~= arg("h", h);
-    if (label.data !is null) args ~= arg("label", label);
+    if (h.isSet) args ~= arg("h", h);
+    if (label.isSet) args ~= arg("label", label);
     return callR("grDevices::glyphHeightBottom", args);
   }
 }
@@ -1101,17 +1101,17 @@ struct glyphInfo {
 
   RData send() {
     NamedArg[] args;
-    if (id.data !is null) args ~= arg("id", id);
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (font.data !is null) args ~= arg("font", font);
-    if (size.data !is null) args ~= arg("size", size);
-    if (fontList.data !is null) args ~= arg("fontList", fontList);
-    if (width.data !is null) args ~= arg("width", width);
-    if (height.data !is null) args ~= arg("height", height);
-    if (hAnchor.data !is null) args ~= arg("hAnchor", hAnchor);
-    if (vAnchor.data !is null) args ~= arg("vAnchor", vAnchor);
-    if (col.data !is null) args ~= arg("col", col);
+    if (id.isSet) args ~= arg("id", id);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (font.isSet) args ~= arg("font", font);
+    if (size.isSet) args ~= arg("size", size);
+    if (fontList.isSet) args ~= arg("fontList", fontList);
+    if (width.isSet) args ~= arg("width", width);
+    if (height.isSet) args ~= arg("height", height);
+    if (hAnchor.isSet) args ~= arg("hAnchor", hAnchor);
+    if (vAnchor.isSet) args ~= arg("vAnchor", vAnchor);
+    if (col.isSet) args ~= arg("col", col);
     if (!isNaN(rot)) args ~= arg("rot", rot);
     return callR("grDevices::glyphInfo", args);
   }
@@ -1124,7 +1124,7 @@ struct glyphJust {
 
   RData send() {
     NamedArg[] args;
-    if (just.data !is null) args ~= arg("just", just);
+    if (just.isSet) args ~= arg("just", just);
     args ~= dots;
     return callR("grDevices::glyphJust", args);
   }
@@ -1138,7 +1138,7 @@ struct glyphWidth {
 
   RData send() {
     NamedArg[] args;
-    if (w.data !is null) args ~= arg("w", w);
+    if (w.isSet) args ~= arg("w", w);
     if (label !is null) args ~= arg("label", label);
     if (left !is null) args ~= arg("left", left);
     return callR("grDevices::glyphWidth", args);
@@ -1152,8 +1152,8 @@ struct glyphWidthLeft {
 
   RData send() {
     NamedArg[] args;
-    if (w.data !is null) args ~= arg("w", w);
-    if (label.data !is null) args ~= arg("label", label);
+    if (w.isSet) args ~= arg("w", w);
+    if (label.isSet) args ~= arg("label", label);
     return callR("grDevices::glyphWidthLeft", args);
   }
 }
@@ -1173,8 +1173,8 @@ struct gray {
 
   RData send() {
     NamedArg[] args;
-    if (level.data !is null) args ~= arg("level", level);
-    if (alpha.data !is null) args ~= arg("alpha", alpha);
+    if (level.isSet) args ~= arg("level", level);
+    if (alpha.isSet) args ~= arg("alpha", alpha);
     return callR("grDevices::gray", args);
   }
 }
@@ -1190,11 +1190,11 @@ struct grayColors {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
+    if (n.isSet) args ~= arg("n", n);
     if (!isNaN(start)) args ~= arg("start", start);
     if (!isNaN(end)) args ~= arg("end", end);
     if (!isNaN(gamma)) args ~= arg("gamma", gamma);
-    if (alpha.data !is null) args ~= arg("alpha", alpha);
+    if (alpha.isSet) args ~= arg("alpha", alpha);
     if (rev != -1) args ~= arg("rev", rev != 0);
     return callR("grDevices::gray.colors", args);
   }
@@ -1207,8 +1207,8 @@ struct grey {
 
   RData send() {
     NamedArg[] args;
-    if (level.data !is null) args ~= arg("level", level);
-    if (alpha.data !is null) args ~= arg("alpha", alpha);
+    if (level.isSet) args ~= arg("level", level);
+    if (alpha.isSet) args ~= arg("alpha", alpha);
     return callR("grDevices::grey", args);
   }
 }
@@ -1224,11 +1224,11 @@ struct greyColors {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
+    if (n.isSet) args ~= arg("n", n);
     if (!isNaN(start)) args ~= arg("start", start);
     if (!isNaN(end)) args ~= arg("end", end);
     if (!isNaN(gamma)) args ~= arg("gamma", gamma);
-    if (alpha.data !is null) args ~= arg("alpha", alpha);
+    if (alpha.isSet) args ~= arg("alpha", alpha);
     if (rev != -1) args ~= arg("rev", rev != 0);
     return callR("grDevices::grey.colors", args);
   }
@@ -1255,7 +1255,7 @@ struct hcl {
     if (!isNaN(h)) args ~= arg("h", h);
     if (!isNaN(c)) args ~= arg("c", c);
     if (!isNaN(l)) args ~= arg("l", l);
-    if (alpha.data !is null) args ~= arg("alpha", alpha);
+    if (alpha.isSet) args ~= arg("alpha", alpha);
     if (fixup != -1) args ~= arg("fixup", fixup != 0);
     return callR("grDevices::hcl", args);
   }
@@ -1271,9 +1271,9 @@ struct hclColors {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
+    if (n.isSet) args ~= arg("n", n);
     if (palette !is null) args ~= arg("palette", palette);
-    if (alpha.data !is null) args ~= arg("alpha", alpha);
+    if (alpha.isSet) args ~= arg("alpha", alpha);
     if (rev != -1) args ~= arg("rev", rev != 0);
     if (fixup != -1) args ~= arg("fixup", fixup != 0);
     return callR("grDevices::hcl.colors", args);
@@ -1286,7 +1286,7 @@ struct hclPals {
 
   RData send() {
     NamedArg[] args;
-    if (type.data !is null) args ~= arg("type", type);
+    if (type.isSet) args ~= arg("type", type);
     return callR("grDevices::hcl.pals", args);
   }
 }
@@ -1299,8 +1299,8 @@ struct heatColors {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
-    if (alpha.data !is null) args ~= arg("alpha", alpha);
+    if (n.isSet) args ~= arg("n", n);
+    if (alpha.isSet) args ~= arg("alpha", alpha);
     if (rev != -1) args ~= arg("rev", rev != 0);
     return callR("grDevices::heat.colors", args);
   }
@@ -1318,7 +1318,7 @@ struct hsv {
     if (!isNaN(h)) args ~= arg("h", h);
     if (!isNaN(s)) args ~= arg("s", s);
     if (!isNaN(v)) args ~= arg("v", v);
-    if (alpha.data !is null) args ~= arg("alpha", alpha);
+    if (alpha.isSet) args ~= arg("alpha", alpha);
     return callR("grDevices::hsv", args);
   }
 }
@@ -1329,7 +1329,7 @@ struct isRaster {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("grDevices::is.raster", args);
   }
 }
@@ -1357,10 +1357,10 @@ struct jpeg {
     if (!isNaN(pointsize)) args ~= arg("pointsize", pointsize);
     if (!isNaN(quality)) args ~= arg("quality", quality);
     if (bg !is null) args ~= arg("bg", bg);
-    if (res.data !is null) args ~= arg("res", res);
+    if (res.isSet) args ~= arg("res", res);
     args ~= dots;
     if (type !is null) args ~= arg("type", type);
-    if (antialias.data !is null) args ~= arg("antialias", antialias);
+    if (antialias.isSet) args ~= arg("antialias", antialias);
     return callR("grDevices::jpeg", args);
   }
 }
@@ -1376,10 +1376,10 @@ struct makeRgb {
 
   RData send() {
     NamedArg[] args;
-    if (red.data !is null) args ~= arg("red", red);
-    if (green.data !is null) args ~= arg("green", green);
-    if (blue.data !is null) args ~= arg("blue", blue);
-    if (name.data !is null) args ~= arg("name", name);
+    if (red.isSet) args ~= arg("red", red);
+    if (green.isSet) args ~= arg("green", green);
+    if (blue.isSet) args ~= arg("blue", blue);
+    if (name.isSet) args ~= arg("name", name);
     if (white !is null) args ~= arg("white", white);
     if (!isNaN(gamma)) args ~= arg("gamma", gamma);
     return callR("grDevices::make.rgb", args);
@@ -1393,7 +1393,7 @@ struct n2mfrow {
 
   RData send() {
     NamedArg[] args;
-    if (nrPlots.data !is null) args ~= arg("nr.plots", nrPlots);
+    if (nrPlots.isSet) args ~= arg("nr.plots", nrPlots);
     if (!isNaN(asp)) args ~= arg("asp", asp);
     return callR("grDevices::n2mfrow", args);
   }
@@ -1406,7 +1406,7 @@ struct nclassFD {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(digits)) args ~= arg("digits", digits);
     return callR("grDevices::nclass.FD", args);
   }
@@ -1418,7 +1418,7 @@ struct nclassScott {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("grDevices::nclass.scott", args);
   }
 }
@@ -1429,7 +1429,7 @@ struct nclassSturges {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("grDevices::nclass.Sturges", args);
   }
 }
@@ -1440,7 +1440,7 @@ struct palette {
 
   RData send() {
     NamedArg[] args;
-    if (value.data !is null) args ~= arg("value", value);
+    if (value.isSet) args ~= arg("value", value);
     return callR("grDevices::palette", args);
   }
 }
@@ -1455,9 +1455,9 @@ struct paletteColors {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
+    if (n.isSet) args ~= arg("n", n);
     if (palette !is null) args ~= arg("palette", palette);
-    if (alpha.data !is null) args ~= arg("alpha", alpha);
+    if (alpha.isSet) args ~= arg("alpha", alpha);
     if (recycle != -1) args ~= arg("recycle", recycle != 0);
     if (names != -1) args ~= arg("names", names != 0);
     return callR("grDevices::palette.colors", args);
@@ -1499,28 +1499,28 @@ struct pdf {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
-    if (width.data !is null) args ~= arg("width", width);
-    if (height.data !is null) args ~= arg("height", height);
-    if (onefile.data !is null) args ~= arg("onefile", onefile);
-    if (family.data !is null) args ~= arg("family", family);
-    if (title.data !is null) args ~= arg("title", title);
-    if (fonts.data !is null) args ~= arg("fonts", fonts);
-    if (version_.data !is null) args ~= arg("version", version_);
-    if (paper.data !is null) args ~= arg("paper", paper);
-    if (encoding.data !is null) args ~= arg("encoding", encoding);
-    if (bg.data !is null) args ~= arg("bg", bg);
-    if (fg.data !is null) args ~= arg("fg", fg);
-    if (pointsize.data !is null) args ~= arg("pointsize", pointsize);
-    if (pagecentre.data !is null) args ~= arg("pagecentre", pagecentre);
-    if (colormodel.data !is null) args ~= arg("colormodel", colormodel);
-    if (useDingbats.data !is null) args ~= arg("useDingbats", useDingbats);
-    if (useKerning.data !is null) args ~= arg("useKerning", useKerning);
-    if (fillOddEven.data !is null) args ~= arg("fillOddEven", fillOddEven);
-    if (compress.data !is null) args ~= arg("compress", compress);
-    if (timestamp.data !is null) args ~= arg("timestamp", timestamp);
-    if (producer.data !is null) args ~= arg("producer", producer);
-    if (author.data !is null) args ~= arg("author", author);
+    if (file.isSet) args ~= arg("file", file);
+    if (width.isSet) args ~= arg("width", width);
+    if (height.isSet) args ~= arg("height", height);
+    if (onefile.isSet) args ~= arg("onefile", onefile);
+    if (family.isSet) args ~= arg("family", family);
+    if (title.isSet) args ~= arg("title", title);
+    if (fonts.isSet) args ~= arg("fonts", fonts);
+    if (version_.isSet) args ~= arg("version", version_);
+    if (paper.isSet) args ~= arg("paper", paper);
+    if (encoding.isSet) args ~= arg("encoding", encoding);
+    if (bg.isSet) args ~= arg("bg", bg);
+    if (fg.isSet) args ~= arg("fg", fg);
+    if (pointsize.isSet) args ~= arg("pointsize", pointsize);
+    if (pagecentre.isSet) args ~= arg("pagecentre", pagecentre);
+    if (colormodel.isSet) args ~= arg("colormodel", colormodel);
+    if (useDingbats.isSet) args ~= arg("useDingbats", useDingbats);
+    if (useKerning.isSet) args ~= arg("useKerning", useKerning);
+    if (fillOddEven.isSet) args ~= arg("fillOddEven", fillOddEven);
+    if (compress.isSet) args ~= arg("compress", compress);
+    if (timestamp.isSet) args ~= arg("timestamp", timestamp);
+    if (producer.isSet) args ~= arg("producer", producer);
+    if (author.isSet) args ~= arg("author", author);
     return callR("grDevices::pdf", args);
   }
 }
@@ -1591,10 +1591,10 @@ struct png {
     if (units !is null) args ~= arg("units", units);
     if (!isNaN(pointsize)) args ~= arg("pointsize", pointsize);
     if (bg !is null) args ~= arg("bg", bg);
-    if (res.data !is null) args ~= arg("res", res);
+    if (res.isSet) args ~= arg("res", res);
     args ~= dots;
     if (type !is null) args ~= arg("type", type);
-    if (antialias.data !is null) args ~= arg("antialias", antialias);
+    if (antialias.isSet) args ~= arg("antialias", antialias);
     return callR("grDevices::png", args);
   }
 }
@@ -1623,25 +1623,25 @@ struct postscript {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
-    if (onefile.data !is null) args ~= arg("onefile", onefile);
-    if (family.data !is null) args ~= arg("family", family);
-    if (title.data !is null) args ~= arg("title", title);
-    if (fonts.data !is null) args ~= arg("fonts", fonts);
-    if (encoding.data !is null) args ~= arg("encoding", encoding);
-    if (bg.data !is null) args ~= arg("bg", bg);
-    if (fg.data !is null) args ~= arg("fg", fg);
-    if (width.data !is null) args ~= arg("width", width);
-    if (height.data !is null) args ~= arg("height", height);
-    if (horizontal.data !is null) args ~= arg("horizontal", horizontal);
-    if (pointsize.data !is null) args ~= arg("pointsize", pointsize);
-    if (paper.data !is null) args ~= arg("paper", paper);
-    if (pagecentre.data !is null) args ~= arg("pagecentre", pagecentre);
-    if (printIt.data !is null) args ~= arg("print.it", printIt);
-    if (command.data !is null) args ~= arg("command", command);
-    if (colormodel.data !is null) args ~= arg("colormodel", colormodel);
-    if (useKerning.data !is null) args ~= arg("useKerning", useKerning);
-    if (fillOddEven.data !is null) args ~= arg("fillOddEven", fillOddEven);
+    if (file.isSet) args ~= arg("file", file);
+    if (onefile.isSet) args ~= arg("onefile", onefile);
+    if (family.isSet) args ~= arg("family", family);
+    if (title.isSet) args ~= arg("title", title);
+    if (fonts.isSet) args ~= arg("fonts", fonts);
+    if (encoding.isSet) args ~= arg("encoding", encoding);
+    if (bg.isSet) args ~= arg("bg", bg);
+    if (fg.isSet) args ~= arg("fg", fg);
+    if (width.isSet) args ~= arg("width", width);
+    if (height.isSet) args ~= arg("height", height);
+    if (horizontal.isSet) args ~= arg("horizontal", horizontal);
+    if (pointsize.isSet) args ~= arg("pointsize", pointsize);
+    if (paper.isSet) args ~= arg("paper", paper);
+    if (pagecentre.isSet) args ~= arg("pagecentre", pagecentre);
+    if (printIt.isSet) args ~= arg("print.it", printIt);
+    if (command.isSet) args ~= arg("command", command);
+    if (colormodel.isSet) args ~= arg("colormodel", colormodel);
+    if (useKerning.isSet) args ~= arg("useKerning", useKerning);
+    if (fillOddEven.isSet) args ~= arg("fillOddEven", fillOddEven);
     return callR("grDevices::postscript", args);
   }
 }
@@ -1688,17 +1688,17 @@ struct quartz {
 
   RData send() {
     NamedArg[] args;
-    if (title.data !is null) args ~= arg("title", title);
-    if (width.data !is null) args ~= arg("width", width);
-    if (height.data !is null) args ~= arg("height", height);
-    if (pointsize.data !is null) args ~= arg("pointsize", pointsize);
-    if (family.data !is null) args ~= arg("family", family);
-    if (antialias.data !is null) args ~= arg("antialias", antialias);
-    if (type.data !is null) args ~= arg("type", type);
-    if (file.data !is null) args ~= arg("file", file);
-    if (bg.data !is null) args ~= arg("bg", bg);
-    if (canvas.data !is null) args ~= arg("canvas", canvas);
-    if (dpi.data !is null) args ~= arg("dpi", dpi);
+    if (title.isSet) args ~= arg("title", title);
+    if (width.isSet) args ~= arg("width", width);
+    if (height.isSet) args ~= arg("height", height);
+    if (pointsize.isSet) args ~= arg("pointsize", pointsize);
+    if (family.isSet) args ~= arg("family", family);
+    if (antialias.isSet) args ~= arg("antialias", antialias);
+    if (type.isSet) args ~= arg("type", type);
+    if (file.isSet) args ~= arg("file", file);
+    if (bg.isSet) args ~= arg("bg", bg);
+    if (canvas.isSet) args ~= arg("canvas", canvas);
+    if (dpi.isSet) args ~= arg("dpi", dpi);
     return callR("grDevices::quartz", args);
   }
 }
@@ -1726,9 +1726,9 @@ struct quartzSave {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
+    if (file.isSet) args ~= arg("file", file);
     if (type !is null) args ~= arg("type", type);
-    if (device.data !is null) args ~= arg("device", device);
+    if (device.isSet) args ~= arg("device", device);
     if (!isNaN(dpi)) args ~= arg("dpi", dpi);
     args ~= dots;
     return callR("grDevices::quartz.save", args);
@@ -1741,7 +1741,7 @@ struct quartzFont {
 
   RData send() {
     NamedArg[] args;
-    if (family.data !is null) args ~= arg("family", family);
+    if (family.isSet) args ~= arg("family", family);
     return callR("grDevices::quartzFont", args);
   }
 }
@@ -1769,12 +1769,12 @@ struct rainbow {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
+    if (n.isSet) args ~= arg("n", n);
     if (!isNaN(s)) args ~= arg("s", s);
     if (!isNaN(v)) args ~= arg("v", v);
     if (!isNaN(start)) args ~= arg("start", start);
-    if (end.data !is null) args ~= arg("end", end);
-    if (alpha.data !is null) args ~= arg("alpha", alpha);
+    if (end.isSet) args ~= arg("end", end);
+    if (alpha.isSet) args ~= arg("alpha", alpha);
     if (rev != -1) args ~= arg("rev", rev != 0);
     return callR("grDevices::rainbow", args);
   }
@@ -1788,9 +1788,9 @@ struct recordGraphics {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
-    if (list.data !is null) args ~= arg("list", list);
-    if (env.data !is null) args ~= arg("env", env);
+    if (expr.isSet) args ~= arg("expr", expr);
+    if (list.isSet) args ~= arg("list", list);
+    if (env.isSet) args ~= arg("env", env);
     return callR("grDevices::recordGraphics", args);
   }
 }
@@ -1802,8 +1802,8 @@ struct recordPlot {
 
   RData send() {
     NamedArg[] args;
-    if (load.data !is null) args ~= arg("load", load);
-    if (attach.data !is null) args ~= arg("attach", attach);
+    if (load.isSet) args ~= arg("load", load);
+    if (attach.isSet) args ~= arg("attach", attach);
     return callR("grDevices::recordPlot", args);
   }
 }
@@ -1815,7 +1815,7 @@ struct replayPlot {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (reloadPkgs != -1) args ~= arg("reloadPkgs", reloadPkgs != 0);
     return callR("grDevices::replayPlot", args);
   }
@@ -1832,11 +1832,11 @@ struct rgb {
 
   RData send() {
     NamedArg[] args;
-    if (red.data !is null) args ~= arg("red", red);
-    if (green.data !is null) args ~= arg("green", green);
-    if (blue.data !is null) args ~= arg("blue", blue);
-    if (alpha.data !is null) args ~= arg("alpha", alpha);
-    if (names.data !is null) args ~= arg("names", names);
+    if (red.isSet) args ~= arg("red", red);
+    if (green.isSet) args ~= arg("green", green);
+    if (blue.isSet) args ~= arg("blue", blue);
+    if (alpha.isSet) args ~= arg("alpha", alpha);
+    if (names.isSet) args ~= arg("names", names);
     if (!isNaN(maxColorValue)) args ~= arg("maxColorValue", maxColorValue);
     return callR("grDevices::rgb", args);
   }
@@ -1851,9 +1851,9 @@ struct rgb2hsv {
 
   RData send() {
     NamedArg[] args;
-    if (r.data !is null) args ~= arg("r", r);
-    if (g.data !is null) args ~= arg("g", g);
-    if (b.data !is null) args ~= arg("b", b);
+    if (r.isSet) args ~= arg("r", r);
+    if (g.isSet) args ~= arg("g", g);
+    if (b.isSet) args ~= arg("b", b);
     if (!isNaN(maxColorValue)) args ~= arg("maxColorValue", maxColorValue);
     return callR("grDevices::rgb2hsv", args);
   }
@@ -1867,9 +1867,9 @@ struct savePlot {
 
   RData send() {
     NamedArg[] args;
-    if (filename.data !is null) args ~= arg("filename", filename);
+    if (filename.isSet) args ~= arg("filename", filename);
     if (type !is null) args ~= arg("type", type);
-    if (device.data !is null) args ~= arg("device", device);
+    if (device.isSet) args ~= arg("device", device);
     return callR("grDevices::savePlot", args);
   }
 }
@@ -1892,8 +1892,8 @@ struct setGraphicsEventEnv {
 
   RData send() {
     NamedArg[] args;
-    if (which.data !is null) args ~= arg("which", which);
-    if (env.data !is null) args ~= arg("env", env);
+    if (which.isSet) args ~= arg("which", which);
+    if (env.isSet) args ~= arg("env", env);
     return callR("grDevices::setGraphicsEventEnv", args);
   }
 }
@@ -1905,7 +1905,7 @@ struct setGraphicsEventHandlers {
 
   RData send() {
     NamedArg[] args;
-    if (which.data !is null) args ~= arg("which", which);
+    if (which.isSet) args ~= arg("which", which);
     args ~= dots;
     return callR("grDevices::setGraphicsEventHandlers", args);
   }
@@ -1936,7 +1936,7 @@ struct svg {
 
   RData send() {
     NamedArg[] args;
-    if (filename.data !is null) args ~= arg("filename", filename);
+    if (filename.isSet) args ~= arg("filename", filename);
     if (!isNaN(width)) args ~= arg("width", width);
     if (!isNaN(height)) args ~= arg("height", height);
     if (!isNaN(pointsize)) args ~= arg("pointsize", pointsize);
@@ -1944,7 +1944,7 @@ struct svg {
     if (family !is null) args ~= arg("family", family);
     if (bg !is null) args ~= arg("bg", bg);
     if (antialias !is null) args ~= arg("antialias", antialias);
-    if (symbolfamily.data !is null) args ~= arg("symbolfamily", symbolfamily);
+    if (symbolfamily.isSet) args ~= arg("symbolfamily", symbolfamily);
     return callR("grDevices::svg", args);
   }
 }
@@ -1957,8 +1957,8 @@ struct terrainColors {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
-    if (alpha.data !is null) args ~= arg("alpha", alpha);
+    if (n.isSet) args ~= arg("n", n);
+    if (alpha.isSet) args ~= arg("alpha", alpha);
     if (rev != -1) args ~= arg("rev", rev != 0);
     return callR("grDevices::terrain.colors", args);
   }
@@ -1987,10 +1987,10 @@ struct tiff {
     if (!isNaN(pointsize)) args ~= arg("pointsize", pointsize);
     if (compression !is null) args ~= arg("compression", compression);
     if (bg !is null) args ~= arg("bg", bg);
-    if (res.data !is null) args ~= arg("res", res);
+    if (res.isSet) args ~= arg("res", res);
     args ~= dots;
     if (type !is null) args ~= arg("type", type);
-    if (antialias.data !is null) args ~= arg("antialias", antialias);
+    if (antialias.isSet) args ~= arg("antialias", antialias);
     return callR("grDevices::tiff", args);
   }
 }
@@ -2003,8 +2003,8 @@ struct topoColors {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
-    if (alpha.data !is null) args ~= arg("alpha", alpha);
+    if (n.isSet) args ~= arg("n", n);
+    if (alpha.isSet) args ~= arg("alpha", alpha);
     if (rev != -1) args ~= arg("rev", rev != 0);
     return callR("grDevices::topo.colors", args);
   }
@@ -2021,10 +2021,10 @@ struct trans3d {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (z.data !is null) args ~= arg("z", z);
-    if (pmat.data !is null) args ~= arg("pmat", pmat);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (z.isSet) args ~= arg("z", z);
+    if (pmat.isSet) args ~= arg("pmat", pmat);
     if (continuous != -1) args ~= arg("continuous", continuous != 0);
     if (verbose != -1) args ~= arg("verbose", verbose != 0);
     return callR("grDevices::trans3d", args);
@@ -2039,8 +2039,8 @@ struct Type1Font {
 
   RData send() {
     NamedArg[] args;
-    if (family.data !is null) args ~= arg("family", family);
-    if (metrics.data !is null) args ~= arg("metrics", metrics);
+    if (family.isSet) args ~= arg("family", family);
+    if (metrics.isSet) args ~= arg("metrics", metrics);
     if (encoding !is null) args ~= arg("encoding", encoding);
     return callR("grDevices::Type1Font", args);
   }
@@ -2067,20 +2067,20 @@ struct x11 {
   RData send() {
     NamedArg[] args;
     if (display !is null) args ~= arg("display", display);
-    if (width.data !is null) args ~= arg("width", width);
-    if (height.data !is null) args ~= arg("height", height);
-    if (pointsize.data !is null) args ~= arg("pointsize", pointsize);
-    if (gamma.data !is null) args ~= arg("gamma", gamma);
-    if (bg.data !is null) args ~= arg("bg", bg);
-    if (canvas.data !is null) args ~= arg("canvas", canvas);
-    if (fonts.data !is null) args ~= arg("fonts", fonts);
-    if (family.data !is null) args ~= arg("family", family);
-    if (xpos.data !is null) args ~= arg("xpos", xpos);
-    if (ypos.data !is null) args ~= arg("ypos", ypos);
-    if (title.data !is null) args ~= arg("title", title);
-    if (type.data !is null) args ~= arg("type", type);
-    if (antialias.data !is null) args ~= arg("antialias", antialias);
-    if (symbolfamily.data !is null) args ~= arg("symbolfamily", symbolfamily);
+    if (width.isSet) args ~= arg("width", width);
+    if (height.isSet) args ~= arg("height", height);
+    if (pointsize.isSet) args ~= arg("pointsize", pointsize);
+    if (gamma.isSet) args ~= arg("gamma", gamma);
+    if (bg.isSet) args ~= arg("bg", bg);
+    if (canvas.isSet) args ~= arg("canvas", canvas);
+    if (fonts.isSet) args ~= arg("fonts", fonts);
+    if (family.isSet) args ~= arg("family", family);
+    if (xpos.isSet) args ~= arg("xpos", xpos);
+    if (ypos.isSet) args ~= arg("ypos", ypos);
+    if (title.isSet) args ~= arg("title", title);
+    if (type.isSet) args ~= arg("type", type);
+    if (antialias.isSet) args ~= arg("antialias", antialias);
+    if (symbolfamily.isSet) args ~= arg("symbolfamily", symbolfamily);
     return callR("grDevices::x11", args);
   }
 }
@@ -2106,20 +2106,20 @@ struct X11 {
   RData send() {
     NamedArg[] args;
     if (display !is null) args ~= arg("display", display);
-    if (width.data !is null) args ~= arg("width", width);
-    if (height.data !is null) args ~= arg("height", height);
-    if (pointsize.data !is null) args ~= arg("pointsize", pointsize);
-    if (gamma.data !is null) args ~= arg("gamma", gamma);
-    if (bg.data !is null) args ~= arg("bg", bg);
-    if (canvas.data !is null) args ~= arg("canvas", canvas);
-    if (fonts.data !is null) args ~= arg("fonts", fonts);
-    if (family.data !is null) args ~= arg("family", family);
-    if (xpos.data !is null) args ~= arg("xpos", xpos);
-    if (ypos.data !is null) args ~= arg("ypos", ypos);
-    if (title.data !is null) args ~= arg("title", title);
-    if (type.data !is null) args ~= arg("type", type);
-    if (antialias.data !is null) args ~= arg("antialias", antialias);
-    if (symbolfamily.data !is null) args ~= arg("symbolfamily", symbolfamily);
+    if (width.isSet) args ~= arg("width", width);
+    if (height.isSet) args ~= arg("height", height);
+    if (pointsize.isSet) args ~= arg("pointsize", pointsize);
+    if (gamma.isSet) args ~= arg("gamma", gamma);
+    if (bg.isSet) args ~= arg("bg", bg);
+    if (canvas.isSet) args ~= arg("canvas", canvas);
+    if (fonts.isSet) args ~= arg("fonts", fonts);
+    if (family.isSet) args ~= arg("family", family);
+    if (xpos.isSet) args ~= arg("xpos", xpos);
+    if (ypos.isSet) args ~= arg("ypos", ypos);
+    if (title.isSet) args ~= arg("title", title);
+    if (type.isSet) args ~= arg("type", type);
+    if (antialias.isSet) args ~= arg("antialias", antialias);
+    if (symbolfamily.isSet) args ~= arg("symbolfamily", symbolfamily);
     return callR("grDevices::X11", args);
   }
 }
@@ -2143,7 +2143,7 @@ struct X11Font {
 
   RData send() {
     NamedArg[] args;
-    if (font.data !is null) args ~= arg("font", font);
+    if (font.isSet) args ~= arg("font", font);
     return callR("grDevices::X11Font", args);
   }
 }
@@ -2178,7 +2178,7 @@ struct xfig {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
+    if (file.isSet) args ~= arg("file", file);
     if (onefile != -1) args ~= arg("onefile", onefile != 0);
     if (encoding !is null) args ~= arg("encoding", encoding);
     if (paper !is null) args ~= arg("paper", paper);
@@ -2208,11 +2208,11 @@ struct xyCoords {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (xlab.data !is null) args ~= arg("xlab", xlab);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
-    if (log.data !is null) args ~= arg("log", log);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (xlab.isSet) args ~= arg("xlab", xlab);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
+    if (log.isSet) args ~= arg("log", log);
     if (recycle != -1) args ~= arg("recycle", recycle != 0);
     if (setLab != -1) args ~= arg("setLab", setLab != 0);
     return callR("grDevices::xy.coords", args);
@@ -2227,9 +2227,9 @@ struct xyTable {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (digits.isSet) args ~= arg("digits", digits);
     return callR("grDevices::xyTable", args);
   }
 }
@@ -2248,13 +2248,13 @@ struct xyzCoords {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (z.data !is null) args ~= arg("z", z);
-    if (xlab.data !is null) args ~= arg("xlab", xlab);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
-    if (zlab.data !is null) args ~= arg("zlab", zlab);
-    if (log.data !is null) args ~= arg("log", log);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (z.isSet) args ~= arg("z", z);
+    if (xlab.isSet) args ~= arg("xlab", xlab);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
+    if (zlab.isSet) args ~= arg("zlab", zlab);
+    if (log.isSet) args ~= arg("log", log);
     if (recycle != -1) args ~= arg("recycle", recycle != 0);
     if (setLab != -1) args ~= arg("setLab", setLab != 0);
     return callR("grDevices::xyz.coords", args);

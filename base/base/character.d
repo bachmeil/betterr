@@ -23,9 +23,9 @@ struct formatZeros {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (zeroPrint.data !is null) args ~= arg("zero.print", zeroPrint);
-    if (nx.data !is null) args ~= arg("nx", nx);
+    if (x.isSet) args ~= arg("x", x);
+    if (zeroPrint.isSet) args ~= arg("zero.print", zeroPrint);
+    if (nx.isSet) args ~= arg("nx", nx);
     if (replace != -1) args ~= arg("replace", replace != 0);
     if (warnNonFitting != -1) args ~= arg("warn.non.fitting", warnNonFitting != 0);
     return callR("base::.format.zeros", args);
@@ -44,7 +44,7 @@ struct abbreviate {
 
   RData send() {
     NamedArg[] args;
-    if (namesArg.data !is null) args ~= arg("names.arg", namesArg);
+    if (namesArg.isSet) args ~= arg("names.arg", namesArg);
     if (!isNaN(minlength)) args ~= arg("minlength", minlength);
     if (useClasses != -1) args ~= arg("use.classes", useClasses != 0);
     if (dot != -1) args ~= arg("dot", dot != 0);
@@ -68,10 +68,10 @@ struct agrep {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
-    if (x.data !is null) args ~= arg("x", x);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(maxDistance)) args ~= arg("max.distance", maxDistance);
-    if (costs.data !is null) args ~= arg("costs", costs);
+    if (costs.isSet) args ~= arg("costs", costs);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
     if (value != -1) args ~= arg("value", value != 0);
     if (fixed != -1) args ~= arg("fixed", fixed != 0);
@@ -92,10 +92,10 @@ struct agrepl {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
-    if (x.data !is null) args ~= arg("x", x);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(maxDistance)) args ~= arg("max.distance", maxDistance);
-    if (costs.data !is null) args ~= arg("costs", costs);
+    if (costs.isSet) args ~= arg("costs", costs);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
     if (fixed != -1) args ~= arg("fixed", fixed != 0);
     if (useBytes != -1) args ~= arg("useBytes", useBytes != 0);
@@ -110,7 +110,7 @@ struct asCharacter {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.character", args);
   }
@@ -123,7 +123,7 @@ struct asCharacterDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.character.default", args);
   }
@@ -136,7 +136,7 @@ struct asCharacterFactor {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.character.factor", args);
   }
@@ -149,7 +149,7 @@ struct casefold {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (upper != -1) args ~= arg("upper", upper != 0);
     return callR("base::casefold", args);
   }
@@ -163,9 +163,9 @@ struct charExpand {
 
   RData send() {
     NamedArg[] args;
-    if (input.data !is null) args ~= arg("input", input);
-    if (target.data !is null) args ~= arg("target", target);
-    if (nomatch.data !is null) args ~= arg("nomatch", nomatch);
+    if (input.isSet) args ~= arg("input", input);
+    if (target.isSet) args ~= arg("target", target);
+    if (nomatch.isSet) args ~= arg("nomatch", nomatch);
     return callR("base::char.expand", args);
   }
 }
@@ -189,9 +189,9 @@ struct charmatch {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (table.data !is null) args ~= arg("table", table);
-    if (nomatch.data !is null) args ~= arg("nomatch", nomatch);
+    if (x.isSet) args ~= arg("x", x);
+    if (table.isSet) args ~= arg("table", table);
+    if (nomatch.isSet) args ~= arg("nomatch", nomatch);
     return callR("base::charmatch", args);
   }
 }
@@ -204,9 +204,9 @@ struct chartr {
 
   RData send() {
     NamedArg[] args;
-    if (old.data !is null) args ~= arg("old", old);
-    if (new_.data !is null) args ~= arg("new", new_);
-    if (x.data !is null) args ~= arg("x", x);
+    if (old.isSet) args ~= arg("old", old);
+    if (new_.isSet) args ~= arg("new", new_);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::chartr", args);
   }
 }
@@ -218,8 +218,8 @@ struct dQuote {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (q.data !is null) args ~= arg("q", q);
+    if (x.isSet) args ~= arg("x", x);
+    if (q.isSet) args ~= arg("q", q);
     return callR("base::dQuote", args);
   }
 }
@@ -231,8 +231,8 @@ struct endsWith {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (suffix.data !is null) args ~= arg("suffix", suffix);
+    if (x.isSet) args ~= arg("x", x);
+    if (suffix.isSet) args ~= arg("suffix", suffix);
     return callR("base::endsWith", args);
   }
 }
@@ -244,7 +244,7 @@ struct format {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::format", args);
   }
@@ -258,7 +258,7 @@ struct formatAsIs {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(width)) args ~= arg("width", width);
     args ~= dots;
     return callR("base::format.AsIs", args);
@@ -274,7 +274,7 @@ struct formatDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     if (justify !is null) args ~= arg("justify", justify);
     if (cutNames != -1) args ~= arg("cut.names", cutNames != 0);
@@ -303,20 +303,20 @@ struct formatDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (trim != -1) args ~= arg("trim", trim != 0);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (digits.isSet) args ~= arg("digits", digits);
     if (!isNaN(nsmall)) args ~= arg("nsmall", nsmall);
     if (justify !is null) args ~= arg("justify", justify);
-    if (width.data !is null) args ~= arg("width", width);
+    if (width.isSet) args ~= arg("width", width);
     if (naEncode != -1) args ~= arg("na.encode", naEncode != 0);
-    if (scientific.data !is null) args ~= arg("scientific", scientific);
+    if (scientific.isSet) args ~= arg("scientific", scientific);
     if (bigMark !is null) args ~= arg("big.mark", bigMark);
     if (!isNaN(bigInterval)) args ~= arg("big.interval", bigInterval);
     if (smallMark !is null) args ~= arg("small.mark", smallMark);
     if (!isNaN(smallInterval)) args ~= arg("small.interval", smallInterval);
-    if (decimalMark.data !is null) args ~= arg("decimal.mark", decimalMark);
-    if (zeroPrint.data !is null) args ~= arg("zero.print", zeroPrint);
+    if (decimalMark.isSet) args ~= arg("decimal.mark", decimalMark);
+    if (zeroPrint.isSet) args ~= arg("zero.print", zeroPrint);
     if (drop0trailing != -1) args ~= arg("drop0trailing", drop0trailing != 0);
     args ~= dots;
     return callR("base::format.default", args);
@@ -330,7 +330,7 @@ struct formatFactor {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::format.factor", args);
   }
@@ -344,8 +344,8 @@ struct formatInfo {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (x.isSet) args ~= arg("x", x);
+    if (digits.isSet) args ~= arg("digits", digits);
     if (!isNaN(nsmall)) args ~= arg("nsmall", nsmall);
     return callR("base::format.info", args);
   }
@@ -371,19 +371,19 @@ struct formatC {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (digits.data !is null) args ~= arg("digits", digits);
-    if (width.data !is null) args ~= arg("width", width);
-    if (format.data !is null) args ~= arg("format", format);
+    if (x.isSet) args ~= arg("x", x);
+    if (digits.isSet) args ~= arg("digits", digits);
+    if (width.isSet) args ~= arg("width", width);
+    if (format.isSet) args ~= arg("format", format);
     if (flag !is null) args ~= arg("flag", flag);
-    if (mode.data !is null) args ~= arg("mode", mode);
+    if (mode.isSet) args ~= arg("mode", mode);
     if (bigMark !is null) args ~= arg("big.mark", bigMark);
     if (!isNaN(bigInterval)) args ~= arg("big.interval", bigInterval);
     if (smallMark !is null) args ~= arg("small.mark", smallMark);
     if (!isNaN(smallInterval)) args ~= arg("small.interval", smallInterval);
-    if (decimalMark.data !is null) args ~= arg("decimal.mark", decimalMark);
+    if (decimalMark.isSet) args ~= arg("decimal.mark", decimalMark);
     if (preserveWidth !is null) args ~= arg("preserve.width", preserveWidth);
-    if (zeroPrint.data !is null) args ~= arg("zero.print", zeroPrint);
+    if (zeroPrint.isSet) args ~= arg("zero.print", zeroPrint);
     if (replaceZero != -1) args ~= arg("replace.zero", replaceZero != 0);
     if (drop0trailing != -1) args ~= arg("drop0trailing", drop0trailing != 0);
     return callR("base::formatC", args);
@@ -401,8 +401,8 @@ struct gregexec {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
-    if (text.data !is null) args ~= arg("text", text);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
+    if (text.isSet) args ~= arg("text", text);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
     if (perl != -1) args ~= arg("perl", perl != 0);
     if (fixed != -1) args ~= arg("fixed", fixed != 0);
@@ -422,8 +422,8 @@ struct gregexpr {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
-    if (text.data !is null) args ~= arg("text", text);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
+    if (text.isSet) args ~= arg("text", text);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
     if (perl != -1) args ~= arg("perl", perl != 0);
     if (fixed != -1) args ~= arg("fixed", fixed != 0);
@@ -445,8 +445,8 @@ struct grep {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
-    if (x.data !is null) args ~= arg("x", x);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
+    if (x.isSet) args ~= arg("x", x);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
     if (perl != -1) args ~= arg("perl", perl != 0);
     if (value != -1) args ~= arg("value", value != 0);
@@ -468,8 +468,8 @@ struct grepl {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
-    if (x.data !is null) args ~= arg("x", x);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
+    if (x.isSet) args ~= arg("x", x);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
     if (perl != -1) args ~= arg("perl", perl != 0);
     if (fixed != -1) args ~= arg("fixed", fixed != 0);
@@ -491,8 +491,8 @@ struct grepv {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
-    if (x.data !is null) args ~= arg("x", x);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
+    if (x.isSet) args ~= arg("x", x);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
     if (perl != -1) args ~= arg("perl", perl != 0);
     if (value != -1) args ~= arg("value", value != 0);
@@ -515,9 +515,9 @@ struct gsub {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
-    if (replacement.data !is null) args ~= arg("replacement", replacement);
-    if (x.data !is null) args ~= arg("x", x);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
+    if (replacement.isSet) args ~= arg("replacement", replacement);
+    if (x.isSet) args ~= arg("x", x);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
     if (perl != -1) args ~= arg("perl", perl != 0);
     if (fixed != -1) args ~= arg("fixed", fixed != 0);
@@ -537,10 +537,10 @@ struct iconv {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (from !is null) args ~= arg("from", from);
     if (to !is null) args ~= arg("to", to);
-    if (sub.data !is null) args ~= arg("sub", sub);
+    if (sub.isSet) args ~= arg("sub", sub);
     if (mark != -1) args ~= arg("mark", mark != 0);
     if (toRaw != -1) args ~= arg("toRaw", toRaw != 0);
     return callR("base::iconv", args);
@@ -563,7 +563,7 @@ struct intToUtf8 {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (multiple != -1) args ~= arg("multiple", multiple != 0);
     if (allow_surrogate_pairs != -1) args ~= arg("allow_surrogate_pairs", allow_surrogate_pairs != 0);
     return callR("base::intToUtf8", args);
@@ -576,7 +576,7 @@ struct isCharacter {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.character", args);
   }
 }
@@ -589,7 +589,7 @@ struct makeNames {
 
   RData send() {
     NamedArg[] args;
-    if (names.data !is null) args ~= arg("names", names);
+    if (names.isSet) args ~= arg("names", names);
     if (unique != -1) args ~= arg("unique", unique != 0);
     if (allow_ != -1) args ~= arg("allow_", allow_ != 0);
     return callR("base::make.names", args);
@@ -603,7 +603,7 @@ struct makeUnique {
 
   RData send() {
     NamedArg[] args;
-    if (names.data !is null) args ~= arg("names", names);
+    if (names.isSet) args ~= arg("names", names);
     if (sep !is null) args ~= arg("sep", sep);
     return callR("base::make.unique", args);
   }
@@ -618,10 +618,10 @@ struct nchar {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (type !is null) args ~= arg("type", type);
     if (allowNA != -1) args ~= arg("allowNA", allowNA != 0);
-    if (keepNA.data !is null) args ~= arg("keepNA", keepNA);
+    if (keepNA.isSet) args ~= arg("keepNA", keepNA);
     return callR("base::nchar", args);
   }
 }
@@ -633,7 +633,7 @@ struct nzchar {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (keepNA != -1) args ~= arg("keepNA", keepNA != 0);
     return callR("base::nzchar", args);
   }
@@ -650,7 +650,7 @@ struct paste {
     NamedArg[] args;
     args ~= dots;
     if (sep !is null) args ~= arg("sep", sep);
-    if (collapse.data !is null) args ~= arg("collapse", collapse);
+    if (collapse.isSet) args ~= arg("collapse", collapse);
     if (recycle0 != -1) args ~= arg("recycle0", recycle0 != 0);
     return callR("base::paste", args);
   }
@@ -665,7 +665,7 @@ struct paste0 {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (collapse.data !is null) args ~= arg("collapse", collapse);
+    if (collapse.isSet) args ~= arg("collapse", collapse);
     if (recycle0 != -1) args ~= arg("recycle0", recycle0 != 0);
     return callR("base::paste0", args);
   }
@@ -680,9 +680,9 @@ struct pmatch {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (table.data !is null) args ~= arg("table", table);
-    if (nomatch.data !is null) args ~= arg("nomatch", nomatch);
+    if (x.isSet) args ~= arg("x", x);
+    if (table.isSet) args ~= arg("table", table);
+    if (nomatch.isSet) args ~= arg("nomatch", nomatch);
     if (duplicatesOk != -1) args ~= arg("duplicates.ok", duplicatesOk != 0);
     return callR("base::pmatch", args);
   }
@@ -706,18 +706,18 @@ struct prettyNum {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (bigMark !is null) args ~= arg("big.mark", bigMark);
     if (!isNaN(bigInterval)) args ~= arg("big.interval", bigInterval);
     if (smallMark !is null) args ~= arg("small.mark", smallMark);
     if (!isNaN(smallInterval)) args ~= arg("small.interval", smallInterval);
-    if (decimalMark.data !is null) args ~= arg("decimal.mark", decimalMark);
-    if (inputDMark.data !is null) args ~= arg("input.d.mark", inputDMark);
+    if (decimalMark.isSet) args ~= arg("decimal.mark", decimalMark);
+    if (inputDMark.isSet) args ~= arg("input.d.mark", inputDMark);
     if (preserveWidth !is null) args ~= arg("preserve.width", preserveWidth);
-    if (zeroPrint.data !is null) args ~= arg("zero.print", zeroPrint);
+    if (zeroPrint.isSet) args ~= arg("zero.print", zeroPrint);
     if (replaceZero != -1) args ~= arg("replace.zero", replaceZero != 0);
     if (drop0trailing != -1) args ~= arg("drop0trailing", drop0trailing != 0);
-    if (isCmplx.data !is null) args ~= arg("is.cmplx", isCmplx);
+    if (isCmplx.isSet) args ~= arg("is.cmplx", isCmplx);
     args ~= dots;
     return callR("base::prettyNum", args);
   }
@@ -734,8 +734,8 @@ struct regexec {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
-    if (text.data !is null) args ~= arg("text", text);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
+    if (text.isSet) args ~= arg("text", text);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
     if (perl != -1) args ~= arg("perl", perl != 0);
     if (fixed != -1) args ~= arg("fixed", fixed != 0);
@@ -755,8 +755,8 @@ struct regexpr {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
-    if (text.data !is null) args ~= arg("text", text);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
+    if (text.isSet) args ~= arg("text", text);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
     if (perl != -1) args ~= arg("perl", perl != 0);
     if (fixed != -1) args ~= arg("fixed", fixed != 0);
@@ -773,8 +773,8 @@ struct regmatches {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (m.data !is null) args ~= arg("m", m);
+    if (x.isSet) args ~= arg("x", x);
+    if (m.isSet) args ~= arg("m", m);
     if (invert != -1) args ~= arg("invert", invert != 0);
     return callR("base::regmatches", args);
   }
@@ -787,8 +787,8 @@ struct sQuote {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (q.data !is null) args ~= arg("q", q);
+    if (x.isSet) args ~= arg("x", x);
+    if (q.isSet) args ~= arg("q", q);
     return callR("base::sQuote", args);
   }
 }
@@ -800,8 +800,8 @@ struct startsWith {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (prefix.data !is null) args ~= arg("prefix", prefix);
+    if (x.isSet) args ~= arg("x", x);
+    if (prefix.isSet) args ~= arg("prefix", prefix);
     return callR("base::startsWith", args);
   }
 }
@@ -813,8 +813,8 @@ struct strrep {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (times.data !is null) args ~= arg("times", times);
+    if (x.isSet) args ~= arg("x", x);
+    if (times.isSet) args ~= arg("times", times);
     return callR("base::strrep", args);
   }
 }
@@ -829,8 +829,8 @@ struct strsplit {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (split.data !is null) args ~= arg("split", split);
+    if (x.isSet) args ~= arg("x", x);
+    if (split.isSet) args ~= arg("split", split);
     if (fixed != -1) args ~= arg("fixed", fixed != 0);
     if (perl != -1) args ~= arg("perl", perl != 0);
     if (useBytes != -1) args ~= arg("useBytes", useBytes != 0);
@@ -845,8 +845,8 @@ struct strtrim {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (width.data !is null) args ~= arg("width", width);
+    if (x.isSet) args ~= arg("x", x);
+    if (width.isSet) args ~= arg("width", width);
     return callR("base::strtrim", args);
   }
 }
@@ -863,13 +863,13 @@ struct strwrap {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (width.data !is null) args ~= arg("width", width);
+    if (x.isSet) args ~= arg("x", x);
+    if (width.isSet) args ~= arg("width", width);
     if (!isNaN(indent)) args ~= arg("indent", indent);
     if (!isNaN(exdent)) args ~= arg("exdent", exdent);
     if (prefix !is null) args ~= arg("prefix", prefix);
     if (simplify != -1) args ~= arg("simplify", simplify != 0);
-    if (initial.data !is null) args ~= arg("initial", initial);
+    if (initial.isSet) args ~= arg("initial", initial);
     return callR("base::strwrap", args);
   }
 }
@@ -886,9 +886,9 @@ struct sub {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
-    if (replacement.data !is null) args ~= arg("replacement", replacement);
-    if (x.data !is null) args ~= arg("x", x);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
+    if (replacement.isSet) args ~= arg("replacement", replacement);
+    if (x.isSet) args ~= arg("x", x);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
     if (perl != -1) args ~= arg("perl", perl != 0);
     if (fixed != -1) args ~= arg("fixed", fixed != 0);
@@ -905,9 +905,9 @@ struct substr {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (start.data !is null) args ~= arg("start", start);
-    if (stop.data !is null) args ~= arg("stop", stop);
+    if (x.isSet) args ~= arg("x", x);
+    if (start.isSet) args ~= arg("start", start);
+    if (stop.isSet) args ~= arg("stop", stop);
     return callR("base::substr", args);
   }
 }
@@ -920,9 +920,9 @@ struct substring {
 
   RData send() {
     NamedArg[] args;
-    if (text.data !is null) args ~= arg("text", text);
-    if (first.data !is null) args ~= arg("first", first);
-    if (last.data !is null) args ~= arg("last", last);
+    if (text.isSet) args ~= arg("text", text);
+    if (first.isSet) args ~= arg("first", first);
+    if (last.isSet) args ~= arg("last", last);
     return callR("base::substring", args);
   }
 }
@@ -933,7 +933,7 @@ struct tolower {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::tolower", args);
   }
 }
@@ -944,7 +944,7 @@ struct toupper {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::toupper", args);
   }
 }
@@ -957,7 +957,7 @@ struct trimws {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (which !is null) args ~= arg("which", which);
     if (whitespace !is null) args ~= arg("whitespace", whitespace);
     return callR("base::trimws", args);
@@ -970,7 +970,7 @@ struct utf8ToInt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::utf8ToInt", args);
   }
 }

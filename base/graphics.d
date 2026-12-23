@@ -23,11 +23,11 @@ struct filledContour {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (z.data !is null) args ~= arg("z", z);
-    if (levels.data !is null) args ~= arg("levels", levels);
-    if (col.data !is null) args ~= arg("col", col);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (z.isSet) args ~= arg("z", z);
+    if (levels.isSet) args ~= arg("levels", levels);
+    if (col.isSet) args ~= arg("col", col);
     return callR("graphics::.filled.contour", args);
   }
 }
@@ -45,12 +45,12 @@ struct abline {
 
   RData send() {
     NamedArg[] args;
-    if (a.data !is null) args ~= arg("a", a);
-    if (b.data !is null) args ~= arg("b", b);
-    if (h.data !is null) args ~= arg("h", h);
-    if (v.data !is null) args ~= arg("v", v);
-    if (reg.data !is null) args ~= arg("reg", reg);
-    if (coef.data !is null) args ~= arg("coef", coef);
+    if (a.isSet) args ~= arg("a", a);
+    if (b.isSet) args ~= arg("b", b);
+    if (h.isSet) args ~= arg("h", h);
+    if (v.isSet) args ~= arg("v", v);
+    if (reg.isSet) args ~= arg("reg", reg);
+    if (coef.isSet) args ~= arg("coef", coef);
     if (untf != -1) args ~= arg("untf", untf != 0);
     args ~= dots;
     return callR("graphics::abline", args);
@@ -73,16 +73,16 @@ struct arrows {
 
   RData send() {
     NamedArg[] args;
-    if (x0.data !is null) args ~= arg("x0", x0);
-    if (y0.data !is null) args ~= arg("y0", y0);
-    if (x1.data !is null) args ~= arg("x1", x1);
-    if (y1.data !is null) args ~= arg("y1", y1);
+    if (x0.isSet) args ~= arg("x0", x0);
+    if (y0.isSet) args ~= arg("y0", y0);
+    if (x1.isSet) args ~= arg("x1", x1);
+    if (y1.isSet) args ~= arg("y1", y1);
     if (!isNaN(length)) args ~= arg("length", length);
     if (!isNaN(angle)) args ~= arg("angle", angle);
     if (!isNaN(code)) args ~= arg("code", code);
-    if (col.data !is null) args ~= arg("col", col);
-    if (lty.data !is null) args ~= arg("lty", lty);
-    if (lwd.data !is null) args ~= arg("lwd", lwd);
+    if (col.isSet) args ~= arg("col", col);
+    if (lty.isSet) args ~= arg("lty", lty);
+    if (lwd.isSet) args ~= arg("lwd", lwd);
     args ~= dots;
     return callR("graphics::arrows", args);
   }
@@ -99,12 +99,12 @@ struct assocplot {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (col !is null) args ~= arg("col", col);
     if (!isNaN(space)) args ~= arg("space", space);
-    if (main.data !is null) args ~= arg("main", main);
-    if (xlab.data !is null) args ~= arg("xlab", xlab);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
+    if (main.isSet) args ~= arg("main", main);
+    if (xlab.isSet) args ~= arg("xlab", xlab);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
     return callR("graphics::assocplot", args);
   }
 }
@@ -131,22 +131,22 @@ struct axis {
 
   RData send() {
     NamedArg[] args;
-    if (side.data !is null) args ~= arg("side", side);
-    if (at.data !is null) args ~= arg("at", at);
+    if (side.isSet) args ~= arg("side", side);
+    if (at.isSet) args ~= arg("at", at);
     if (labels != -1) args ~= arg("labels", labels != 0);
     if (tick != -1) args ~= arg("tick", tick != 0);
-    if (line.data !is null) args ~= arg("line", line);
-    if (pos.data !is null) args ~= arg("pos", pos);
+    if (line.isSet) args ~= arg("line", line);
+    if (pos.isSet) args ~= arg("pos", pos);
     if (outer != -1) args ~= arg("outer", outer != 0);
-    if (font.data !is null) args ~= arg("font", font);
+    if (font.isSet) args ~= arg("font", font);
     if (lty !is null) args ~= arg("lty", lty);
     if (!isNaN(lwd)) args ~= arg("lwd", lwd);
-    if (lwdTicks.data !is null) args ~= arg("lwd.ticks", lwdTicks);
-    if (col.data !is null) args ~= arg("col", col);
-    if (colTicks.data !is null) args ~= arg("col.ticks", colTicks);
-    if (hadj.data !is null) args ~= arg("hadj", hadj);
-    if (padj.data !is null) args ~= arg("padj", padj);
-    if (gapAxis.data !is null) args ~= arg("gap.axis", gapAxis);
+    if (lwdTicks.isSet) args ~= arg("lwd.ticks", lwdTicks);
+    if (col.isSet) args ~= arg("col", col);
+    if (colTicks.isSet) args ~= arg("col.ticks", colTicks);
+    if (hadj.isSet) args ~= arg("hadj", hadj);
+    if (padj.isSet) args ~= arg("padj", padj);
+    if (gapAxis.isSet) args ~= arg("gap.axis", gapAxis);
     args ~= dots;
     return callR("graphics::axis", args);
   }
@@ -162,11 +162,11 @@ struct Axis {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (at.data !is null) args ~= arg("at", at);
+    if (x.isSet) args ~= arg("x", x);
+    if (at.isSet) args ~= arg("at", at);
     args ~= dots;
-    if (side.data !is null) args ~= arg("side", side);
-    if (labels.data !is null) args ~= arg("labels", labels);
+    if (side.isSet) args ~= arg("side", side);
+    if (labels.isSet) args ~= arg("labels", labels);
     return callR("graphics::Axis", args);
   }
 }
@@ -182,10 +182,10 @@ struct axisDate {
 
   RData send() {
     NamedArg[] args;
-    if (side.data !is null) args ~= arg("side", side);
-    if (x.data !is null) args ~= arg("x", x);
-    if (at.data !is null) args ~= arg("at", at);
-    if (format.data !is null) args ~= arg("format", format);
+    if (side.isSet) args ~= arg("side", side);
+    if (x.isSet) args ~= arg("x", x);
+    if (at.isSet) args ~= arg("at", at);
+    if (format.isSet) args ~= arg("format", format);
     if (labels != -1) args ~= arg("labels", labels != 0);
     args ~= dots;
     return callR("graphics::axis.Date", args);
@@ -203,10 +203,10 @@ struct axisPOSIXct {
 
   RData send() {
     NamedArg[] args;
-    if (side.data !is null) args ~= arg("side", side);
-    if (x.data !is null) args ~= arg("x", x);
-    if (at.data !is null) args ~= arg("at", at);
-    if (format.data !is null) args ~= arg("format", format);
+    if (side.isSet) args ~= arg("side", side);
+    if (x.isSet) args ~= arg("x", x);
+    if (at.isSet) args ~= arg("at", at);
+    if (format.isSet) args ~= arg("format", format);
     if (labels != -1) args ~= arg("labels", labels != 0);
     args ~= dots;
     return callR("graphics::axis.POSIXct", args);
@@ -223,11 +223,11 @@ struct axTicks {
 
   RData send() {
     NamedArg[] args;
-    if (side.data !is null) args ~= arg("side", side);
-    if (axp.data !is null) args ~= arg("axp", axp);
-    if (usr.data !is null) args ~= arg("usr", usr);
-    if (log.data !is null) args ~= arg("log", log);
-    if (nintLog.data !is null) args ~= arg("nintLog", nintLog);
+    if (side.isSet) args ~= arg("side", side);
+    if (axp.isSet) args ~= arg("axp", axp);
+    if (usr.isSet) args ~= arg("usr", usr);
+    if (log.isSet) args ~= arg("log", log);
+    if (nintLog.isSet) args ~= arg("nintLog", nintLog);
     return callR("graphics::axTicks", args);
   }
 }
@@ -239,7 +239,7 @@ struct barplot {
 
   RData send() {
     NamedArg[] args;
-    if (height.data !is null) args ~= arg("height", height);
+    if (height.isSet) args ~= arg("height", height);
     args ~= dots;
     return callR("graphics::barplot", args);
   }
@@ -284,39 +284,39 @@ struct barplotDefault {
 
   RData send() {
     NamedArg[] args;
-    if (height.data !is null) args ~= arg("height", height);
+    if (height.isSet) args ~= arg("height", height);
     if (!isNaN(width)) args ~= arg("width", width);
-    if (space.data !is null) args ~= arg("space", space);
-    if (namesArg.data !is null) args ~= arg("names.arg", namesArg);
-    if (legendText.data !is null) args ~= arg("legend.text", legendText);
+    if (space.isSet) args ~= arg("space", space);
+    if (namesArg.isSet) args ~= arg("names.arg", namesArg);
+    if (legendText.isSet) args ~= arg("legend.text", legendText);
     if (beside != -1) args ~= arg("beside", beside != 0);
     if (horiz != -1) args ~= arg("horiz", horiz != 0);
-    if (density.data !is null) args ~= arg("density", density);
+    if (density.isSet) args ~= arg("density", density);
     if (!isNaN(angle)) args ~= arg("angle", angle);
-    if (col.data !is null) args ~= arg("col", col);
-    if (border.data !is null) args ~= arg("border", border);
-    if (main.data !is null) args ~= arg("main", main);
-    if (sub.data !is null) args ~= arg("sub", sub);
-    if (xlab.data !is null) args ~= arg("xlab", xlab);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
-    if (xlim.data !is null) args ~= arg("xlim", xlim);
-    if (ylim.data !is null) args ~= arg("ylim", ylim);
+    if (col.isSet) args ~= arg("col", col);
+    if (border.isSet) args ~= arg("border", border);
+    if (main.isSet) args ~= arg("main", main);
+    if (sub.isSet) args ~= arg("sub", sub);
+    if (xlab.isSet) args ~= arg("xlab", xlab);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
+    if (xlim.isSet) args ~= arg("xlim", xlim);
+    if (ylim.isSet) args ~= arg("ylim", ylim);
     if (xpd != -1) args ~= arg("xpd", xpd != 0);
     if (log !is null) args ~= arg("log", log);
     if (axes != -1) args ~= arg("axes", axes != 0);
     if (axisnames != -1) args ~= arg("axisnames", axisnames != 0);
-    if (cexAxis.data !is null) args ~= arg("cex.axis", cexAxis);
-    if (cexNames.data !is null) args ~= arg("cex.names", cexNames);
+    if (cexAxis.isSet) args ~= arg("cex.axis", cexAxis);
+    if (cexNames.isSet) args ~= arg("cex.names", cexNames);
     if (inside != -1) args ~= arg("inside", inside != 0);
     if (plot != -1) args ~= arg("plot", plot != 0);
     if (!isNaN(axisLty)) args ~= arg("axis.lty", axisLty);
     if (!isNaN(offset)) args ~= arg("offset", offset);
     if (add != -1) args ~= arg("add", add != 0);
-    if (ann.data !is null) args ~= arg("ann", ann);
-    if (argsLegend.data !is null) args ~= arg("args.legend", argsLegend);
+    if (ann.isSet) args ~= arg("ann", ann);
+    if (argsLegend.isSet) args ~= arg("args.legend", argsLegend);
     if (orderH !is null) args ~= arg("orderH", orderH);
-    if (panelFirst.data !is null) args ~= arg("panel.first", panelFirst);
-    if (panelLast.data !is null) args ~= arg("panel.last", panelLast);
+    if (panelFirst.isSet) args ~= arg("panel.first", panelFirst);
+    if (panelLast.isSet) args ~= arg("panel.last", panelLast);
     args ~= dots;
     return callR("graphics::barplot.default", args);
   }
@@ -344,7 +344,7 @@ struct boxplot {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("graphics::boxplot", args);
   }
@@ -372,23 +372,23 @@ struct boxplotDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     if (!isNaN(range)) args ~= arg("range", range);
-    if (width.data !is null) args ~= arg("width", width);
+    if (width.isSet) args ~= arg("width", width);
     if (varwidth != -1) args ~= arg("varwidth", varwidth != 0);
     if (notch != -1) args ~= arg("notch", notch != 0);
     if (outline != -1) args ~= arg("outline", outline != 0);
-    if (names.data !is null) args ~= arg("names", names);
+    if (names.isSet) args ~= arg("names", names);
     if (plot != -1) args ~= arg("plot", plot != 0);
-    if (border.data !is null) args ~= arg("border", border);
+    if (border.isSet) args ~= arg("border", border);
     if (col !is null) args ~= arg("col", col);
     if (log !is null) args ~= arg("log", log);
-    if (pars.data !is null) args ~= arg("pars", pars);
-    if (ann.data !is null) args ~= arg("ann", ann);
+    if (pars.isSet) args ~= arg("pars", pars);
+    if (ann.isSet) args ~= arg("ann", ann);
     if (horizontal != -1) args ~= arg("horizontal", horizontal != 0);
     if (add != -1) args ~= arg("add", add != 0);
-    if (at.data !is null) args ~= arg("at", at);
+    if (at.isSet) args ~= arg("at", at);
     return callR("graphics::boxplot.default", args);
   }
 }
@@ -401,7 +401,7 @@ struct boxplotMatrix {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (useCols != -1) args ~= arg("use.cols", useCols != 0);
     args ~= dots;
     return callR("graphics::boxplot.matrix", args);
@@ -431,23 +431,23 @@ struct bxp {
 
   RData send() {
     NamedArg[] args;
-    if (z.data !is null) args ~= arg("z", z);
+    if (z.isSet) args ~= arg("z", z);
     if (notch != -1) args ~= arg("notch", notch != 0);
-    if (width.data !is null) args ~= arg("width", width);
+    if (width.isSet) args ~= arg("width", width);
     if (varwidth != -1) args ~= arg("varwidth", varwidth != 0);
     if (outline != -1) args ~= arg("outline", outline != 0);
     if (!isNaN(notchFrac)) args ~= arg("notch.frac", notchFrac);
     if (log !is null) args ~= arg("log", log);
-    if (border.data !is null) args ~= arg("border", border);
-    if (pars.data !is null) args ~= arg("pars", pars);
-    if (framePlot.data !is null) args ~= arg("frame.plot", framePlot);
+    if (border.isSet) args ~= arg("border", border);
+    if (pars.isSet) args ~= arg("pars", pars);
+    if (framePlot.isSet) args ~= arg("frame.plot", framePlot);
     if (horizontal != -1) args ~= arg("horizontal", horizontal != 0);
     if (ann != -1) args ~= arg("ann", ann != 0);
     if (add != -1) args ~= arg("add", add != 0);
-    if (at.data !is null) args ~= arg("at", at);
-    if (showNames.data !is null) args ~= arg("show.names", showNames);
-    if (panelFirst.data !is null) args ~= arg("panel.first", panelFirst);
-    if (panelLast.data !is null) args ~= arg("panel.last", panelLast);
+    if (at.isSet) args ~= arg("at", at);
+    if (showNames.isSet) args ~= arg("show.names", showNames);
+    if (panelFirst.isSet) args ~= arg("panel.first", panelFirst);
+    if (panelLast.isSet) args ~= arg("panel.last", panelLast);
     args ~= dots;
     return callR("graphics::bxp", args);
   }
@@ -460,7 +460,7 @@ struct cdplot {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("graphics::cdplot", args);
   }
@@ -475,10 +475,10 @@ struct clip {
 
   RData send() {
     NamedArg[] args;
-    if (x1.data !is null) args ~= arg("x1", x1);
-    if (x2.data !is null) args ~= arg("x2", x2);
-    if (y1.data !is null) args ~= arg("y1", y1);
-    if (y2.data !is null) args ~= arg("y2", y2);
+    if (x1.isSet) args ~= arg("x1", x1);
+    if (x2.isSet) args ~= arg("x2", x2);
+    if (y1.isSet) args ~= arg("y1", y1);
+    if (y2.isSet) args ~= arg("y2", y2);
     return callR("graphics::clip", args);
   }
 }
@@ -490,7 +490,7 @@ struct closeScreen {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
+    if (n.isSet) args ~= arg("n", n);
     if (allScreens != -1) args ~= arg("all.screens", allScreens != 0);
     return callR("graphics::close.screen", args);
   }
@@ -504,7 +504,7 @@ struct coIntervals {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(number)) args ~= arg("number", number);
     if (!isNaN(overlap)) args ~= arg("overlap", overlap);
     return callR("graphics::co.intervals", args);
@@ -518,7 +518,7 @@ struct contour {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("graphics::contour", args);
   }
@@ -549,24 +549,24 @@ struct contourDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (z.data !is null) args ~= arg("z", z);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (z.isSet) args ~= arg("z", z);
     if (!isNaN(nlevels)) args ~= arg("nlevels", nlevels);
-    if (levels.data !is null) args ~= arg("levels", levels);
-    if (labels.data !is null) args ~= arg("labels", labels);
-    if (xlim.data !is null) args ~= arg("xlim", xlim);
-    if (ylim.data !is null) args ~= arg("ylim", ylim);
-    if (zlim.data !is null) args ~= arg("zlim", zlim);
+    if (levels.isSet) args ~= arg("levels", levels);
+    if (labels.isSet) args ~= arg("labels", labels);
+    if (xlim.isSet) args ~= arg("xlim", xlim);
+    if (ylim.isSet) args ~= arg("ylim", ylim);
+    if (zlim.isSet) args ~= arg("zlim", zlim);
     if (!isNaN(labcex)) args ~= arg("labcex", labcex);
     if (drawlabels != -1) args ~= arg("drawlabels", drawlabels != 0);
     if (method !is null) args ~= arg("method", method);
-    if (vfont.data !is null) args ~= arg("vfont", vfont);
+    if (vfont.isSet) args ~= arg("vfont", vfont);
     if (axes != -1) args ~= arg("axes", axes != 0);
-    if (framePlot.data !is null) args ~= arg("frame.plot", framePlot);
-    if (col.data !is null) args ~= arg("col", col);
-    if (lty.data !is null) args ~= arg("lty", lty);
-    if (lwd.data !is null) args ~= arg("lwd", lwd);
+    if (framePlot.isSet) args ~= arg("frame.plot", framePlot);
+    if (col.isSet) args ~= arg("col", col);
+    if (lty.isSet) args ~= arg("lty", lty);
+    if (lwd.isSet) args ~= arg("lwd", lwd);
     if (add != -1) args ~= arg("add", add != 0);
     args ~= dots;
     return callR("graphics::contour.default", args);
@@ -597,24 +597,24 @@ struct coplot {
 
   RData send() {
     NamedArg[] args;
-    if (formula.data !is null) args ~= arg("formula", formula);
-    if (data.data !is null) args ~= arg("data", data);
-    if (givenValues.data !is null) args ~= arg("given.values", givenValues);
-    if (panel.data !is null) args ~= arg("panel", panel);
-    if (rows.data !is null) args ~= arg("rows", rows);
-    if (columns.data !is null) args ~= arg("columns", columns);
+    if (formula.isSet) args ~= arg("formula", formula);
+    if (data.isSet) args ~= arg("data", data);
+    if (givenValues.isSet) args ~= arg("given.values", givenValues);
+    if (panel.isSet) args ~= arg("panel", panel);
+    if (rows.isSet) args ~= arg("rows", rows);
+    if (columns.isSet) args ~= arg("columns", columns);
     if (showGiven != -1) args ~= arg("show.given", showGiven != 0);
-    if (col.data !is null) args ~= arg("col", col);
-    if (pch.data !is null) args ~= arg("pch", pch);
-    if (barBg.data !is null) args ~= arg("bar.bg", barBg);
-    if (xlab.data !is null) args ~= arg("xlab", xlab);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
+    if (col.isSet) args ~= arg("col", col);
+    if (pch.isSet) args ~= arg("pch", pch);
+    if (barBg.isSet) args ~= arg("bar.bg", barBg);
+    if (xlab.isSet) args ~= arg("xlab", xlab);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
     if (subscripts != -1) args ~= arg("subscripts", subscripts != 0);
-    if (axlabels.data !is null) args ~= arg("axlabels", axlabels);
+    if (axlabels.isSet) args ~= arg("axlabels", axlabels);
     if (!isNaN(number)) args ~= arg("number", number);
     if (!isNaN(overlap)) args ~= arg("overlap", overlap);
-    if (xlim.data !is null) args ~= arg("xlim", xlim);
-    if (ylim.data !is null) args ~= arg("ylim", ylim);
+    if (xlim.isSet) args ~= arg("xlim", xlim);
+    if (ylim.isSet) args ~= arg("ylim", ylim);
     args ~= dots;
     return callR("graphics::coplot", args);
   }
@@ -637,17 +637,17 @@ struct curve {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
-    if (from.data !is null) args ~= arg("from", from);
-    if (to.data !is null) args ~= arg("to", to);
+    if (expr.isSet) args ~= arg("expr", expr);
+    if (from.isSet) args ~= arg("from", from);
+    if (to.isSet) args ~= arg("to", to);
     if (!isNaN(n)) args ~= arg("n", n);
     if (add != -1) args ~= arg("add", add != 0);
     if (type !is null) args ~= arg("type", type);
     if (xname !is null) args ~= arg("xname", xname);
-    if (xlab.data !is null) args ~= arg("xlab", xlab);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
-    if (log.data !is null) args ~= arg("log", log);
-    if (xlim.data !is null) args ~= arg("xlim", xlim);
+    if (xlab.isSet) args ~= arg("xlab", xlab);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
+    if (log.isSet) args ~= arg("log", log);
+    if (xlim.isSet) args ~= arg("xlim", xlim);
     args ~= dots;
     return callR("graphics::curve", args);
   }
@@ -680,27 +680,27 @@ struct dotchart {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (labels.data !is null) args ~= arg("labels", labels);
-    if (groups.data !is null) args ~= arg("groups", groups);
-    if (gdata.data !is null) args ~= arg("gdata", gdata);
-    if (offset.data !is null) args ~= arg("offset", offset);
-    if (ann.data !is null) args ~= arg("ann", ann);
-    if (xaxt.data !is null) args ~= arg("xaxt", xaxt);
+    if (x.isSet) args ~= arg("x", x);
+    if (labels.isSet) args ~= arg("labels", labels);
+    if (groups.isSet) args ~= arg("groups", groups);
+    if (gdata.isSet) args ~= arg("gdata", gdata);
+    if (offset.isSet) args ~= arg("offset", offset);
+    if (ann.isSet) args ~= arg("ann", ann);
+    if (xaxt.isSet) args ~= arg("xaxt", xaxt);
     if (framePlot != -1) args ~= arg("frame.plot", framePlot != 0);
     if (log !is null) args ~= arg("log", log);
-    if (cex.data !is null) args ~= arg("cex", cex);
-    if (ptCex.data !is null) args ~= arg("pt.cex", ptCex);
+    if (cex.isSet) args ~= arg("cex", cex);
+    if (ptCex.isSet) args ~= arg("pt.cex", ptCex);
     if (!isNaN(pch)) args ~= arg("pch", pch);
     if (!isNaN(gpch)) args ~= arg("gpch", gpch);
-    if (bg.data !is null) args ~= arg("bg", bg);
-    if (color.data !is null) args ~= arg("color", color);
-    if (gcolor.data !is null) args ~= arg("gcolor", gcolor);
+    if (bg.isSet) args ~= arg("bg", bg);
+    if (color.isSet) args ~= arg("color", color);
+    if (gcolor.isSet) args ~= arg("gcolor", gcolor);
     if (lcolor !is null) args ~= arg("lcolor", lcolor);
-    if (xlim.data !is null) args ~= arg("xlim", xlim);
-    if (main.data !is null) args ~= arg("main", main);
-    if (xlab.data !is null) args ~= arg("xlab", xlab);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
+    if (xlim.isSet) args ~= arg("xlim", xlim);
+    if (main.isSet) args ~= arg("main", main);
+    if (xlab.isSet) args ~= arg("xlab", xlab);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
     args ~= dots;
     return callR("graphics::dotchart", args);
   }
@@ -712,7 +712,7 @@ struct eraseScreen {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
+    if (n.isSet) args ~= arg("n", n);
     return callR("graphics::erase.screen", args);
   }
 }
@@ -744,27 +744,27 @@ struct filledContour_2 {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (z.data !is null) args ~= arg("z", z);
-    if (xlim.data !is null) args ~= arg("xlim", xlim);
-    if (ylim.data !is null) args ~= arg("ylim", ylim);
-    if (zlim.data !is null) args ~= arg("zlim", zlim);
-    if (levels.data !is null) args ~= arg("levels", levels);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (z.isSet) args ~= arg("z", z);
+    if (xlim.isSet) args ~= arg("xlim", xlim);
+    if (ylim.isSet) args ~= arg("ylim", ylim);
+    if (zlim.isSet) args ~= arg("zlim", zlim);
+    if (levels.isSet) args ~= arg("levels", levels);
     if (!isNaN(nlevels)) args ~= arg("nlevels", nlevels);
-    if (colorPalette.data !is null) args ~= arg("color.palette", colorPalette);
-    if (col.data !is null) args ~= arg("col", col);
-    if (plotTitle.data !is null) args ~= arg("plot.title", plotTitle);
-    if (plotAxes.data !is null) args ~= arg("plot.axes", plotAxes);
-    if (keyTitle.data !is null) args ~= arg("key.title", keyTitle);
-    if (keyAxes.data !is null) args ~= arg("key.axes", keyAxes);
-    if (keyBorder.data !is null) args ~= arg("key.border", keyBorder);
-    if (asp.data !is null) args ~= arg("asp", asp);
+    if (colorPalette.isSet) args ~= arg("color.palette", colorPalette);
+    if (col.isSet) args ~= arg("col", col);
+    if (plotTitle.isSet) args ~= arg("plot.title", plotTitle);
+    if (plotAxes.isSet) args ~= arg("plot.axes", plotAxes);
+    if (keyTitle.isSet) args ~= arg("key.title", keyTitle);
+    if (keyAxes.isSet) args ~= arg("key.axes", keyAxes);
+    if (keyBorder.isSet) args ~= arg("key.border", keyBorder);
+    if (asp.isSet) args ~= arg("asp", asp);
     if (xaxs !is null) args ~= arg("xaxs", xaxs);
     if (yaxs !is null) args ~= arg("yaxs", yaxs);
     if (!isNaN(las)) args ~= arg("las", las);
     if (axes != -1) args ~= arg("axes", axes != 0);
-    if (framePlot.data !is null) args ~= arg("frame.plot", framePlot);
+    if (framePlot.isSet) args ~= arg("frame.plot", framePlot);
     args ~= dots;
     return callR("graphics::filled.contour", args);
   }
@@ -784,15 +784,15 @@ struct fourfoldplot {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (color !is null) args ~= arg("color", color);
     if (!isNaN(confLevel)) args ~= arg("conf.level", confLevel);
     if (std !is null) args ~= arg("std", std);
     if (!isNaN(margin)) args ~= arg("margin", margin);
     if (!isNaN(space)) args ~= arg("space", space);
-    if (main.data !is null) args ~= arg("main", main);
-    if (mfrow.data !is null) args ~= arg("mfrow", mfrow);
-    if (mfcol.data !is null) args ~= arg("mfcol", mfcol);
+    if (main.isSet) args ~= arg("main", main);
+    if (mfrow.isSet) args ~= arg("mfrow", mfrow);
+    if (mfcol.isSet) args ~= arg("mfcol", mfcol);
     return callR("graphics::fourfoldplot", args);
   }
 }
@@ -813,7 +813,7 @@ struct grconvertX {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (from !is null) args ~= arg("from", from);
     if (to !is null) args ~= arg("to", to);
     return callR("graphics::grconvertX", args);
@@ -828,7 +828,7 @@ struct grconvertY {
 
   RData send() {
     NamedArg[] args;
-    if (y.data !is null) args ~= arg("y", y);
+    if (y.isSet) args ~= arg("y", y);
     if (from !is null) args ~= arg("from", from);
     if (to !is null) args ~= arg("to", to);
     return callR("graphics::grconvertY", args);
@@ -847,13 +847,13 @@ struct grid {
 
   RData send() {
     NamedArg[] args;
-    if (nx.data !is null) args ~= arg("nx", nx);
-    if (ny.data !is null) args ~= arg("ny", ny);
+    if (nx.isSet) args ~= arg("nx", nx);
+    if (ny.isSet) args ~= arg("ny", ny);
     if (col !is null) args ~= arg("col", col);
     if (lty !is null) args ~= arg("lty", lty);
-    if (lwd.data !is null) args ~= arg("lwd", lwd);
+    if (lwd.isSet) args ~= arg("lwd", lwd);
     if (equilogs != -1) args ~= arg("equilogs", equilogs != 0);
-    if (nintLog.data !is null) args ~= arg("nintLog", nintLog);
+    if (nintLog.isSet) args ~= arg("nintLog", nintLog);
     return callR("graphics::grid", args);
   }
 }
@@ -865,7 +865,7 @@ struct hist {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("graphics::hist", args);
   }
@@ -899,28 +899,28 @@ struct histDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (breaks !is null) args ~= arg("breaks", breaks);
-    if (freq.data !is null) args ~= arg("freq", freq);
-    if (probability.data !is null) args ~= arg("probability", probability);
+    if (freq.isSet) args ~= arg("freq", freq);
+    if (probability.isSet) args ~= arg("probability", probability);
     if (includeLowest != -1) args ~= arg("include.lowest", includeLowest != 0);
     if (right != -1) args ~= arg("right", right != 0);
     if (!isNaN(fuzz)) args ~= arg("fuzz", fuzz);
-    if (density.data !is null) args ~= arg("density", density);
+    if (density.isSet) args ~= arg("density", density);
     if (!isNaN(angle)) args ~= arg("angle", angle);
     if (col !is null) args ~= arg("col", col);
-    if (border.data !is null) args ~= arg("border", border);
-    if (main.data !is null) args ~= arg("main", main);
-    if (xlim.data !is null) args ~= arg("xlim", xlim);
-    if (ylim.data !is null) args ~= arg("ylim", ylim);
-    if (xlab.data !is null) args ~= arg("xlab", xlab);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
+    if (border.isSet) args ~= arg("border", border);
+    if (main.isSet) args ~= arg("main", main);
+    if (xlim.isSet) args ~= arg("xlim", xlim);
+    if (ylim.isSet) args ~= arg("ylim", ylim);
+    if (xlab.isSet) args ~= arg("xlab", xlab);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
     if (axes != -1) args ~= arg("axes", axes != 0);
     if (plot != -1) args ~= arg("plot", plot != 0);
     if (labels != -1) args ~= arg("labels", labels != 0);
-    if (nclass.data !is null) args ~= arg("nclass", nclass);
+    if (nclass.isSet) args ~= arg("nclass", nclass);
     if (warnUnused != -1) args ~= arg("warn.unused", warnUnused != 0);
-    if (panelFirst.data !is null) args ~= arg("panel.first", panelFirst);
+    if (panelFirst.isSet) args ~= arg("panel.first", panelFirst);
     args ~= dots;
     return callR("graphics::hist.default", args);
   }
@@ -933,7 +933,7 @@ struct identify {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("graphics::identify", args);
   }
@@ -946,7 +946,7 @@ struct image {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("graphics::image", args);
   }
@@ -973,21 +973,21 @@ struct imageDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (z.data !is null) args ~= arg("z", z);
-    if (zlim.data !is null) args ~= arg("zlim", zlim);
-    if (xlim.data !is null) args ~= arg("xlim", xlim);
-    if (ylim.data !is null) args ~= arg("ylim", ylim);
-    if (col.data !is null) args ~= arg("col", col);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (z.isSet) args ~= arg("z", z);
+    if (zlim.isSet) args ~= arg("zlim", zlim);
+    if (xlim.isSet) args ~= arg("xlim", xlim);
+    if (ylim.isSet) args ~= arg("ylim", ylim);
+    if (col.isSet) args ~= arg("col", col);
     if (add != -1) args ~= arg("add", add != 0);
     if (xaxs !is null) args ~= arg("xaxs", xaxs);
     if (yaxs !is null) args ~= arg("yaxs", yaxs);
-    if (xlab.data !is null) args ~= arg("xlab", xlab);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
-    if (breaks.data !is null) args ~= arg("breaks", breaks);
+    if (xlab.isSet) args ~= arg("xlab", xlab);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
+    if (breaks.isSet) args ~= arg("breaks", breaks);
     if (oldstyle != -1) args ~= arg("oldstyle", oldstyle != 0);
-    if (useRaster.data !is null) args ~= arg("useRaster", useRaster);
+    if (useRaster.isSet) args ~= arg("useRaster", useRaster);
     args ~= dots;
     return callR("graphics::image.default", args);
   }
@@ -1002,9 +1002,9 @@ struct layout {
 
   RData send() {
     NamedArg[] args;
-    if (mat.data !is null) args ~= arg("mat", mat);
-    if (widths.data !is null) args ~= arg("widths", widths);
-    if (heights.data !is null) args ~= arg("heights", heights);
+    if (mat.isSet) args ~= arg("mat", mat);
+    if (widths.isSet) args ~= arg("widths", widths);
+    if (heights.isSet) args ~= arg("heights", heights);
     if (respect != -1) args ~= arg("respect", respect != 0);
     return callR("graphics::layout", args);
   }
@@ -1027,7 +1027,7 @@ struct lcm {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("graphics::lcm", args);
   }
 }
@@ -1078,46 +1078,46 @@ struct legend {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (legend.data !is null) args ~= arg("legend", legend);
-    if (fill.data !is null) args ~= arg("fill", fill);
-    if (col.data !is null) args ~= arg("col", col);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (legend.isSet) args ~= arg("legend", legend);
+    if (fill.isSet) args ~= arg("fill", fill);
+    if (col.isSet) args ~= arg("col", col);
     if (border !is null) args ~= arg("border", border);
-    if (lty.data !is null) args ~= arg("lty", lty);
-    if (lwd.data !is null) args ~= arg("lwd", lwd);
-    if (pch.data !is null) args ~= arg("pch", pch);
+    if (lty.isSet) args ~= arg("lty", lty);
+    if (lwd.isSet) args ~= arg("lwd", lwd);
+    if (pch.isSet) args ~= arg("pch", pch);
     if (!isNaN(angle)) args ~= arg("angle", angle);
-    if (density.data !is null) args ~= arg("density", density);
+    if (density.isSet) args ~= arg("density", density);
     if (bty !is null) args ~= arg("bty", bty);
-    if (bg.data !is null) args ~= arg("bg", bg);
-    if (boxLwd.data !is null) args ~= arg("box.lwd", boxLwd);
-    if (boxLty.data !is null) args ~= arg("box.lty", boxLty);
-    if (boxCol.data !is null) args ~= arg("box.col", boxCol);
-    if (ptBg.data !is null) args ~= arg("pt.bg", ptBg);
+    if (bg.isSet) args ~= arg("bg", bg);
+    if (boxLwd.isSet) args ~= arg("box.lwd", boxLwd);
+    if (boxLty.isSet) args ~= arg("box.lty", boxLty);
+    if (boxCol.isSet) args ~= arg("box.col", boxCol);
+    if (ptBg.isSet) args ~= arg("pt.bg", ptBg);
     if (!isNaN(cex)) args ~= arg("cex", cex);
-    if (ptCex.data !is null) args ~= arg("pt.cex", ptCex);
-    if (ptLwd.data !is null) args ~= arg("pt.lwd", ptLwd);
+    if (ptCex.isSet) args ~= arg("pt.cex", ptCex);
+    if (ptLwd.isSet) args ~= arg("pt.lwd", ptLwd);
     if (!isNaN(xjust)) args ~= arg("xjust", xjust);
     if (!isNaN(yjust)) args ~= arg("yjust", yjust);
     if (!isNaN(xIntersp)) args ~= arg("x.intersp", xIntersp);
     if (!isNaN(yIntersp)) args ~= arg("y.intersp", yIntersp);
     if (!isNaN(adj)) args ~= arg("adj", adj);
-    if (textWidth.data !is null) args ~= arg("text.width", textWidth);
-    if (textCol.data !is null) args ~= arg("text.col", textCol);
-    if (textFont.data !is null) args ~= arg("text.font", textFont);
-    if (merge.data !is null) args ~= arg("merge", merge);
+    if (textWidth.isSet) args ~= arg("text.width", textWidth);
+    if (textCol.isSet) args ~= arg("text.col", textCol);
+    if (textFont.isSet) args ~= arg("text.font", textFont);
+    if (merge.isSet) args ~= arg("merge", merge);
     if (trace != -1) args ~= arg("trace", trace != 0);
     if (plot != -1) args ~= arg("plot", plot != 0);
     if (!isNaN(ncol)) args ~= arg("ncol", ncol);
     if (horiz != -1) args ~= arg("horiz", horiz != 0);
-    if (title.data !is null) args ~= arg("title", title);
+    if (title.isSet) args ~= arg("title", title);
     if (!isNaN(inset)) args ~= arg("inset", inset);
-    if (xpd.data !is null) args ~= arg("xpd", xpd);
-    if (titleCol.data !is null) args ~= arg("title.col", titleCol);
+    if (xpd.isSet) args ~= arg("xpd", xpd);
+    if (titleCol.isSet) args ~= arg("title.col", titleCol);
     if (!isNaN(titleAdj)) args ~= arg("title.adj", titleAdj);
-    if (titleCex.data !is null) args ~= arg("title.cex", titleCex);
-    if (titleFont.data !is null) args ~= arg("title.font", titleFont);
+    if (titleCex.isSet) args ~= arg("title.cex", titleCex);
+    if (titleFont.isSet) args ~= arg("title.font", titleFont);
     if (!isNaN(segLen)) args ~= arg("seg.len", segLen);
     return callR("graphics::legend", args);
   }
@@ -1130,7 +1130,7 @@ struct lines {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("graphics::lines", args);
   }
@@ -1145,8 +1145,8 @@ struct linesDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     if (type !is null) args ~= arg("type", type);
     args ~= dots;
     return callR("graphics::lines.default", args);
@@ -1181,13 +1181,13 @@ struct matlines {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     if (type !is null) args ~= arg("type", type);
-    if (lty.data !is null) args ~= arg("lty", lty);
+    if (lty.isSet) args ~= arg("lty", lty);
     if (!isNaN(lwd)) args ~= arg("lwd", lwd);
-    if (pch.data !is null) args ~= arg("pch", pch);
-    if (col.data !is null) args ~= arg("col", col);
+    if (pch.isSet) args ~= arg("pch", pch);
+    if (col.isSet) args ~= arg("col", col);
     args ~= dots;
     return callR("graphics::matlines", args);
   }
@@ -1216,24 +1216,24 @@ struct matplot {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     if (type !is null) args ~= arg("type", type);
-    if (lty.data !is null) args ~= arg("lty", lty);
+    if (lty.isSet) args ~= arg("lty", lty);
     if (!isNaN(lwd)) args ~= arg("lwd", lwd);
-    if (lend.data !is null) args ~= arg("lend", lend);
-    if (pch.data !is null) args ~= arg("pch", pch);
-    if (col.data !is null) args ~= arg("col", col);
-    if (cex.data !is null) args ~= arg("cex", cex);
-    if (bg.data !is null) args ~= arg("bg", bg);
-    if (xlab.data !is null) args ~= arg("xlab", xlab);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
-    if (xlim.data !is null) args ~= arg("xlim", xlim);
-    if (ylim.data !is null) args ~= arg("ylim", ylim);
+    if (lend.isSet) args ~= arg("lend", lend);
+    if (pch.isSet) args ~= arg("pch", pch);
+    if (col.isSet) args ~= arg("col", col);
+    if (cex.isSet) args ~= arg("cex", cex);
+    if (bg.isSet) args ~= arg("bg", bg);
+    if (xlab.isSet) args ~= arg("xlab", xlab);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
+    if (xlim.isSet) args ~= arg("xlim", xlim);
+    if (ylim.isSet) args ~= arg("ylim", ylim);
     if (log !is null) args ~= arg("log", log);
     args ~= dots;
     if (add != -1) args ~= arg("add", add != 0);
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
     return callR("graphics::matplot", args);
   }
 }
@@ -1251,13 +1251,13 @@ struct matpoints {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     if (type !is null) args ~= arg("type", type);
-    if (lty.data !is null) args ~= arg("lty", lty);
+    if (lty.isSet) args ~= arg("lty", lty);
     if (!isNaN(lwd)) args ~= arg("lwd", lwd);
-    if (pch.data !is null) args ~= arg("pch", pch);
-    if (col.data !is null) args ~= arg("col", col);
+    if (pch.isSet) args ~= arg("pch", pch);
+    if (col.isSet) args ~= arg("col", col);
     args ~= dots;
     return callR("graphics::matpoints", args);
   }
@@ -1270,7 +1270,7 @@ struct mosaicplot {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("graphics::mosaicplot", args);
   }
@@ -1292,16 +1292,16 @@ struct mtext {
 
   RData send() {
     NamedArg[] args;
-    if (text.data !is null) args ~= arg("text", text);
+    if (text.isSet) args ~= arg("text", text);
     if (!isNaN(side)) args ~= arg("side", side);
     if (!isNaN(line)) args ~= arg("line", line);
     if (outer != -1) args ~= arg("outer", outer != 0);
-    if (at.data !is null) args ~= arg("at", at);
-    if (adj.data !is null) args ~= arg("adj", adj);
-    if (padj.data !is null) args ~= arg("padj", padj);
-    if (cex.data !is null) args ~= arg("cex", cex);
-    if (col.data !is null) args ~= arg("col", col);
-    if (font.data !is null) args ~= arg("font", font);
+    if (at.isSet) args ~= arg("at", at);
+    if (adj.isSet) args ~= arg("adj", adj);
+    if (padj.isSet) args ~= arg("padj", padj);
+    if (cex.isSet) args ~= arg("cex", cex);
+    if (col.isSet) args ~= arg("col", col);
+    if (font.isSet) args ~= arg("font", font);
     args ~= dots;
     return callR("graphics::mtext", args);
   }
@@ -1314,7 +1314,7 @@ struct pairs {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("graphics::pairs", args);
   }
@@ -1344,25 +1344,25 @@ struct pairsDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (labels.data !is null) args ~= arg("labels", labels);
-    if (panel.data !is null) args ~= arg("panel", panel);
+    if (x.isSet) args ~= arg("x", x);
+    if (labels.isSet) args ~= arg("labels", labels);
+    if (panel.isSet) args ~= arg("panel", panel);
     args ~= dots;
-    if (horInd.data !is null) args ~= arg("horInd", horInd);
-    if (verInd.data !is null) args ~= arg("verInd", verInd);
-    if (lowerPanel.data !is null) args ~= arg("lower.panel", lowerPanel);
-    if (upperPanel.data !is null) args ~= arg("upper.panel", upperPanel);
-    if (diagPanel.data !is null) args ~= arg("diag.panel", diagPanel);
-    if (textPanel.data !is null) args ~= arg("text.panel", textPanel);
-    if (labelPos.data !is null) args ~= arg("label.pos", labelPos);
+    if (horInd.isSet) args ~= arg("horInd", horInd);
+    if (verInd.isSet) args ~= arg("verInd", verInd);
+    if (lowerPanel.isSet) args ~= arg("lower.panel", lowerPanel);
+    if (upperPanel.isSet) args ~= arg("upper.panel", upperPanel);
+    if (diagPanel.isSet) args ~= arg("diag.panel", diagPanel);
+    if (textPanel.isSet) args ~= arg("text.panel", textPanel);
+    if (labelPos.isSet) args ~= arg("label.pos", labelPos);
     if (!isNaN(lineMain)) args ~= arg("line.main", lineMain);
-    if (cexLabels.data !is null) args ~= arg("cex.labels", cexLabels);
+    if (cexLabels.isSet) args ~= arg("cex.labels", cexLabels);
     if (!isNaN(fontLabels)) args ~= arg("font.labels", fontLabels);
     if (row1attop != -1) args ~= arg("row1attop", row1attop != 0);
     if (!isNaN(gap)) args ~= arg("gap", gap);
     if (log !is null) args ~= arg("log", log);
-    if (horOdd.data !is null) args ~= arg("horOdd", horOdd);
-    if (verOdd.data !is null) args ~= arg("verOdd", verOdd);
+    if (horOdd.isSet) args ~= arg("horOdd", horOdd);
+    if (verOdd.isSet) args ~= arg("verOdd", verOdd);
     return callR("graphics::pairs.default", args);
   }
 }
@@ -1382,14 +1382,14 @@ struct panelSmooth {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (col.data !is null) args ~= arg("col", col);
-    if (bg.data !is null) args ~= arg("bg", bg);
-    if (pch.data !is null) args ~= arg("pch", pch);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (col.isSet) args ~= arg("col", col);
+    if (bg.isSet) args ~= arg("bg", bg);
+    if (pch.isSet) args ~= arg("pch", pch);
     if (!isNaN(cex)) args ~= arg("cex", cex);
     if (!isNaN(colSmooth)) args ~= arg("col.smooth", colSmooth);
-    if (span.data !is null) args ~= arg("span", span);
+    if (span.isSet) args ~= arg("span", span);
     if (!isNaN(iter)) args ~= arg("iter", iter);
     args ~= dots;
     return callR("graphics::panel.smooth", args);
@@ -1416,7 +1416,7 @@ struct persp {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("graphics::persp", args);
   }
@@ -1440,18 +1440,18 @@ struct pie {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (labels.data !is null) args ~= arg("labels", labels);
+    if (x.isSet) args ~= arg("x", x);
+    if (labels.isSet) args ~= arg("labels", labels);
     if (!isNaN(edges)) args ~= arg("edges", edges);
     if (!isNaN(radius)) args ~= arg("radius", radius);
     if (clockwise != -1) args ~= arg("clockwise", clockwise != 0);
-    if (initAngle.data !is null) args ~= arg("init.angle", initAngle);
-    if (density.data !is null) args ~= arg("density", density);
+    if (initAngle.isSet) args ~= arg("init.angle", initAngle);
+    if (density.isSet) args ~= arg("density", density);
     if (!isNaN(angle)) args ~= arg("angle", angle);
-    if (col.data !is null) args ~= arg("col", col);
-    if (border.data !is null) args ~= arg("border", border);
-    if (lty.data !is null) args ~= arg("lty", lty);
-    if (main.data !is null) args ~= arg("main", main);
+    if (col.isSet) args ~= arg("col", col);
+    if (border.isSet) args ~= arg("border", border);
+    if (lty.isSet) args ~= arg("lty", lty);
+    if (main.isSet) args ~= arg("main", main);
     args ~= dots;
     return callR("graphics::pie", args);
   }
@@ -1465,8 +1465,8 @@ struct plot {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     args ~= dots;
     return callR("graphics::plot", args);
   }
@@ -1497,25 +1497,25 @@ struct plotDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     if (type !is null) args ~= arg("type", type);
-    if (xlim.data !is null) args ~= arg("xlim", xlim);
-    if (ylim.data !is null) args ~= arg("ylim", ylim);
+    if (xlim.isSet) args ~= arg("xlim", xlim);
+    if (ylim.isSet) args ~= arg("ylim", ylim);
     if (log !is null) args ~= arg("log", log);
     if (lim2 != -1) args ~= arg("lim2", lim2 != 0);
-    if (main.data !is null) args ~= arg("main", main);
-    if (sub.data !is null) args ~= arg("sub", sub);
-    if (xlab.data !is null) args ~= arg("xlab", xlab);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
-    if (ann.data !is null) args ~= arg("ann", ann);
+    if (main.isSet) args ~= arg("main", main);
+    if (sub.isSet) args ~= arg("sub", sub);
+    if (xlab.isSet) args ~= arg("xlab", xlab);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
+    if (ann.isSet) args ~= arg("ann", ann);
     if (axes != -1) args ~= arg("axes", axes != 0);
-    if (framePlot.data !is null) args ~= arg("frame.plot", framePlot);
-    if (panelFirst.data !is null) args ~= arg("panel.first", panelFirst);
-    if (panelLast.data !is null) args ~= arg("panel.last", panelLast);
-    if (asp.data !is null) args ~= arg("asp", asp);
-    if (xgapAxis.data !is null) args ~= arg("xgap.axis", xgapAxis);
-    if (ygapAxis.data !is null) args ~= arg("ygap.axis", ygapAxis);
+    if (framePlot.isSet) args ~= arg("frame.plot", framePlot);
+    if (panelFirst.isSet) args ~= arg("panel.first", panelFirst);
+    if (panelLast.isSet) args ~= arg("panel.last", panelLast);
+    if (asp.isSet) args ~= arg("asp", asp);
+    if (xgapAxis.isSet) args ~= arg("xgap.axis", xgapAxis);
+    if (ygapAxis.isSet) args ~= arg("ygap.axis", ygapAxis);
     args ~= dots;
     return callR("graphics::plot.default", args);
   }
@@ -1539,17 +1539,17 @@ struct plotDesign {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (fun.data !is null) args ~= arg("fun", fun);
-    if (data.data !is null) args ~= arg("data", data);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (fun.isSet) args ~= arg("fun", fun);
+    if (data.isSet) args ~= arg("data", data);
     args ~= dots;
-    if (ylim.data !is null) args ~= arg("ylim", ylim);
+    if (ylim.isSet) args ~= arg("ylim", ylim);
     if (xlab !is null) args ~= arg("xlab", xlab);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
-    if (main.data !is null) args ~= arg("main", main);
-    if (ask.data !is null) args ~= arg("ask", ask);
-    if (xaxt.data !is null) args ~= arg("xaxt", xaxt);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
+    if (main.isSet) args ~= arg("main", main);
+    if (ask.isSet) args ~= arg("ask", ask);
+    if (xaxt.isSet) args ~= arg("xaxt", xaxt);
     if (axes != -1) args ~= arg("axes", axes != 0);
     if (xtick != -1) args ~= arg("xtick", xtick != 0);
     return callR("graphics::plot.design", args);
@@ -1568,12 +1568,12 @@ struct plotFunction {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(y)) args ~= arg("y", y);
     if (!isNaN(to)) args ~= arg("to", to);
-    if (from.data !is null) args ~= arg("from", from);
-    if (xlim.data !is null) args ~= arg("xlim", xlim);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
+    if (from.isSet) args ~= arg("from", from);
+    if (xlim.isSet) args ~= arg("xlim", xlim);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
     args ~= dots;
     return callR("graphics::plot.function", args);
   }
@@ -1597,10 +1597,10 @@ struct plotWindow {
 
   RData send() {
     NamedArg[] args;
-    if (xlim.data !is null) args ~= arg("xlim", xlim);
-    if (ylim.data !is null) args ~= arg("ylim", ylim);
+    if (xlim.isSet) args ~= arg("xlim", xlim);
+    if (ylim.isSet) args ~= arg("ylim", ylim);
     if (log !is null) args ~= arg("log", log);
-    if (asp.data !is null) args ~= arg("asp", asp);
+    if (asp.isSet) args ~= arg("asp", asp);
     args ~= dots;
     return callR("graphics::plot.window", args);
   }
@@ -1620,14 +1620,14 @@ struct plotXy {
 
   RData send() {
     NamedArg[] args;
-    if (xy.data !is null) args ~= arg("xy", xy);
-    if (type.data !is null) args ~= arg("type", type);
-    if (pch.data !is null) args ~= arg("pch", pch);
-    if (lty.data !is null) args ~= arg("lty", lty);
-    if (col.data !is null) args ~= arg("col", col);
-    if (bg.data !is null) args ~= arg("bg", bg);
+    if (xy.isSet) args ~= arg("xy", xy);
+    if (type.isSet) args ~= arg("type", type);
+    if (pch.isSet) args ~= arg("pch", pch);
+    if (lty.isSet) args ~= arg("lty", lty);
+    if (col.isSet) args ~= arg("col", col);
+    if (bg.isSet) args ~= arg("bg", bg);
     if (!isNaN(cex)) args ~= arg("cex", cex);
-    if (lwd.data !is null) args ~= arg("lwd", lwd);
+    if (lwd.isSet) args ~= arg("lwd", lwd);
     args ~= dots;
     return callR("graphics::plot.xy", args);
   }
@@ -1640,7 +1640,7 @@ struct points {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("graphics::points", args);
   }
@@ -1655,8 +1655,8 @@ struct pointsDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     if (type !is null) args ~= arg("type", type);
     args ~= dots;
     return callR("graphics::points.default", args);
@@ -1677,13 +1677,13 @@ struct polygon {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (density.data !is null) args ~= arg("density", density);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (density.isSet) args ~= arg("density", density);
     if (!isNaN(angle)) args ~= arg("angle", angle);
-    if (border.data !is null) args ~= arg("border", border);
-    if (col.data !is null) args ~= arg("col", col);
-    if (lty.data !is null) args ~= arg("lty", lty);
+    if (border.isSet) args ~= arg("border", border);
+    if (col.isSet) args ~= arg("col", col);
+    if (lty.isSet) args ~= arg("lty", lty);
     args ~= dots;
     if (fillOddEven != -1) args ~= arg("fillOddEven", fillOddEven != 0);
     return callR("graphics::polygon", args);
@@ -1702,11 +1702,11 @@ struct polypath {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (border.data !is null) args ~= arg("border", border);
-    if (col.data !is null) args ~= arg("col", col);
-    if (lty.data !is null) args ~= arg("lty", lty);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (border.isSet) args ~= arg("border", border);
+    if (col.isSet) args ~= arg("col", col);
+    if (lty.isSet) args ~= arg("lty", lty);
     if (rule !is null) args ~= arg("rule", rule);
     args ~= dots;
     return callR("graphics::polypath", args);
@@ -1726,11 +1726,11 @@ struct rasterImage {
 
   RData send() {
     NamedArg[] args;
-    if (image.data !is null) args ~= arg("image", image);
-    if (xleft.data !is null) args ~= arg("xleft", xleft);
-    if (ybottom.data !is null) args ~= arg("ybottom", ybottom);
-    if (xright.data !is null) args ~= arg("xright", xright);
-    if (ytop.data !is null) args ~= arg("ytop", ytop);
+    if (image.isSet) args ~= arg("image", image);
+    if (xleft.isSet) args ~= arg("xleft", xleft);
+    if (ybottom.isSet) args ~= arg("ybottom", ybottom);
+    if (xright.isSet) args ~= arg("xright", xright);
+    if (ytop.isSet) args ~= arg("ytop", ytop);
     if (!isNaN(angle)) args ~= arg("angle", angle);
     if (interpolate != -1) args ~= arg("interpolate", interpolate != 0);
     args ~= dots;
@@ -1754,16 +1754,16 @@ struct rect {
 
   RData send() {
     NamedArg[] args;
-    if (xleft.data !is null) args ~= arg("xleft", xleft);
-    if (ybottom.data !is null) args ~= arg("ybottom", ybottom);
-    if (xright.data !is null) args ~= arg("xright", xright);
-    if (ytop.data !is null) args ~= arg("ytop", ytop);
-    if (density.data !is null) args ~= arg("density", density);
+    if (xleft.isSet) args ~= arg("xleft", xleft);
+    if (ybottom.isSet) args ~= arg("ybottom", ybottom);
+    if (xright.isSet) args ~= arg("xright", xright);
+    if (ytop.isSet) args ~= arg("ytop", ytop);
+    if (density.isSet) args ~= arg("density", density);
     if (!isNaN(angle)) args ~= arg("angle", angle);
-    if (col.data !is null) args ~= arg("col", col);
-    if (border.data !is null) args ~= arg("border", border);
-    if (lty.data !is null) args ~= arg("lty", lty);
-    if (lwd.data !is null) args ~= arg("lwd", lwd);
+    if (col.isSet) args ~= arg("col", col);
+    if (border.isSet) args ~= arg("border", border);
+    if (lty.isSet) args ~= arg("lty", lty);
+    if (lwd.isSet) args ~= arg("lwd", lwd);
     args ~= dots;
     return callR("graphics::rect", args);
   }
@@ -1781,12 +1781,12 @@ struct rug {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(ticksize)) args ~= arg("ticksize", ticksize);
     if (!isNaN(side)) args ~= arg("side", side);
     if (!isNaN(lwd)) args ~= arg("lwd", lwd);
-    if (col.data !is null) args ~= arg("col", col);
-    if (quiet.data !is null) args ~= arg("quiet", quiet);
+    if (col.isSet) args ~= arg("col", col);
+    if (quiet.isSet) args ~= arg("quiet", quiet);
     args ~= dots;
     return callR("graphics::rug", args);
   }
@@ -1799,7 +1799,7 @@ struct screen {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
+    if (n.isSet) args ~= arg("n", n);
     if (new_ != -1) args ~= arg("new", new_ != 0);
     return callR("graphics::screen", args);
   }
@@ -1818,13 +1818,13 @@ struct segments {
 
   RData send() {
     NamedArg[] args;
-    if (x0.data !is null) args ~= arg("x0", x0);
-    if (y0.data !is null) args ~= arg("y0", y0);
-    if (x1.data !is null) args ~= arg("x1", x1);
-    if (y1.data !is null) args ~= arg("y1", y1);
-    if (col.data !is null) args ~= arg("col", col);
-    if (lty.data !is null) args ~= arg("lty", lty);
-    if (lwd.data !is null) args ~= arg("lwd", lwd);
+    if (x0.isSet) args ~= arg("x0", x0);
+    if (y0.isSet) args ~= arg("y0", y0);
+    if (x1.isSet) args ~= arg("x1", x1);
+    if (y1.isSet) args ~= arg("y1", y1);
+    if (col.isSet) args ~= arg("col", col);
+    if (lty.isSet) args ~= arg("lty", lty);
+    if (lwd.isSet) args ~= arg("lwd", lwd);
     args ~= dots;
     return callR("graphics::segments", args);
   }
@@ -1854,24 +1854,24 @@ struct smoothScatter {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     if (!isNaN(nbin)) args ~= arg("nbin", nbin);
-    if (bandwidth.data !is null) args ~= arg("bandwidth", bandwidth);
-    if (colramp.data !is null) args ~= arg("colramp", colramp);
+    if (bandwidth.isSet) args ~= arg("bandwidth", bandwidth);
+    if (colramp.isSet) args ~= arg("colramp", colramp);
     if (!isNaN(nrpoints)) args ~= arg("nrpoints", nrpoints);
     if (retSelection != -1) args ~= arg("ret.selection", retSelection != 0);
     if (pch !is null) args ~= arg("pch", pch);
     if (!isNaN(cex)) args ~= arg("cex", cex);
     if (col !is null) args ~= arg("col", col);
-    if (transformation.data !is null) args ~= arg("transformation", transformation);
-    if (postPlotHook.data !is null) args ~= arg("postPlotHook", postPlotHook);
-    if (xlab.data !is null) args ~= arg("xlab", xlab);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
-    if (xlim.data !is null) args ~= arg("xlim", xlim);
-    if (ylim.data !is null) args ~= arg("ylim", ylim);
-    if (xaxs.data !is null) args ~= arg("xaxs", xaxs);
-    if (yaxs.data !is null) args ~= arg("yaxs", yaxs);
+    if (transformation.isSet) args ~= arg("transformation", transformation);
+    if (postPlotHook.isSet) args ~= arg("postPlotHook", postPlotHook);
+    if (xlab.isSet) args ~= arg("xlab", xlab);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
+    if (xlim.isSet) args ~= arg("xlim", xlim);
+    if (ylim.isSet) args ~= arg("ylim", ylim);
+    if (xaxs.isSet) args ~= arg("xaxs", xaxs);
+    if (yaxs.isSet) args ~= arg("yaxs", yaxs);
     args ~= dots;
     return callR("graphics::smoothScatter", args);
   }
@@ -1884,7 +1884,7 @@ struct spineplot {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("graphics::spineplot", args);
   }
@@ -1898,8 +1898,8 @@ struct splitScreen {
 
   RData send() {
     NamedArg[] args;
-    if (figs.data !is null) args ~= arg("figs", figs);
-    if (screen.data !is null) args ~= arg("screen", screen);
+    if (figs.isSet) args ~= arg("figs", figs);
+    if (screen.isSet) args ~= arg("screen", screen);
     if (erase != -1) args ~= arg("erase", erase != 0);
     return callR("graphics::split.screen", args);
   }
@@ -1943,36 +1943,36 @@ struct stars {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (full != -1) args ~= arg("full", full != 0);
     if (scale != -1) args ~= arg("scale", scale != 0);
     if (radius != -1) args ~= arg("radius", radius != 0);
-    if (labels.data !is null) args ~= arg("labels", labels);
-    if (locations.data !is null) args ~= arg("locations", locations);
-    if (nrow.data !is null) args ~= arg("nrow", nrow);
-    if (ncol.data !is null) args ~= arg("ncol", ncol);
+    if (labels.isSet) args ~= arg("labels", labels);
+    if (locations.isSet) args ~= arg("locations", locations);
+    if (nrow.isSet) args ~= arg("nrow", nrow);
+    if (ncol.isSet) args ~= arg("ncol", ncol);
     if (!isNaN(len)) args ~= arg("len", len);
-    if (keyLoc.data !is null) args ~= arg("key.loc", keyLoc);
-    if (keyLabels.data !is null) args ~= arg("key.labels", keyLabels);
+    if (keyLoc.isSet) args ~= arg("key.loc", keyLoc);
+    if (keyLabels.isSet) args ~= arg("key.labels", keyLabels);
     if (keyXpd != -1) args ~= arg("key.xpd", keyXpd != 0);
-    if (xlim.data !is null) args ~= arg("xlim", xlim);
-    if (ylim.data !is null) args ~= arg("ylim", ylim);
-    if (flipLabels.data !is null) args ~= arg("flip.labels", flipLabels);
+    if (xlim.isSet) args ~= arg("xlim", xlim);
+    if (ylim.isSet) args ~= arg("ylim", ylim);
+    if (flipLabels.isSet) args ~= arg("flip.labels", flipLabels);
     if (drawSegments != -1) args ~= arg("draw.segments", drawSegments != 0);
-    if (colSegments.data !is null) args ~= arg("col.segments", colSegments);
-    if (colStars.data !is null) args ~= arg("col.stars", colStars);
-    if (colLines.data !is null) args ~= arg("col.lines", colLines);
+    if (colSegments.isSet) args ~= arg("col.segments", colSegments);
+    if (colStars.isSet) args ~= arg("col.stars", colStars);
+    if (colLines.isSet) args ~= arg("col.lines", colLines);
     if (axes != -1) args ~= arg("axes", axes != 0);
-    if (framePlot.data !is null) args ~= arg("frame.plot", framePlot);
-    if (main.data !is null) args ~= arg("main", main);
-    if (sub.data !is null) args ~= arg("sub", sub);
+    if (framePlot.isSet) args ~= arg("frame.plot", framePlot);
+    if (main.isSet) args ~= arg("main", main);
+    if (sub.isSet) args ~= arg("sub", sub);
     if (xlab !is null) args ~= arg("xlab", xlab);
     if (ylab !is null) args ~= arg("ylab", ylab);
     if (!isNaN(cex)) args ~= arg("cex", cex);
     if (!isNaN(lwd)) args ~= arg("lwd", lwd);
-    if (lty.data !is null) args ~= arg("lty", lty);
+    if (lty.isSet) args ~= arg("lty", lty);
     if (xpd != -1) args ~= arg("xpd", xpd != 0);
-    if (mar.data !is null) args ~= arg("mar", mar);
+    if (mar.isSet) args ~= arg("mar", mar);
     if (add != -1) args ~= arg("add", add != 0);
     if (plot != -1) args ~= arg("plot", plot != 0);
     args ~= dots;
@@ -1989,7 +1989,7 @@ struct stem {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(scale)) args ~= arg("scale", scale);
     if (!isNaN(width)) args ~= arg("width", width);
     if (!isNaN(atom)) args ~= arg("atom", atom);
@@ -2008,11 +2008,11 @@ struct strheight {
 
   RData send() {
     NamedArg[] args;
-    if (s.data !is null) args ~= arg("s", s);
+    if (s.isSet) args ~= arg("s", s);
     if (units !is null) args ~= arg("units", units);
-    if (cex.data !is null) args ~= arg("cex", cex);
-    if (font.data !is null) args ~= arg("font", font);
-    if (vfont.data !is null) args ~= arg("vfont", vfont);
+    if (cex.isSet) args ~= arg("cex", cex);
+    if (font.isSet) args ~= arg("font", font);
+    if (vfont.isSet) args ~= arg("vfont", vfont);
     args ~= dots;
     return callR("graphics::strheight", args);
   }
@@ -2025,7 +2025,7 @@ struct stripchart {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("graphics::stripchart", args);
   }
@@ -2042,11 +2042,11 @@ struct strwidth {
 
   RData send() {
     NamedArg[] args;
-    if (s.data !is null) args ~= arg("s", s);
+    if (s.isSet) args ~= arg("s", s);
     if (units !is null) args ~= arg("units", units);
-    if (cex.data !is null) args ~= arg("cex", cex);
-    if (font.data !is null) args ~= arg("font", font);
-    if (vfont.data !is null) args ~= arg("vfont", vfont);
+    if (cex.isSet) args ~= arg("cex", cex);
+    if (font.isSet) args ~= arg("font", font);
+    if (vfont.isSet) args ~= arg("vfont", vfont);
     args ~= dots;
     return callR("graphics::strwidth", args);
   }
@@ -2059,7 +2059,7 @@ struct sunflowerplot {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("graphics::sunflowerplot", args);
   }
@@ -2088,23 +2088,23 @@ struct symbols {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (circles.data !is null) args ~= arg("circles", circles);
-    if (squares.data !is null) args ~= arg("squares", squares);
-    if (rectangles.data !is null) args ~= arg("rectangles", rectangles);
-    if (stars.data !is null) args ~= arg("stars", stars);
-    if (thermometers.data !is null) args ~= arg("thermometers", thermometers);
-    if (boxplots.data !is null) args ~= arg("boxplots", boxplots);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (circles.isSet) args ~= arg("circles", circles);
+    if (squares.isSet) args ~= arg("squares", squares);
+    if (rectangles.isSet) args ~= arg("rectangles", rectangles);
+    if (stars.isSet) args ~= arg("stars", stars);
+    if (thermometers.isSet) args ~= arg("thermometers", thermometers);
+    if (boxplots.isSet) args ~= arg("boxplots", boxplots);
     if (inches != -1) args ~= arg("inches", inches != 0);
     if (add != -1) args ~= arg("add", add != 0);
-    if (fg.data !is null) args ~= arg("fg", fg);
-    if (bg.data !is null) args ~= arg("bg", bg);
-    if (xlab.data !is null) args ~= arg("xlab", xlab);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
-    if (main.data !is null) args ~= arg("main", main);
-    if (xlim.data !is null) args ~= arg("xlim", xlim);
-    if (ylim.data !is null) args ~= arg("ylim", ylim);
+    if (fg.isSet) args ~= arg("fg", fg);
+    if (bg.isSet) args ~= arg("bg", bg);
+    if (xlab.isSet) args ~= arg("xlab", xlab);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
+    if (main.isSet) args ~= arg("main", main);
+    if (xlim.isSet) args ~= arg("xlim", xlim);
+    if (ylim.isSet) args ~= arg("ylim", ylim);
     args ~= dots;
     return callR("graphics::symbols", args);
   }
@@ -2117,7 +2117,7 @@ struct text {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("graphics::text", args);
   }
@@ -2139,16 +2139,16 @@ struct textDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (labels.data !is null) args ~= arg("labels", labels);
-    if (adj.data !is null) args ~= arg("adj", adj);
-    if (pos.data !is null) args ~= arg("pos", pos);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (labels.isSet) args ~= arg("labels", labels);
+    if (adj.isSet) args ~= arg("adj", adj);
+    if (pos.isSet) args ~= arg("pos", pos);
     if (!isNaN(offset)) args ~= arg("offset", offset);
-    if (vfont.data !is null) args ~= arg("vfont", vfont);
+    if (vfont.isSet) args ~= arg("vfont", vfont);
     if (!isNaN(cex)) args ~= arg("cex", cex);
-    if (col.data !is null) args ~= arg("col", col);
-    if (font.data !is null) args ~= arg("font", font);
+    if (col.isSet) args ~= arg("col", col);
+    if (font.isSet) args ~= arg("font", font);
     args ~= dots;
     return callR("graphics::text.default", args);
   }
@@ -2166,11 +2166,11 @@ struct title {
 
   RData send() {
     NamedArg[] args;
-    if (main.data !is null) args ~= arg("main", main);
-    if (sub.data !is null) args ~= arg("sub", sub);
-    if (xlab.data !is null) args ~= arg("xlab", xlab);
-    if (ylab.data !is null) args ~= arg("ylab", ylab);
-    if (line.data !is null) args ~= arg("line", line);
+    if (main.isSet) args ~= arg("main", main);
+    if (sub.isSet) args ~= arg("sub", sub);
+    if (xlab.isSet) args ~= arg("xlab", xlab);
+    if (ylab.isSet) args ~= arg("ylab", ylab);
+    if (line.isSet) args ~= arg("line", line);
     if (outer != -1) args ~= arg("outer", outer != 0);
     args ~= dots;
     return callR("graphics::title", args);
@@ -2204,14 +2204,14 @@ struct xspline {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     if (!isNaN(shape)) args ~= arg("shape", shape);
     if (open != -1) args ~= arg("open", open != 0);
     if (repEnds != -1) args ~= arg("repEnds", repEnds != 0);
     if (draw != -1) args ~= arg("draw", draw != 0);
-    if (border.data !is null) args ~= arg("border", border);
-    if (col.data !is null) args ~= arg("col", col);
+    if (border.isSet) args ~= arg("border", border);
+    if (col.isSet) args ~= arg("col", col);
     args ~= dots;
     return callR("graphics::xspline", args);
   }

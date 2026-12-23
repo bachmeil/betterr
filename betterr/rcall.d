@@ -24,10 +24,11 @@ module betterr.rcall;
  * stderr when the error is caught; the exception carries the same
  * message.
  *
- * The result is an RData bound to a fresh variable name in R (see
- * genRName), so it works with everything else in betterr: Vector(rd),
- * rd.as!double, printR(rd.x), evalR(rd.name), and it is removed from R
- * when the last reference is destroyed.
+ * The result is an RData holding the result through R's preserve
+ * list (no variable name is bound in R),
+ * so it works with everything else in betterr: Vector(rd),
+ * rd.as!double, printR(rd.x), and it is released when the last
+ * reference is destroyed.
  *
  * Argument types: RData and everything aliasing to it (Vector, Matrix,
  * List, DataFrame, IntVector, BoolVector, StringVector) is passed as
@@ -36,7 +37,8 @@ module betterr.rcall;
  * bool becomes an R logical, string becomes an R character vector of
  * length 1, RawCode (see rawCode) is evaluated in R first, and Robj is
  * passed through unchanged. Keep the RData objects you pass alive until
- * the call returns; their R variables back the objects handed to R.
+ * the call returns; their preserved objects back the arguments handed
+ * to R.
  *
  * Unqualified function names ("mean") are resolved with base::get from
  * the global environment and search path. Qualified names
@@ -63,7 +65,96 @@ RawCode rawCode(string code) {
   return RawCode(code);
 }
 
-alias RArgValue = SumType!(Robj, double, int, long, bool, string, RawCode);
+/* Marker for a MISSING argument in a call, e.g. the empty second
+ * index in x[i, ]. Pass missingArg() as an argument value:
+ *
+ *   callR("[", [arg("", m), arg("", 2), arg("", missingArg())])
+ *
+ * builds the call m[2, ]. (migration step 4, see
+ * docs/rdata-redesign.md.) */
+struct MissingArg {}
+
+MissingArg missingArg() {
+  return MissingArg();
+}
+
+/* Parses an option string of the form "name = value, name2 = value2"
+ * into named arguments for callR. This keeps the string-option API of
+ * the older baser.d mixins working without binding variable names in
+ * R (migration step 4, see docs/rdata-redesign.md). Values stay as
+ * raw R code and are evaluated by R itself (via rawCode), so any R
+ * expression works as a value: "base = exp(1)",
+ * "ties.method = 'average'", "na.last = NA". Segments without '='
+ * become unnamed (positional) arguments. Splitting respects quotes
+ * and brackets, so values may contain commas. Best effort: malformed
+ * input (unclosed quotes/brackets) drops the trailing segment rather
+ * than guessing. */
+NamedArg[] optArgs(string opt) {
+  import std.string : strip;
+  NamedArg[] result;
+  size_t start = 0;
+  int depth = 0;
+  char quote = 0;
+  bool escaped = false;
+  for (size_t i = 0; i <= opt.length; i++) {
+    char c = i < opt.length ? opt[i] : ','; // sentinel emits the last segment
+    if (escaped) { escaped = false; continue; }
+    if (quote) {
+      if (c == '\\') escaped = true;
+      else if (c == quote) quote = 0;
+      continue;
+    }
+    if (c == '\'' || c == '"') { quote = c; continue; }
+    if (c == '(' || c == '[' || c == '{') { depth++; continue; }
+    if (c == ')' || c == ']' || c == '}') { depth--; continue; }
+    if (c == ',' && depth == 0) {
+      auto segment = opt[start..i].strip;
+      start = i + 1;
+      if (segment.length == 0) continue;
+      auto eq = topLevelEq(segment);
+      if (eq == size_t.max) {
+        result ~= arg("", rawCode(segment));
+      } else {
+        auto nm = segment[0..eq].strip;
+        auto code = segment[eq+1..$].strip;
+        if (nm.length && code.length) {
+          result ~= arg(nm, rawCode(code));
+        }
+      }
+    }
+  }
+  return result;
+}
+
+/* Finds the first top-level '=' that is an assignment (not part of
+ * ==, <=, >=, !=), respecting quotes and brackets. Returns
+ * size_t.max when there is none. */
+private size_t topLevelEq(const(char)[] s) {
+  int depth = 0;
+  char quote = 0;
+  bool escaped = false;
+  for (size_t i = 0; i < s.length; i++) {
+    char c = s[i];
+    if (escaped) { escaped = false; continue; }
+    if (quote) {
+      if (c == '\\') escaped = true;
+      else if (c == quote) quote = 0;
+      continue;
+    }
+    if (c == '\'' || c == '"') { quote = c; continue; }
+    if (c == '(' || c == '[' || c == '{') { depth++; continue; }
+    if (c == ')' || c == ']' || c == '}') { depth--; continue; }
+    if (c == '=' && depth == 0) {
+      char prev = i > 0 ? s[i-1] : '\0';
+      char next = i + 1 < s.length ? s[i+1] : '\0';
+      if (next == '=' || prev == '=' || prev == '<' || prev == '>' || prev == '!') continue;
+      return i;
+    }
+  }
+  return size_t.max;
+}
+
+alias RArgValue = SumType!(Robj, double, int, long, bool, string, RawCode, MissingArg);
 
 struct NamedArg {
   string name;
@@ -89,6 +180,8 @@ private RArgValue toRArgValue(T)(T value) {
     return RArgValue(value);
   } else static if (is(T == RawCode)) {
     return RArgValue(value);
+  } else static if (is(T == MissingArg)) {
+    return RArgValue(value);
   } else static if (is(T == string)) {
     return RArgValue(value);
   } else static if (is(T == bool)) {
@@ -104,8 +197,9 @@ private RArgValue toRArgValue(T)(T value) {
   }
 }
 
-/* Wraps any argument value (scalar, string, raw code, RData, ...) as a
- * named R variable and returns it as an RData. Generated wrappers type
+/* Wraps any argument value (scalar, string, raw code, RData, ...) and
+ * returns it as an RData (preserved, no name bound). Generated wrappers
+ * type
  * their data parameters as RData, which Vector/Matrix/... convert to
  * implicitly via alias this; scalars have no implicit conversion to
  * RData, so pass them through rwrap when a parameter is RData-typed
@@ -114,8 +208,8 @@ private RArgValue toRArgValue(T)(T value) {
  *   auto draws = rnorm(n: rwrap(100), mean: 0.5); */
 RData rwrap(T)(T v) {
   Robj obj = valueSEXP(toRArgValue(v)); // protected, see valueSEXP
-  auto rd = RData(obj, genRName());     // binds obj to a fresh R name
-  Rf_unprotect(1);                      // obj is reachable via its name
+  auto rd = RData(obj);                 // preserves obj; no name is bound
+  Rf_unprotect(1);                      // obj is reachable via the preserve list
   return rd;
 }
 
@@ -139,14 +233,25 @@ RData packageData(string name, string pkg) {
   return callR("base::getExportedValue", arg("ns", pkg), arg("name", name));
 }
 
-/* Calls an R function and returns the result as an RData bound to a
- * fresh variable name. Arguments are passed by name; omit any argument
+/* Calls an R function and returns the result as an RData (preserved,
+ * no name bound). Arguments are passed by name; omit any argument
  * to let R apply its default. Throws Exception on R errors (unknown
  * package, unknown function, unused argument, errors raised inside the
  * function) instead of aborting the process the way evalR does. */
 RData callR(string fn, NamedArg[] args...) {
-  Robj closure = getClosure(fn);
+  return callClosure(getClosure(fn), args, "calling " ~ fn);
+}
 
+/* Calls an already-resolved R closure with the given arguments. Use
+ * this for closures built by rawCode/rwrap rather than resolved by
+ * name - e.g. the function factories in betterr.dfunc that capture
+ * external pointers passed as arguments (migration step 4, see
+ * docs/rdata-redesign.md). */
+RData callR(Robj fn, NamedArg[] args...) {
+  return callClosure(fn, args, "calling closure");
+}
+
+private RData callClosure(Robj closure, NamedArg[] args, string what) {
   /* Every argument value is protected from the moment it is created
    * until the call has been evaluated, so nothing can be collected
    * while the call is being built or evaluated. */
@@ -162,11 +267,11 @@ RData callR(string fn, NamedArg[] args...) {
     names ~= a.name;
   }
 
-  Robj result = evalCall(closure, values, names, "calling " ~ fn); // protected
+  Robj result = evalCall(closure, values, names, what); // protected
   nvalues++;
 
-  auto rd = RData(result, genRName()); // binds the result to a fresh name
-  Rf_unprotect(1);                     // result is reachable via its name now
+  auto rd = RData(result);  // preserves the result; no name is bound
+  Rf_unprotect(1);          // result is reachable via the preserve list now
   nvalues--;
   return rd;                           // scope(exit) releases the arguments
 }
@@ -189,6 +294,7 @@ private Robj valueSEXP(RArgValue v) {
     (long l)      => Rf_protect(Rf_ScalarReal(cast(double) l)),
     (string s)    => Rf_protect(Rf_mkString(toUTFz!(char*)(s))),
     (RawCode rc)  => evalRawCode(rc.code),
+    (MissingArg m) => Rf_protect(R_MissingArg),
     (double d)    => Rf_protect(Rf_ScalarReal(d))
   );
 }

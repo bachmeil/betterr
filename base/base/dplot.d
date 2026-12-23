@@ -27,14 +27,14 @@ struct pretty {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(n)) args ~= arg("n", n);
-    if (minN.data !is null) args ~= arg("min.n", minN);
+    if (minN.isSet) args ~= arg("min.n", minN);
     if (!isNaN(shrinkSml)) args ~= arg("shrink.sml", shrinkSml);
     if (!isNaN(highUBias)) args ~= arg("high.u.bias", highUBias);
-    if (u5Bias.data !is null) args ~= arg("u5.bias", u5Bias);
+    if (u5Bias.isSet) args ~= arg("u5.bias", u5Bias);
     if (!isNaN(epsCorrect)) args ~= arg("eps.correct", epsCorrect);
-    if (fMin.data !is null) args ~= arg("f.min", fMin);
+    if (fMin.isSet) args ~= arg("f.min", fMin);
     if (bounds != -1) args ~= arg("bounds", bounds != 0);
     return callR("base::.pretty", args);
   }
@@ -48,9 +48,9 @@ struct jitter {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(factor)) args ~= arg("factor", factor);
-    if (amount.data !is null) args ~= arg("amount", amount);
+    if (amount.isSet) args ~= arg("amount", amount);
     return callR("base::jitter", args);
   }
 }
@@ -62,7 +62,7 @@ struct pretty_2 {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::pretty", args);
   }
@@ -83,14 +83,14 @@ struct prettyDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(n)) args ~= arg("n", n);
-    if (minN.data !is null) args ~= arg("min.n", minN);
+    if (minN.isSet) args ~= arg("min.n", minN);
     if (!isNaN(shrinkSml)) args ~= arg("shrink.sml", shrinkSml);
     if (!isNaN(highUBias)) args ~= arg("high.u.bias", highUBias);
-    if (u5Bias.data !is null) args ~= arg("u5.bias", u5Bias);
+    if (u5Bias.isSet) args ~= arg("u5.bias", u5Bias);
     if (!isNaN(epsCorrect)) args ~= arg("eps.correct", epsCorrect);
-    if (fMin.data !is null) args ~= arg("f.min", fMin);
+    if (fMin.isSet) args ~= arg("f.min", fMin);
     if (bounds != -1) args ~= arg("bounds", bounds != 0);
     args ~= dots;
     return callR("base::pretty.default", args);

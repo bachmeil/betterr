@@ -2,7 +2,7 @@
  * changes. */
 module betterr.ts;
 import betterr.rdata;
-import betterr.r, betterr.list;
+import betterr.r, betterr.list, betterr.rcall;
 import betterr.matrix, betterr.vector;
 import std.conv, std.exception, std.math, std.range, std.stdio;
 import std.algorithm.comparison: max, min;
@@ -26,6 +26,18 @@ template isTS(T) {
 	}
 }
 	
+/* TS!f is the single-series type for frequency f: AnnualTS when
+ * f == 1, RegularTS!f otherwise. This alias was missing entirely, so
+ * nothing in this module could be instantiated; added during the
+ * RData migration. */
+template TS(long f) {
+  static if (f == 1) {
+    alias TS = AnnualTS;
+  } else {
+    alias TS = RegularTS!f;
+  }
+}
+
 struct RegularTS(long f) {
   RData data;
   double * ptr;
@@ -55,19 +67,30 @@ struct RegularTS(long f) {
   
   /* To access an existing ts object that's already inside R */
   this(string code) {
-    data = RData(code);
+    this(RData(code));
+  }
+
+  /* Migration step 4: constructors take the R object directly
+   * instead of interpolating a bound name into a code string. */
+  this(RData d) {
+    data = d;
     ptr = REAL(data.x);
-    _start = TimePeriod(12);
-    _end = TimePeriod(12);
-    auto tmpStart = IntVector("as.integer(start(" ~ data.name ~ "))");
-    auto tmpEnd = IntVector("as.integer(end(" ~ data.name ~ "))");
+    _start = TimePeriod(frequency);
+    _end = TimePeriod(frequency);
+    auto tmpStart = IntVector(callR("as.integer", arg("", callR("start", arg("", data)))));
+    auto tmpEnd = IntVector(callR("as.integer", arg("", callR("end", arg("", data)))));
 		_start = [tmpStart[0], tmpStart[1]];
 		_end = [tmpEnd[0], tmpEnd[1]];
   }
 
 	this(string code, long[] s) {
-		data = RData("ts(" ~ code ~ ", start=c(" ~ s[0].to!string ~ ", " 
-			~ s[1].to!string ~ "), frequency=" ~ frequency.to!string ~ ")");
+		this(RData(code), s);
+	}
+
+	this(RData d, long[] s) {
+		data = callR("ts", [arg("", d),
+			arg("start", rawCode("c(" ~ s[0].to!string ~ ", " ~ s[1].to!string ~ ")")),
+			arg("frequency", cast(double) frequency)]);
 		ptr = REAL(data.x);
 		_start = TimePeriod(frequency);
 		_end = TimePeriod(frequency);
@@ -76,10 +99,10 @@ struct RegularTS(long f) {
 	}
 
 	/* Anything with an RData member named data */
-	this(T)(T v, long[] s) 
-	if (__traits(hasMember, v, "data") && 
+	this(T)(T v, long[] s)
+	if (__traits(hasMember, v, "data") &&
 	(is(typeof(__traits(getMember, v, "data")) == RData))) {
-		this(v.name, s);
+		this(v.data, s);
 	}
 
   bool notBefore(long[] x, long[] y) {
@@ -139,8 +162,9 @@ struct RegularTS(long f) {
 		enforce(notAfter(s, e), "Start date cannot be after the end date");
 		enforce(notBefore(s, this.start), "Start date prior to start of series");
 		enforce(notAfter(e, this.end), "End date after start of series");
-		string cmd = i"window($(this.name), start=c($(s[0]), $(s[1])), end=c($(e[0]), $(e[1])))".text;
-		return RegularTS!f(cmd);
+		return RegularTS!f(callR("window", [arg("", data),
+			arg("start", rawCode("c(" ~ s[0].to!string ~ ", " ~ s[1].to!string ~ ")")),
+			arg("end", rawCode("c(" ~ e[0].to!string ~ ", " ~ e[1].to!string ~ ")"))]));
 	}
 
 	RegularTS!f until(long[] e) {
@@ -160,8 +184,7 @@ struct RegularTS(long f) {
 	}
   
   RegularTS!f lag(long k) {
-		string cmd = i"lag($(this.name), $(-k))".text;
-    return RegularTS!f(cmd);
+    return RegularTS!f(callR("lag", [arg("", data), arg("", cast(double)(-k))]));
   }
   
   RegularTS!f lead(long k) {
@@ -169,13 +192,12 @@ struct RegularTS(long f) {
   }
   
   RegularTS!f diff(long k) {
-		string cmd = i"diff($(this.name), $(k))".text;
-    return RegularTS!f(cmd);
+    return RegularTS!f(callR("diff", [arg("", data), arg("", cast(double) k)]));
   }
   
   RegularTS!f pctChange(long k) {
-		string cmd = i"(diff($(this.name), $(k))/lag($(this.name), $(-k)))".text;
-    return RegularTS!f(cmd);
+    return RegularTS!f(callR("/", [arg("", callR("diff", [arg("", data), arg("", cast(double) k)])),
+      arg("", callR("lag", [arg("", data), arg("", cast(double)(-k))]))]));
   }
   
   double[] array() {
@@ -205,32 +227,37 @@ struct AnnualTS {
   
   /* To access an existing ts object that's already inside R */
   this(string code) {
-    data = RData(code);
+    this(RData(code));
+  }
+
+  /* Migration step 4: take the R object directly (no name bound). */
+  this(RData d) {
+    data = d;
     ptr = REAL(data.x);
-    auto tmpStart = IntVector(i"as.integer(start($(data.name)))".text);
-    auto tmpEnd = IntVector(i"as.integer(end($(data.name)))".text);
+    auto tmpStart = IntVector(callR("as.integer", arg("", callR("start", arg("", data)))));
+    auto tmpEnd = IntVector(callR("as.integer", arg("", callR("end", arg("", data)))));
 		start = tmpStart[0];
 		end = tmpEnd[0];
   }
 
 	this(string code, long s) {
-		data = RData(i"ts($(code), start=$(s))".text);
+		this(RData(code), s);
+	}
+
+	this(RData d, long s) {
+		data = callR("ts", [arg("", d), arg("start", cast(double) s)]);
 		ptr = REAL(data.x);
 		start = s;
 		end = s + data.x.length-1;
 	}
-	
-	this(T)(T v, long s) 
-	if (__traits(hasMember, v, "data") && 
-	(is(typeof(__traits(getMember, v, "data")) == RData))) {
-		this(v.name, s);
-	}
 
-	/* Anything with an RData member named data */
-	this(T)(T v, long s) 
-	if (__traits(hasMember, v, "data") && 
+	/* Anything with an RData member named data. (A duplicate definition
+	 * of this constructor existed here; it made the template ambiguous
+	 * whenever instantiated and has been merged into one.) */
+	this(T)(T v, long s)
+	if (__traits(hasMember, v, "data") &&
 	(is(typeof(__traits(getMember, v, "data")) == RData))) {
-		this(v.name, s);
+		this(v.data, s);
 	}
 
 	double opIndex(long d) {
@@ -239,31 +266,32 @@ struct AnnualTS {
 
 	/* Since it's a date, the end point is included */
 	AnnualTS opSlice(long s, long e) {
-		return AnnualTS(i"window($(this.name), start=$(s), end=$(e))".text);
+		return AnnualTS(callR("window", [arg("", data), arg("start", cast(double) s), arg("end", cast(double) e)]));
 	}
 
 	AnnualTS until(long e) {
-		return AnnualTS(i"window($(this.name), end=$(e))".text);
+		return AnnualTS(callR("window", [arg("", data), arg("end", cast(double) e)]));
 	}
 
 	AnnualTS starting(long s) {
-		return AnnualTS(i"window($(this.name), start=$(s))".text);
+		return AnnualTS(callR("window", [arg("", data), arg("start", cast(double) s)]));
 	}
-  
+
   AnnualTS lag(long k) {
-    return AnnualTS(i"lag($(this.name), $(-k))".text);
+    return AnnualTS(callR("lag", [arg("", data), arg("", cast(double)(-k))]));
   }
-  
+
   AnnualTS lead(long k) {
     return lag(-k);
   }
-  
+
   AnnualTS diff(long k) {
-    return AnnualTS(i"diff($(this.name), $(k))".text);
+    return AnnualTS(callR("diff", [arg("", data), arg("", cast(double) k)]));
   }
-  
+
   AnnualTS pctChange(long k) {
-    return AnnualTS(i"diff($(this.name), $(k))/lag($(this.name), $(-k))".text);
+    return AnnualTS(callR("/", [arg("", callR("diff", [arg("", data), arg("", cast(double) k)])),
+      arg("", callR("lag", [arg("", data), arg("", cast(double)(-k))]))]));
   }
   
   double[] array() {
@@ -291,19 +319,20 @@ struct XTS {
   // seq.Date(as.Date("1990-01-01"), as.Date("2025-04-01"), "months")
 	
 	this(T)(T x) if(isTS!T) {
-		data = RData(i"xts($(x.name), as.Date($(x.name)))".text);
+		data = callR("xts::xts", [arg("", x.data), arg("", callR("as.Date", arg("", x.data)))]);
 		ptr = REAL(data.x);
 	}
-	
+
 	this(T)(T x, string s, string e, string b) {
-		data = RData(i"xts($(x.name), seq.Date(as.Date('$(s)'), as.Date('$(e)'), '$(b)'))".text);
+		data = callR("xts::xts", [arg("", x.data),
+			arg("", rawCode("seq.Date(as.Date('" ~ s ~ "'), as.Date('" ~ e ~ "'), '" ~ b ~ "')"))]);
 		ptr = REAL(data.x);
 	}
-	
+
 	this(T1, T2)(T1 x, T2 index) {
-		data = RData(i"xts($(x.name), order.by=$(index.name))".text);
+		data = callR("xts::xts", [arg("", x.data), arg("order.by", index.data)]);
 		ptr = REAL(data.x);
-	}		
+	}
 
   void print(string msg="") {
     if (msg.length > 0) {
@@ -403,16 +432,16 @@ struct MultipleTS(long freq) {
 	TS!freq[string] series;
 	alias series this;
 	
-	this(long f)(TS!f[string] values) {
+	this(TS!freq[string] values) {
 		series = values;
 	}
 	
 	MTS!f opIndex(long f=freq)(string[] varnames) {
-		string[] rnames;
+		NamedArg[] args;
 		foreach(varname; varnames) {
-			rnames ~= series[varname].data.name;
+			args ~= arg("", series[varname].data);
 		}
-		auto result = MTS!freq(`na.omit(cbind(` ~ rnames.join(",") ~ `))`);
+		auto result = MTS!freq(callR("na.omit", arg("", callR("cbind", args))));
 		result.colnames = varnames;
 		return result;
 	}
@@ -438,6 +467,17 @@ struct MultipleTS(long freq) {
 	}
 }
 
+/* cbind the given series column-wise and drop rows containing NA
+ * (migration step 4: the series objects are passed directly instead
+ * of interpolating their bound names into a code string). */
+private RData combineTS(T)(T values) {
+	NamedArg[] args;
+	foreach(value; values) {
+		args ~= arg("", value.data);
+	}
+	return callR("na.omit", arg("", callR("cbind", args)));
+}
+
 struct MTS(long freq) {
 	RData data;
   static if (freq == 1) {
@@ -453,19 +493,30 @@ struct MTS(long freq) {
   alias data this;
   
   this(string code) {
-    data = RData(code);
+    this(RData(code));
+  }
+
+  this(RData d) {
+    init(d);
+  }
+
+  /* Shared initialization, from the R object directly (migration
+   * step 4: no name is bound). The casts fix a pre-existing compile
+   * error: IntVector elements are int, but start/end are long[]. */
+  private void init(RData d) {
+    data = d;
     ptr = REAL(data.x);
-    frequency = INTEGER(evalR("as.integer(frequency(" ~ data.name ~ "))"))[0];
-    auto s = IntVector("as.integer(start(" ~ data.name ~ "))");
-    auto e = IntVector("as.integer(end(" ~ data.name ~ "))");
+    frequency = callR("frequency", arg("", data)).as!int;
+    auto s = IntVector(callR("as.integer", arg("", callR("start", arg("", data)))));
+    auto e = IntVector(callR("as.integer", arg("", callR("end", arg("", data)))));
     static if (freq == 1) {
       start = s[0];
       end = e[0];
     } else {
-      start = [s[0], s[1]];
-      end = [e[0], e[1]];
+      start = [cast(long) s[0], cast(long) s[1]];
+      end = [cast(long) e[0], cast(long) e[1]];
     }
-  }  
+  }
   
   static if (freq == 1) {
     this(long ncol, long s, long e) {
@@ -477,31 +528,26 @@ struct MTS(long freq) {
     }
   }
 	
-	this(long f)(TS!f[string] values) {
-		auto tmp = MultipleTS!f(values);
-		string[] varnames = values.keys;
-		string[] rnames;
-		foreach(varname; varnames) {
-			rnames ~= values[varname].data.name;
-		}
-		this(`na.omit(cbind(` ~ rnames.join(",") ~ `))`);
-		this.colnames(varnames);
+	/* The constructors use the struct's own frequency parameter:
+	 * a template parameter could not be inferred through the TS
+	 * alias (pre-existing breakage, fixed during the migration). */
+	this(TS!freq[string] values) {
+		init(combineTS(values));
+		this.colnames(values.keys);
 	}
-	
+
 	/* Sometimes you don't care about the names. For instance when doing a
 	 * regression with control variables. */
-	this(long f)(TS!f[] values) {
+	this(TS!freq[] values) {
 		string[] varnames;
-		string[] rnames;
 		foreach(ii, value; values) {
-			rnames ~= value.data.name;
 			varnames ~= "V" ~ to!string(ii+1);
 		}
-		this(`na.omit(cbind(` ~ rnames.join(",") ~ `))`);
+		init(combineTS(values));
 		this.colnames(varnames);
 	}
-  
-  this(long f)(TS!f[] values...) {
+
+  this(TS!freq[] values...) {
     this(values);
   }
   
@@ -530,11 +576,11 @@ struct MTS(long freq) {
   }
   
   TS!f opIndex(long f=freq)(string varname) {
-		return TS!freq(data.name ~ `[,"` ~ varname ~ `"]`);
+		return TS!freq(callR("[", [arg("", data), arg("", missingArg()), arg("", varname)]));
 	}
-  
+
   auto opIndex(long ind) {
-		return TS!freq(data.name ~ `[,` ~ to!string(ind+1) ~ `]`);
+		return TS!freq(callR("[", [arg("", data), arg("", missingArg()), arg("", cast(double)(ind+1))]));
 	}
 	
 	// opIndex(string[] varnames)
@@ -553,7 +599,7 @@ struct MTS(long freq) {
 	}
 	
 	Matrix mat() {
-		return Matrix("as.matrix(" ~ data.name ~ ")");
+		return Matrix(callR("as.matrix", arg("", data)));
 	}
 
 	void colnames(string[] newnames) {
@@ -562,13 +608,19 @@ struct MTS(long freq) {
 			names ~= n;
 			quotedNames ~= `"` ~ n ~ `"`;
 		}
-		evalR(`colnames(` ~ data.name ~ `) <- c(` ~ quotedNames.join(", ") ~ `)`);
-		// Changing the names can change the pointer
-		data.update();
+		auto result = callR("colnames<-", [arg("", data), arg("value", rawCode("c(" ~ quotedNames.join(", ") ~ ")"))]);
+		data.reset(result.x);
+		// Changing the names can change the pointer; refresh it (the old
+		// code left ptr stale here - latent bug fixed in the migration).
+		ptr = REAL(data.x);
 	}
 	
 	int rows() {
-		return to!int(asLong(end, freq) - asLong(start, freq) + 1);
+		static if (freq == 1) {
+			return to!int(end - start + 1);
+		} else {
+			return to!int(asLong(end, freq) - asLong(start, freq) + 1);
+		}
 	}
 	
 	int cols() {
@@ -947,20 +999,21 @@ struct TSFit(long freq) {
 	}
   
   Vector coef() {
-		printR(evalR(fit.name ~ "[['coefficients']]"));
-		return Vector(fit.name ~ "[['coefficients']]");
+		auto result = callR("[[", [arg("", fit), arg("", "coefficients")]);
+		printR(result.x);
+		return Vector(result);
 	}
 	
 	Matrix coefTable() {
-		return Matrix(summary.name ~ "[['coefficients']]");
+		return Matrix(callR("[[", [arg("", summary), arg("", "coefficients")]));
 	}
 	
 	TS!freq residuals() {
-		return TS!freq("residuals(" ~ fit.name ~ ")", start);
+		return TS!freq(callR("residuals", arg("", fit)), start);
 	}
-	
+
 	TS!freq fittedValues() {
-		return TS!freq("fitted(" ~ fit.name ~ ")", start);
+		return TS!freq(callR("fitted", arg("", fit)), start);
 	}
 	
 	int dfResidual() {
@@ -968,7 +1021,7 @@ struct TSFit(long freq) {
 	}
 	
 	List model() {
-		return List(fit.name ~ "['model']");
+		return List(callR("[", [arg("", fit), arg("", "model")]));
 	}
 	
 	double sigma() {
@@ -988,58 +1041,82 @@ struct TSFit(long freq) {
 	}
 	
 	List unscaledCov() {
-		return List(summary.name ~ "['cov.unscaled']");
+		return List(callR("[", [arg("", summary), arg("", "cov.unscaled")]));
 	}
   
   Matrix nwCov() {
-    return Matrix("sandwich::NeweyWest(" ~ fit.name ~ ")");
+    return Matrix(callR("sandwich::NeweyWest", arg("", fit)));
   }
   
   Vector nwStdErrors() {
-    return Vector("sqrt(diag(sandwich::NeweyWest(" ~ fit.name ~ ")))");
+    return Vector(callR("sqrt", arg("", callR("diag", arg("", callR("sandwich::NeweyWest", arg("", fit)))))));
   }
   
   Matrix nwCoefficients() {
-    evalRQ([
-      `tmp <- ` ~ summary.name ~ `[["coefficients"]]`,
-      `tmp[,2] <- sqrt(diag(sandwich::NeweyWest(` ~ fit.name ~ `)))`,
-      `tmp[,3] <- tmp[,1]/tmp[,2]`,
-      `tmp2 <- tmp[,-4]`]);
-    return Matrix("tmp2");
+    auto tmp = callR("[[", [arg("", summary), arg("", "coefficients")]);
+    auto nw = callR("sqrt", arg("", callR("diag", arg("", callR("sandwich::NeweyWest", arg("", fit))))));
+    tmp = callR("[<-", [arg("", tmp), arg("", missingArg()), arg("", cast(int) 2), arg("value", nw)]);
+    auto col1 = callR("[", [arg("", tmp), arg("", missingArg()), arg("", cast(int) 1)]);
+    auto col2 = callR("[", [arg("", tmp), arg("", missingArg()), arg("", cast(int) 2)]);
+    tmp = callR("[<-", [arg("", tmp), arg("", missingArg()), arg("", cast(int) 3),
+      arg("value", callR("/", [arg("", col1), arg("", col2)]))]);
+    auto tmp2 = callR("[", [arg("", tmp), arg("", missingArg()), arg("", cast(int)(-4))]);
+    return Matrix(tmp2);
   }
   
   Matrix whiteCov() {
-    return Matrix("sandwich::vcovHC(" ~ fit.name ~ ")");
+    return Matrix(callR("sandwich::vcovHC", arg("", fit)));
   }
   
   Matrix whiteCoefficients() {
-    evalRQ([
-      `tmp <- ` ~ summary.name ~ `[["coefficients"]]`,
-      `tmp[,2] <- sqrt(diag(sandwich::vcovHC(` ~ fit.name ~ `)))`,
-      `tmp[,3] <- tmp[,1]/tmp[,2]`,
-      `tmp2 <- tmp[,-4]`]);
-    return Matrix("tmp2");
+    auto tmp = callR("[[", [arg("", summary), arg("", "coefficients")]);
+    auto nw = callR("sqrt", arg("", callR("diag", arg("", callR("sandwich::vcovHC", arg("", fit))))));
+    tmp = callR("[<-", [arg("", tmp), arg("", missingArg()), arg("", cast(int) 2), arg("value", nw)]);
+    auto col1 = callR("[", [arg("", tmp), arg("", missingArg()), arg("", cast(int) 1)]);
+    auto col2 = callR("[", [arg("", tmp), arg("", missingArg()), arg("", cast(int) 2)]);
+    tmp = callR("[<-", [arg("", tmp), arg("", missingArg()), arg("", cast(int) 3),
+      arg("value", callR("/", [arg("", col1), arg("", col2)]))]);
+    auto tmp2 = callR("[", [arg("", tmp), arg("", missingArg()), arg("", cast(int)(-4))]);
+    return Matrix(tmp2);
   }
 }
 
 TSFit!f lm(long f)(MTS!f regdata) {
   TSFit!f result;
-  evalRQ("lhs <- " ~ regdata.name ~ "[,1];rhs <- " ~ regdata.name ~ "[,-1];");
-	string cmd = "lm(lhs~rhs)";
-	result.fit = List(cmd);
-	result.summary = List(`summary(` ~ result.fit.name ~ `)`);
+  auto lhs = callR("[", [arg("", regdata.data), arg("", missingArg()), arg("", cast(int) 1)]);
+  auto rhs = callR("[", [arg("", regdata.data), arg("", missingArg()), arg("", cast(int)(-1))]);
+  /* The formula needs symbols that resolve to the data. A closure
+   * captures them in its execution environment, so no global variable
+   * names are bound (migration step 4). The fit keeps working after
+   * the closure returns because the formula holds the environment. */
+  auto lmFn = rwrap(rawCode("function(lhs, rhs) lm(lhs ~ rhs)"));
+  result.fit = List(callR(lmFn.x, [arg("lhs", lhs), arg("rhs", rhs)]));
+  result.summary = List(callR("summary", arg("", result.fit)));
   result.start = regdata.start;
   result.end = regdata.end;
   return result;
 }
 
-TSFit!f lm(long f)(TS!f y, TS!f x) {
+/* Signatures use RegularTS!f/AnnualTS directly rather than the TS
+ * alias: a template parameter cannot be inferred through an alias
+ * template, so lm(ts, ts2) without an explicit !f never compiled
+ * (pre-existing breakage, fixed during the migration). TS!f is the
+ * same type, so the API is unchanged. */
+TSFit!f lm(long f)(RegularTS!f y, RegularTS!f x) {
   return lm(MTS!f(y, x));
 }
 
+TSFit!1 lm(AnnualTS y, AnnualTS x) {
+  return lm!1(MTS!1(y, x));
+}
+
 // lhs variable goes first
-TSFit!f lm(long f)(TS!f variables...) {
+TSFit!f lm(long f)(RegularTS!f[] variables...) {
   return lm(MTS!f(variables));
+}
+
+TSFit!1 lm(AnnualTS[] variables...) {
+  return lm!1(MTS!1(variables));
 }
 
 struct TSFitOptions {
@@ -1067,9 +1144,12 @@ struct TSFitOptions {
 	}
 	
 	void weights(Vector w) {
-		assert(w !is null, "Cannot pass null Vector to TSFitOptions");
 		assert(w.length > 0, "Cannot pass zero-length Vector to TSFitOptions");
-		_weights = &w;
+		/* Heap-allocate the copy: taking the address of the by-value
+		 * parameter left _weights dangling after return (pre-existing
+		 * bug). Vector is a struct, so the old 'w !is null' assert could
+		 * never compile and was dropped. Fixed during the migration. */
+		_weights = new Vector(w);
 	}
 	
 	Vector weights() {
@@ -1085,17 +1165,17 @@ TSFit!f lm(long f)(MTS!f regdata, TSFitOptions options) {
 	  formula =  "lhs ~ rhs";
 	} else {
 		formula = "lhs ~ rhs - 1";
-	}	
-	string[] opt;
+	}
 	BoolVector subset;
-	
+	bool hasSubset = false;
+
 	long offset0 = 0;
 	long offset1 = 0;
 	static if (f == 1) {
 		long estimationStart = max(options.start1, regdata.start);
 		long estimationEnd = min(options.end1, regdata.end);
 		offset0 = estimationStart - regdata.start;
-		offset1 = regdata.end - estimation.end;
+		offset1 = regdata.end - estimationEnd;
 	} else {
 		long[] estimationStart;
 		long[] estimationEnd;
@@ -1122,22 +1202,37 @@ TSFit!f lm(long f)(MTS!f regdata, TSFitOptions options) {
 		foreach(ii; offset0..regdata.rows-offset1) {
 			subset[ii] = 1;
 		}
-		opt ~= "subset = " ~ subset.name;
+		hasSubset = true;
 	}
-	
+
+	auto lhs = callR("[", [arg("", regdata.data), arg("", missingArg()), arg("", cast(int) 1)]);
+	auto rhs = callR("[", [arg("", regdata.data), arg("", missingArg()), arg("", cast(int)(-1))]);
+
+	/* Build the fitting closure. The formula's symbols resolve in the
+	 * closure's execution environment, so no global variable names are
+	 * bound (migration step 4). subset/weights become closure
+	 * parameters only when set, matching the old optional-argument
+	 * behavior. */
+	string params = "lhs, rhs";
+	string extras;
+	NamedArg[] args;
+	args ~= arg("lhs", lhs);
+	args ~= arg("rhs", rhs);
+	if (hasSubset) {
+		params ~= ", subset";
+		extras ~= ", subset=subset";
+		args ~= arg("subset", subset);
+	}
 	if (options._weights !is null) {
-		opt ~= "weights = " ~ options.weights.name;
+		params ~= ", weights";
+		extras ~= ", weights=weights";
+		args ~= arg("weights", options.weights);
 	}
-	
+	auto lmFn = rwrap(rawCode("function(" ~ params ~ ") lm(" ~ formula ~ extras ~ ")"));
+
   TSFit!f result;
-	string cmd = "lm(" ~ formula;
-	if (opt.length > 0) {
-		cmd ~= ", " ~ opt.join(", ");
-	}
-	cmd ~= ")";
-	evalRQ("lhs<- " ~ regdata.name ~ "[,1];rhs<- " ~ regdata.name ~ "[,-1];");
-	result.fit = List(cmd);
-	result.summary = List(`summary(` ~ result.fit.name ~ `)`);
+	result.fit = List(callR(lmFn.x, args));
+	result.summary = List(callR("summary", arg("", result.fit)));
   result.start = estimationStart;
   result.end = estimationEnd;
   return result;
@@ -1151,17 +1246,22 @@ private long asLong(long[] d, long f) {
 	}
 }
 
-TSFit!f lm(long f)(TS!f y, TS!f x, TSFitOptions options) {
+TSFit!f lm(long f)(RegularTS!f y, RegularTS!f x, TSFitOptions options) {
 	return lm!f(MTS!f(y, x), options);
 }
 
+TSFit!1 lm(AnnualTS y, AnnualTS x, TSFitOptions options) {
+	return lm!1(MTS!1(y, x), options);
+}
+
+/* Pre-existing broken overload: MTS!f(y, x) cannot be constructed
+ * when x is already an MTS!f (no such constructor exists), so this
+ * can never instantiate. Kept for API compatibility; combining a
+ * single series with an MTS needs a cbind-based implementation. */
 TSFit!f lm(long f)(TS!f y, MTS!f x, TSFitOptions options) {
 	return lm!f(MTS!f(y, x), options);
 }
 
-TSFit!f lm(long f)(TS!f y, MTS!f x, TSFitOptions options) {
-	return lm!f(MTS!f(y, x), options);
-}
 
 
 	

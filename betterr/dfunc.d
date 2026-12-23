@@ -82,12 +82,14 @@ RData dFunction(alias f)() {
   registerRoutines();
   extern(C) void function() fp = cast(void function()) &f;
   Robj ptr = R_MakeExternalPtrFn(fp, RNil, RNil);
-  auto ptrRD = RData(ptr, genRName());  // temporary binding, self-protecting
-  // The closure captures the pointer by value (p <- name inside
-  // local()), so it remains valid after the temporary binding is
-  // removed when ptrRD is destroyed at scope exit.
-  return rwrap(rawCode("local({ p <- " ~ ptrRD.name ~
-    "; function(par) .Call('callfunction', p, par) })"));
+  auto ptrRD = RData(ptr);  // preserved; no name bound
+  // The factory takes the external pointer as an argument and returns
+  // a closure capturing it, so the pointer remains reachable via the
+  // closure's environment after ptrRD is destroyed at scope exit
+  // (migration step 4 - no variable names are bound in R).
+  auto factory = rwrap(rawCode(
+    "function(p) { force(p); function(par) .Call('callfunction', p, par) }"));
+  return callR(factory.x, [arg("", ptrRD)]);
 }
 
 /* Variant for D functions that need context:
@@ -102,9 +104,10 @@ RData dFunction(alias f, T)(T* ctx) {
   registerRoutines();
   extern(C) void function() fp = cast(void function()) &f;
   Robj fnptr = R_MakeExternalPtrFn(fp, RNil, RNil);
-  auto fnRD = RData(fnptr, genRName());
+  auto fnRD = RData(fnptr);
   Robj dataptr = R_MakeExternalPtr(cast(void*) ctx, RNil, RNil);
-  auto dataRD = RData(dataptr, genRName());
-  return rwrap(rawCode("local({ f <- " ~ fnRD.name ~ "; d <- " ~ dataRD.name ~
-    "; function(par) .Call('callfunction2', f, par, d) })"));
+  auto dataRD = RData(dataptr);
+  auto factory = rwrap(rawCode(
+    "function(f, d) { force(f); force(d); function(par) .Call('callfunction2', f, par, d) }"));
+  return callR(factory.x, [arg("", fnRD), arg("", dataRD)]);
 }

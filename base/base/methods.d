@@ -19,7 +19,7 @@ struct class2 {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::.class2", args);
   }
 }
@@ -35,12 +35,12 @@ struct chooseOpsMethod {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (mx.data !is null) args ~= arg("mx", mx);
-    if (my.data !is null) args ~= arg("my", my);
-    if (cl.data !is null) args ~= arg("cl", cl);
-    if (reverse.data !is null) args ~= arg("reverse", reverse);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (mx.isSet) args ~= arg("mx", mx);
+    if (my.isSet) args ~= arg("my", my);
+    if (cl.isSet) args ~= arg("cl", cl);
+    if (reverse.isSet) args ~= arg("reverse", reverse);
     return callR("base::chooseOpsMethod", args);
   }
 }
@@ -56,12 +56,12 @@ struct chooseOpsMethodDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (mx.data !is null) args ~= arg("mx", mx);
-    if (my.data !is null) args ~= arg("my", my);
-    if (cl.data !is null) args ~= arg("cl", cl);
-    if (reverse.data !is null) args ~= arg("reverse", reverse);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (mx.isSet) args ~= arg("mx", mx);
+    if (my.isSet) args ~= arg("my", my);
+    if (cl.isSet) args ~= arg("cl", cl);
+    if (reverse.isSet) args ~= arg("reverse", reverse);
     return callR("base::chooseOpsMethod.default", args);
   }
 }
@@ -72,7 +72,7 @@ struct class_ {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::class", args);
   }
 }
@@ -86,8 +86,8 @@ struct formatSummaryDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (x.isSet) args ~= arg("x", x);
+    if (digits.isSet) args ~= arg("digits", digits);
     if (!isNaN(zdigits)) args ~= arg("zdigits", zdigits);
     args ~= dots;
     return callR("base::format.summaryDefault", args);
@@ -102,8 +102,8 @@ struct inherits {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (what.data !is null) args ~= arg("what", what);
+    if (x.isSet) args ~= arg("x", x);
+    if (what.isSet) args ~= arg("what", what);
     if (which != -1) args ~= arg("which", which != 0);
     return callR("base::inherits", args);
   }
@@ -115,7 +115,7 @@ struct isObject {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.object", args);
   }
 }
@@ -127,8 +127,8 @@ struct isa {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (what.data !is null) args ~= arg("what", what);
+    if (x.isSet) args ~= arg("x", x);
+    if (what.isSet) args ~= arg("what", what);
     return callR("base::isa", args);
   }
 }
@@ -140,7 +140,7 @@ struct MathDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::Math.data.frame", args);
   }
@@ -152,7 +152,7 @@ struct nameOfClass {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::nameOfClass", args);
   }
 }
@@ -163,7 +163,7 @@ struct nameOfClassDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::nameOfClass.default", args);
   }
 }
@@ -176,8 +176,8 @@ struct NextMethod {
 
   RData send() {
     NamedArg[] args;
-    if (generic.data !is null) args ~= arg("generic", generic);
-    if (object.data !is null) args ~= arg("object", object);
+    if (generic.isSet) args ~= arg("generic", generic);
+    if (object.isSet) args ~= arg("object", object);
     args ~= dots;
     return callR("base::NextMethod", args);
   }
@@ -189,7 +189,7 @@ struct oldClass {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::oldClass", args);
   }
 }
@@ -201,8 +201,8 @@ struct OpsDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (e1.data !is null) args ~= arg("e1", e1);
-    if (e2.data !is null) args ~= arg("e2", e2);
+    if (e1.isSet) args ~= arg("e1", e1);
+    if (e2.isSet) args ~= arg("e2", e2);
     return callR("base::Ops.data.frame", args);
   }
 }
@@ -216,8 +216,8 @@ struct printSummaryDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (x.isSet) args ~= arg("x", x);
+    if (digits.isSet) args ~= arg("digits", digits);
     if (!isNaN(zdigits)) args ~= arg("zdigits", zdigits);
     args ~= dots;
     return callR("base::print.summaryDefault", args);
@@ -233,9 +233,9 @@ struct summaryDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     if (!isNaN(maxsum)) args ~= arg("maxsum", maxsum);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (digits.isSet) args ~= arg("digits", digits);
     args ~= dots;
     return callR("base::summary.data.frame", args);
   }
@@ -249,7 +249,7 @@ struct SummaryDataFrame {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (naRm.data !is null) args ~= arg("na.rm", naRm);
+    if (naRm.isSet) args ~= arg("na.rm", naRm);
     return callR("base::Summary.data.frame", args);
   }
 }
@@ -265,9 +265,9 @@ struct summaryDefault {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     args ~= dots;
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (digits.isSet) args ~= arg("digits", digits);
     if (!isNaN(quantileType)) args ~= arg("quantile.type", quantileType);
     if (characterMethod !is null) args ~= arg("character.method", characterMethod);
     if (polar != -1) args ~= arg("polar", polar != 0);
@@ -283,7 +283,7 @@ struct summaryFactor {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     if (!isNaN(maxsum)) args ~= arg("maxsum", maxsum);
     args ~= dots;
     return callR("base::summary.factor", args);
@@ -297,7 +297,7 @@ struct summaryMatrix {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     args ~= dots;
     return callR("base::summary.matrix", args);
   }
@@ -309,7 +309,7 @@ struct unclass {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::unclass", args);
   }
 }
@@ -321,8 +321,8 @@ struct UseMethod {
 
   RData send() {
     NamedArg[] args;
-    if (generic.data !is null) args ~= arg("generic", generic);
-    if (object.data !is null) args ~= arg("object", object);
+    if (generic.isSet) args ~= arg("generic", generic);
+    if (object.isSet) args ~= arg("object", object);
     return callR("base::UseMethod", args);
   }
 }

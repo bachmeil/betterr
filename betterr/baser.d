@@ -1,36 +1,42 @@
 module betterr.baser;
 
 import betterr.list, betterr.rdata, betterr.vector;
-import betterr.r;
+import betterr.r, betterr.rcall;
 import std.array, std.conv, std.string;
 
 /* Note: This file is harder to read because of the use of mixins.
  * This was the best way to handle it - better than duplicating functions
- * and better than templates. */
+ * and better than templates.
+ *
+ * The mixin generators below emit calls through callR (betterr.rcall),
+ * which passes arguments as direct R objects built with the C API -
+ * no variable names are bound in R and no R code is parsed
+ * (migration step 4, see docs/rdata-redesign.md). Option strings
+ * ("digits = 2", "na.rm = TRUE, ...") are parsed by optArgs into
+ * named arguments whose values are evaluated by R itself. */
 
 /* Function takes one argument, but requires different treatment
  * for Vector, double, int, and long arguments. Returns the same
  * type as the argument. */
 string function0(string name, string rname) {
   return `double NAME(double x) {
-  return evalR("RNAME(" ~ x.to!string ~ ")").scalar;
+  return callR("RNAME", arg("", x)).as!double;
 }
 
 int NAME(int x) {
-  return evalR("RNAME(" ~ x.to!string ~ "L)").scalar!int;
+  return callR("RNAME", arg("", x)).as!int;
 }
 
 long NAME(long x) {
-  return evalR("RNAME(" ~ x.to!string ~ "L)").scalar!long;
+  return callR("RNAME", arg("", x)).as!long;
 }
 
 Vector NAME(Vector v) {
-  return Vector("RNAME(" ~ v.name ~ ")");
+  return Vector(callR("RNAME", arg("", v)));
 }
 
 Vector NAME(double[] arr) {
-  auto v = Vector(arr);
-  return Vector("RNAME(" ~ v.name ~ ")");
+  return NAME(Vector(arr));
 }
 `.replace("RNAME", rname).replace("NAME", name);
 }
@@ -42,9 +48,9 @@ string function0(string name) {
 string function1(string name, string rname) {
   return `double ` ~ name ~ `(RData obj, bool removeNA=false) {
   if (removeNA) {
-    return evalR("` ~ rname ~ `(" ~ obj.name ~ ", na.rm=TRUE)").scalar;
+    return callR("` ~ rname ~ `", [arg("", obj), arg("na.rm", true)]).as!double;
   } else {
-    return evalR("` ~ rname ~ `(" ~ obj.name ~ ")").scalar;
+    return callR("` ~ rname ~ `", arg("", obj)).as!double;
   }
 }
 `;
@@ -60,20 +66,19 @@ string function1(string name) {
 string function2(string name, string rname) {
   return `
 double NAME(double x) {
-  return evalR("RNAME(" ~ x.to!string ~ ")").scalar!double;
+  return callR("RNAME", arg("", x)).as!double;
 }
 
 double NAME(long x) {
-  return evalR("RNAME(" ~ x.to!string ~ ")").scalar!double;
+  return callR("RNAME", arg("", x)).as!double;
 }
 
 Vector NAME(Vector v) {
-  return Vector("RNAME(" ~ v.name ~ ")");
+  return Vector(callR("RNAME", arg("", v)));
 }
 
 Vector NAME(double[] arr) {
-  auto v = Vector(arr);
-  return Vector("RNAME(" ~ v.name ~ ")");
+  return NAME(Vector(arr));
 }
 `.replace("RNAME", rname).replace("NAME", name);
 }
@@ -87,12 +92,11 @@ string function2(string name) {
 string function3(string name, string rname) {
   return `
 Vector NAME(Vector v) {
-  return Vector("RNAME(" ~ v.name ~ ")");
+  return Vector(callR("RNAME", arg("", v)));
 }
 
 Vector NAME(double[] arr) {
-  auto v = Vector(arr);
-  return Vector("RNAME(" ~ v.name ~ ")");
+  return NAME(Vector(arr));
 }
 `.replace("RNAME", rname).replace("NAME", name);
 }
@@ -107,20 +111,19 @@ string function3(string name) {
 string function4(string name, string rname, string _default) {
   return `
 double NAME(double x, string opt="OPTIONS") {
-  return evalR("RNAME(" ~ x.to!string ~ ", " ~ opt ~ ")").scalar!double;
+  return callR("RNAME", [arg("", x)] ~ optArgs(opt)).as!double;
 }
 
 double NAME(long x, string opt="OPTIONS") {
-  return evalR("RNAME(" ~ x.to!string ~ ", " ~ opt ~ ")").scalar!double;
+  return callR("RNAME", [arg("", x)] ~ optArgs(opt)).as!double;
 }
 
 Vector NAME(Vector v, string opt="OPTIONS") {
-  return Vector("RNAME(" ~ v.name ~ ", " ~ opt ~ ")");
+  return Vector(callR("RNAME", [arg("", v)] ~ optArgs(opt)));
 }
 
 Vector NAME(double[] arr, string opt="OPTIONS") {
-  auto v = Vector(arr);
-  return Vector("RNAME(" ~ v.name ~ ", " ~ opt ~ ")");
+  return NAME(Vector(arr), opt);
 }
 `.replace("RNAME", rname).replace("NAME", name).replace("OPTIONS", _default);
 }
@@ -135,20 +138,19 @@ Vector NAME(double[] arr, string opt="OPTIONS") {
 string function5(string name, string rname, string _default) {
   return `
 double NAME(double x, string opt="OPTIONS") {
-  return evalR("RNAME(" ~ x.to!string ~ ", " ~ opt ~ ")").scalar!double;
+  return callR("RNAME", [arg("", x)] ~ optArgs(opt)).as!double;
 }
 
 double NAME(long x, string opt="OPTIONS") {
-  return evalR("RNAME(" ~ x.to!string ~ ", " ~ opt ~ ")").scalar!double;
+  return callR("RNAME", [arg("", x)] ~ optArgs(opt)).as!double;
 }
 
 double NAME(Vector v, string opt="OPTIONS") {
-  return evalR("RNAME(" ~ v.name ~ ", " ~ opt ~ ")").scalar!double;
+  return callR("RNAME", [arg("", v)] ~ optArgs(opt)).as!double;
 }
 
 double NAME(double[] arr, string opt="OPTIONS") {
-  auto v = Vector(arr);
-  return evalR("RNAME(" ~ v.name ~ ", " ~ opt ~ ")").scalar!double;
+  return NAME(Vector(arr), opt);
 }
 `.replace("RNAME", rname).replace("NAME", name).replace("OPTIONS", _default);
 }
@@ -158,12 +160,11 @@ double NAME(double[] arr, string opt="OPTIONS") {
 string function6(string name, string rname, string _default) {
   return `
 double NAME(Vector v, string opt="OPTIONS") {
-  return evalR("RNAME(" ~ v.name ~ ", " ~ opt ~ ")").scalar!double;
+  return callR("RNAME", [arg("", v)] ~ optArgs(opt)).as!double;
 }
 
 double NAME(double[] arr, string opt="OPTIONS") {
-  auto v = Vector(arr);
-  return evalR("RNAME(" ~ v.name ~ ", " ~ opt ~ ")").scalar!double;
+  return NAME(Vector(arr), opt);
 }
 `.replace("RNAME", rname).replace("NAME", name).replace("OPTIONS", _default);
 }
@@ -173,12 +174,11 @@ double NAME(double[] arr, string opt="OPTIONS") {
 string function7(string name, string rname, string _default) {
   return `
 Vector NAME(Vector v, string opt="OPTIONS") {
-  return Vector("RNAME(" ~ v.name ~ ", " ~ opt ~ ")");
+  return Vector(callR("RNAME", [arg("", v)] ~ optArgs(opt)));
 }
 
 Vector NAME(double[] arr, string opt="OPTIONS") {
-  auto v = Vector(arr);
-  return Vector("RNAME(" ~ v.name ~ ", " ~ opt ~ ")");
+  return NAME(Vector(arr), opt);
 }
 `.replace("RNAME", rname).replace("NAME", name).replace("OPTIONS", _default);
 }
@@ -542,14 +542,11 @@ double round(long x, string opt = "digits = 0") {
 Vector round(Vector v, string opt = "digits = 0") {
   double dig;
   if (parseDigits(opt, dig)) return roundVec(v.ptr[0..v.rows], dig);
-  return Vector("round(" ~ v.name ~ ", " ~ opt ~ ")");
+  return Vector(callR("round", [arg("", v)] ~ optArgs(opt)));
 }
 
 Vector round(double[] arr, string opt = "digits = 0") {
-  double dig;
-  if (parseDigits(opt, dig)) return roundVec(arr, dig);
-  auto v = Vector(arr);
-  return Vector("round(" ~ v.name ~ ", " ~ opt ~ ")");
+  return round(Vector(arr), opt);
 }
 
 double signif(double x, string opt = "digits = 6") {
@@ -567,14 +564,11 @@ double signif(long x, string opt = "digits = 6") {
 Vector signif(Vector v, string opt = "digits = 6") {
   double dig;
   if (parseDigits(opt, dig)) return signifVec(v.ptr[0..v.rows], dig);
-  return Vector("signif(" ~ v.name ~ ", " ~ opt ~ ")");
+  return Vector(callR("signif", [arg("", v)] ~ optArgs(opt)));
 }
 
 Vector signif(double[] arr, string opt = "digits = 6") {
-  double dig;
-  if (parseDigits(opt, dig)) return signifVec(arr, dig);
-  auto v = Vector(arr);
-  return Vector("signif(" ~ v.name ~ ", " ~ opt ~ ")");
+  return signif(Vector(arr), opt);
 }
 
 /* removeNA: set to true to remove NA values before computing */
@@ -622,7 +616,8 @@ Vector seq(double from, double including, double by) {
 mixin(function7("sort", "sort", "decreasing = FALSE, na.last = NA"));
 
 List summary(Vector x) {
-  return List("as.list(summary(" ~ x.name ~ "))");
+  auto s = callR("summary", arg("", x));
+  return List(callR("as.list", arg("", s)));
 }
 
 List summary(double[] x) {
@@ -649,24 +644,13 @@ struct Quantiles {
   }
   
   Vector values(T)(T x) {
-    string probsPart;
-    string narmPart;
-    if (narm) {
-      narmPart = ", na.rm=TRUE";
-    } else {
-      narmPart = ", na.rm=FALSE";
-    }
-    return Vector("quantile(" ~ x.name ~ ", probs=" ~ probs.name ~ narmPart ~ ", type=" ~ type.to!string ~ ")");
+    return Vector(callR("quantile", [arg("", x), arg("probs", probs),
+      arg("na.rm", narm), arg("type", cast(int) type)]));
   }
-  
+
   double value(T)(T x) {
-    string narmPart;
-    if (narm) {
-      narmPart = ", na.rm=TRUE";
-    } else {
-      narmPart = ", na.rm=FALSE";
-    }
-    return Vector("quantile(" ~ x.name ~ ", probs=" ~ probs[0].to!string ~ narmPart ~ ", type=" ~ type.to!string ~ ")");
+    return callR("quantile", [arg("", x), arg("probs", probs[0]),
+      arg("na.rm", narm), arg("type", cast(int) type)]).as!double;
   }
 }
 
@@ -737,7 +721,7 @@ version(mir) {
 	}
 
 	double mean(T)(T v, double trim=0, bool narm=false) {
-		return evalR("mean(" ~ v.name ~ ", trim=" ~ trim.to!string ~ ", na.rm=" ~ boolString(narm) ~ ")").scalar;
+		return callR("mean", [arg("", v), arg("trim", trim), arg("na.rm", narm)]).as!double;
 	}
 
 	/* If you don't want to remove NaN values, so if there are any, it
@@ -1059,7 +1043,7 @@ version(mir) {
 	}
 	
 	double quantile(Vector v, double p) {
-		return Rf_asReal(evalR(`quantile(` ~ v.name ~ `, probs = ` ~ p.to!string ~ `)`));
+		return callR("quantile", [arg("", v), arg("probs", p)]).as!double;
 	}
 	
 	Vector quantile(Vector v, double[] p) {
@@ -1068,7 +1052,7 @@ version(mir) {
 	}
 	
 	Vector quantile(Vector v, Vector p) {
-		return Vector(`quantile(` ~ v.name ~ `, probs = ` ~ p.name ~ `)`);
+		return Vector(callR("quantile", [arg("", v), arg("probs", p)]));
 	}
 	
 	/* x will be partially sorted so dup if you don't want that */

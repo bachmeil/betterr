@@ -19,7 +19,7 @@ struct asMatrixNoquote {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.matrix.noquote", args);
   }
@@ -53,7 +53,7 @@ struct cat {
     if (file !is null) args ~= arg("file", file);
     if (sep !is null) args ~= arg("sep", sep);
     if (fill != -1) args ~= arg("fill", fill != 0);
-    if (labels.data !is null) args ~= arg("labels", labels);
+    if (labels.isSet) args ~= arg("labels", labels);
     if (append != -1) args ~= arg("append", append != 0);
     return callR("base::cat", args);
   }
@@ -69,9 +69,9 @@ struct formatPval {
 
   RData send() {
     NamedArg[] args;
-    if (pv.data !is null) args ~= arg("pv", pv);
-    if (digits.data !is null) args ~= arg("digits", digits);
-    if (eps.data !is null) args ~= arg("eps", eps);
+    if (pv.isSet) args ~= arg("pv", pv);
+    if (digits.isSet) args ~= arg("digits", digits);
+    if (eps.isSet) args ~= arg("eps", eps);
     if (naForm !is null) args ~= arg("na.form", naForm);
     args ~= dots;
     return callR("base::format.pval", args);
@@ -88,11 +88,11 @@ struct formatDL {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     if (style !is null) args ~= arg("style", style);
-    if (width.data !is null) args ~= arg("width", width);
-    if (indent.data !is null) args ~= arg("indent", indent);
+    if (width.isSet) args ~= arg("width", width);
+    if (indent.isSet) args ~= arg("indent", indent);
     return callR("base::formatDL", args);
   }
 }
@@ -106,9 +106,9 @@ struct gettextf {
 
   RData send() {
     NamedArg[] args;
-    if (fmt.data !is null) args ~= arg("fmt", fmt);
+    if (fmt.isSet) args ~= arg("fmt", fmt);
     args ~= dots;
-    if (domain.data !is null) args ~= arg("domain", domain);
+    if (domain.isSet) args ~= arg("domain", domain);
     if (trim != -1) args ~= arg("trim", trim != 0);
     return callR("base::gettextf", args);
   }
@@ -121,7 +121,7 @@ struct labels {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     args ~= dots;
     return callR("base::labels", args);
   }
@@ -134,7 +134,7 @@ struct labelsDefault {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     args ~= dots;
     return callR("base::labels.default", args);
   }
@@ -147,7 +147,7 @@ struct noquote {
 
   RData send() {
     NamedArg[] args;
-    if (obj.data !is null) args ~= arg("obj", obj);
+    if (obj.isSet) args ~= arg("obj", obj);
     if (right != -1) args ~= arg("right", right != 0);
     return callR("base::noquote", args);
   }
@@ -160,7 +160,7 @@ struct print {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print", args);
   }
@@ -178,13 +178,13 @@ struct printDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (digits.isSet) args ~= arg("digits", digits);
     if (quote != -1) args ~= arg("quote", quote != 0);
     if (right != -1) args ~= arg("right", right != 0);
     if (rowNames != -1) args ~= arg("row.names", rowNames != 0);
-    if (max.data !is null) args ~= arg("max", max);
+    if (max.isSet) args ~= arg("max", max);
     return callR("base::print.data.frame", args);
   }
 }
@@ -204,14 +204,14 @@ struct printDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (x.isSet) args ~= arg("x", x);
+    if (digits.isSet) args ~= arg("digits", digits);
     if (quote != -1) args ~= arg("quote", quote != 0);
-    if (naPrint.data !is null) args ~= arg("na.print", naPrint);
-    if (printGap.data !is null) args ~= arg("print.gap", printGap);
+    if (naPrint.isSet) args ~= arg("na.print", naPrint);
+    if (printGap.isSet) args ~= arg("print.gap", printGap);
     if (right != -1) args ~= arg("right", right != 0);
-    if (max.data !is null) args ~= arg("max", max);
-    if (width.data !is null) args ~= arg("width", width);
+    if (max.isSet) args ~= arg("max", max);
+    if (width.isSet) args ~= arg("width", width);
     if (useSource != -1) args ~= arg("useSource", useSource != 0);
     args ~= dots;
     return callR("base::print.default", args);
@@ -225,7 +225,7 @@ struct printDlist {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.Dlist", args);
   }
@@ -241,10 +241,10 @@ struct printFactor {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (quote != -1) args ~= arg("quote", quote != 0);
-    if (maxLevels.data !is null) args ~= arg("max.levels", maxLevels);
-    if (width.data !is null) args ~= arg("width", width);
+    if (maxLevels.isSet) args ~= arg("max.levels", maxLevels);
+    if (width.isSet) args ~= arg("width", width);
     args ~= dots;
     return callR("base::print.factor", args);
   }
@@ -258,7 +258,7 @@ struct printFunction {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (useSource != -1) args ~= arg("useSource", useSource != 0);
     args ~= dots;
     return callR("base::print.function", args);
@@ -273,7 +273,7 @@ struct printListof {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (nl != -1) args ~= arg("nl", nl != 0);
     args ~= dots;
     return callR("base::print.listof", args);
@@ -289,7 +289,7 @@ struct printNoquote {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (quote != -1) args ~= arg("quote", quote != 0);
     if (right != -1) args ~= arg("right", right != 0);
     args ~= dots;
@@ -304,7 +304,7 @@ struct printSimpleList {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.simple.list", args);
   }
@@ -323,12 +323,12 @@ struct printTable {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (x.isSet) args ~= arg("x", x);
+    if (digits.isSet) args ~= arg("digits", digits);
     if (quote != -1) args ~= arg("quote", quote != 0);
     if (naPrint !is null) args ~= arg("na.print", naPrint);
     if (zeroPrint !is null) args ~= arg("zero.print", zeroPrint);
-    if (right.data !is null) args ~= arg("right", right);
+    if (right.isSet) args ~= arg("right", right);
     if (justify !is null) args ~= arg("justify", justify);
     args ~= dots;
     return callR("base::print.table", args);
@@ -347,12 +347,12 @@ struct prmatrix {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (rowlab.data !is null) args ~= arg("rowlab", rowlab);
-    if (collab.data !is null) args ~= arg("collab", collab);
+    if (x.isSet) args ~= arg("x", x);
+    if (rowlab.isSet) args ~= arg("rowlab", rowlab);
+    if (collab.isSet) args ~= arg("collab", collab);
     if (quote != -1) args ~= arg("quote", quote != 0);
     if (right != -1) args ~= arg("right", right != 0);
-    if (naPrint.data !is null) args ~= arg("na.print", naPrint);
+    if (naPrint.isSet) args ~= arg("na.print", naPrint);
     args ~= dots;
     return callR("base::prmatrix", args);
   }
@@ -367,10 +367,10 @@ struct readDcf {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
-    if (fields.data !is null) args ~= arg("fields", fields);
+    if (file.isSet) args ~= arg("file", file);
+    if (fields.isSet) args ~= arg("fields", fields);
     if (all != -1) args ~= arg("all", all != 0);
-    if (keepWhite.data !is null) args ~= arg("keep.white", keepWhite);
+    if (keepWhite.isSet) args ~= arg("keep.white", keepWhite);
     return callR("base::read.dcf", args);
   }
 }
@@ -382,7 +382,7 @@ struct sprintf {
 
   RData send() {
     NamedArg[] args;
-    if (fmt.data !is null) args ~= arg("fmt", fmt);
+    if (fmt.isSet) args ~= arg("fmt", fmt);
     args ~= dots;
     return callR("base::sprintf", args);
   }
@@ -400,13 +400,13 @@ struct writeDcf {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (file !is null) args ~= arg("file", file);
     if (append != -1) args ~= arg("append", append != 0);
     if (useBytes != -1) args ~= arg("useBytes", useBytes != 0);
-    if (indent.data !is null) args ~= arg("indent", indent);
-    if (width.data !is null) args ~= arg("width", width);
-    if (keepWhite.data !is null) args ~= arg("keep.white", keepWhite);
+    if (indent.isSet) args ~= arg("indent", indent);
+    if (width.isSet) args ~= arg("width", width);
+    if (keepWhite.isSet) args ~= arg("keep.white", keepWhite);
     return callR("base::write.dcf", args);
   }
 }

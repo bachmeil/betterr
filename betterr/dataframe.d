@@ -1,6 +1,6 @@
 module betterr.dataframe;
 import betterr.rdata, betterr.vector;
-import betterr.r;
+import betterr.r, betterr.rcall;
 import std.array, std.conv, std.file, std.path, std.stdio;
 
 struct DataFrame {
@@ -11,17 +11,25 @@ struct DataFrame {
     data = RData(code);
   }
   
+  /* View constructor: shares the payload with df (migration step 3,
+   * see docs/rdata-redesign.md). */
   this(DataFrame df) {
-    data = this(df.name);
+    data = df.data;
+  }
+
+  /* View constructor: shares the payload with rd. Also enables
+   * as!DataFrame and construction from callR results. */
+  this(RData rd) {
+    data = rd;
   }
   
   this(Vector v) {
-		this("data.frame(" ~ v.data.name ~ ")");
+		this(callR("data.frame", arg("", v)));
 	}
   
   /* A string returns a vector */
   Vector opIndex(string n) {
-    return Vector(data.name ~ "[,'" ~ n ~ "']");
+    return Vector(callR("[", [arg("", data), arg("", missingArg()), arg("", n)]));
   }
 
 	/* A string array returns a data frame, even if there's only one element.
@@ -34,44 +42,47 @@ struct DataFrame {
 			result.setNames(ns[0]);
 			return result;
 		} else {
-			return DataFrame(data.name ~ "[," ~ ns.stringArray ~ "]");
+			return DataFrame(callR("[", [arg("", data), arg("", missingArg()), arg("", rawCode(ns.stringArray))]));
 		}
   }
   
   Vector column(long ii) {
-    return Vector(data.name ~ "[," ~ ii.to!string ~ "]");
+    return Vector(callR("[", [arg("", data), arg("", missingArg()), arg("", cast(int) ii)]));
   }
   
   Vector row(long ii) {
-    return Vector(data.name ~ "[" ~ ii.to!string ~ ",]");
+    return Vector(callR("[", [arg("", data), arg("", cast(int) ii), arg("", missingArg())]));
   }
 
   Vector column(string name) {
-    return Vector(data.name ~ "[," ~ name ~ "]");
+    /* The old code interpolated name into the R code WITHOUT quotes
+     * (df[,name] with name as a bare symbol) - likely a latent bug
+     * compared to opIndex(string), which quotes. rawCode preserves
+     * the exact old behavior; pass a quoted name via opIndex instead. */
+    return Vector(callR("[", [arg("", data), arg("", missingArg()), arg("", rawCode(name))]));
   }
 
 	void setNames(string[] names) {
-		string cmd = "names(" ~ data.name ~ ") <- " ~ names.stringArray;
-		evalRQ(cmd);
+		auto result = callR("names<-", [arg("", data), arg("value", rawCode(names.stringArray))]);
 		/* This is a gotcha - R might change the pointer when doing this,
-		 * so we need to update data. */
-		this.update;
+		 * so reset() swaps in the object names<- returns. */
+		data.reset(result.x);
 	}
 	
 	long ncol() {
-		return data.apply("ncol").scalar!long;
+		return callR("ncol", arg("", data)).as!long;
 	}
 	
 	long nrow() {
-		return data.apply("nrow").scalar!long;
+		return callR("nrow", arg("", data)).as!long;
 	}
 	
 	long length() {
-		return data.apply("length").scalar!long;
+		return callR("length", arg("", data)).as!long;
 	}
 	
 	string[] names() {
-		return betterr.r.stringArray(data.apply("names"));
+		return betterr.r.stringArray(callR("names", arg("", data)).x);
 	}
 	
 	void setNames(string name) {
@@ -135,24 +146,29 @@ struct Cat {
 	string meta;
 	bool append;
 	
-	void apply(string code) {
-		string cmd = "cat(" ~ code;
+	private void applyArgs(NamedArg[] args) {
 		if (file.length > 0) {
-			cmd ~= ", file=\"" ~ file ~ "\"";
+			args ~= arg("file", file);
 		}
-		cmd ~= ", sep=\"" ~ sep ~ "\"";
+		args ~= arg("sep", sep);
 		if (append) {
-			cmd ~= ", append=TRUE";
+			args ~= arg("append", true);
 		}
-		cmd ~= ")";
-		evalRQ(cmd);
+		callR("cat", args);
 		if (meta.length > 0) {
 			std.file.write("meta-" ~ file, meta);
 		}
 	}
+
+	/* Raw R code as the first cat() argument (escape hatch). */
+	void apply(string code) {
+		applyArgs([arg("", rawCode(code))]);
+	}
 	
+	/* Migration step 4: the object is passed directly instead of
+	 * interpolating its bound name into a command string. */
 	void apply(T)(T x) {
-		apply(x.name);
+		applyArgs([arg("", x)]);
 	}
 } 
 	

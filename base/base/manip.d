@@ -21,9 +21,9 @@ struct mapply {
 
   RData send() {
     NamedArg[] args;
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
-    if (dots_.data !is null) args ~= arg("dots", dots_);
-    if (MoreArgs.data !is null) args ~= arg("MoreArgs", MoreArgs);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
+    if (dots_.isSet) args ~= arg("dots", dots_);
+    if (MoreArgs.isSet) args ~= arg("MoreArgs", MoreArgs);
     return callR("base::.mapply", args);
   }
 }
@@ -36,9 +36,9 @@ struct append {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (values.data !is null) args ~= arg("values", values);
-    if (after.data !is null) args ~= arg("after", after);
+    if (x.isSet) args ~= arg("x", x);
+    if (values.isSet) args ~= arg("values", values);
+    if (after.isSet) args ~= arg("after", after);
     return callR("base::append", args);
   }
 }
@@ -65,9 +65,9 @@ struct cutDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (breaks.data !is null) args ~= arg("breaks", breaks);
-    if (labels.data !is null) args ~= arg("labels", labels);
+    if (x.isSet) args ~= arg("x", x);
+    if (breaks.isSet) args ~= arg("breaks", breaks);
+    if (labels.isSet) args ~= arg("labels", labels);
     if (startOnMonday != -1) args ~= arg("start.on.monday", startOnMonday != 0);
     if (right != -1) args ~= arg("right", right != 0);
     args ~= dots;
@@ -86,9 +86,9 @@ struct cutPOSIXt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (breaks.data !is null) args ~= arg("breaks", breaks);
-    if (labels.data !is null) args ~= arg("labels", labels);
+    if (x.isSet) args ~= arg("x", x);
+    if (breaks.isSet) args ~= arg("breaks", breaks);
+    if (labels.isSet) args ~= arg("labels", labels);
     if (startOnMonday != -1) args ~= arg("start.on.monday", startOnMonday != 0);
     if (right != -1) args ~= arg("right", right != 0);
     args ~= dots;
@@ -114,7 +114,7 @@ struct inverseRle {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::inverse.rle", args);
   }
@@ -130,9 +130,9 @@ struct mapply_2 {
 
   RData send() {
     NamedArg[] args;
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
     args ~= dots;
-    if (MoreArgs.data !is null) args ~= arg("MoreArgs", MoreArgs);
+    if (MoreArgs.isSet) args ~= arg("MoreArgs", MoreArgs);
     if (SIMPLIFY != -1) args ~= arg("SIMPLIFY", SIMPLIFY != 0);
     if (USENAMES != -1) args ~= arg("USE.NAMES", USENAMES != 0);
     return callR("base::mapply", args);
@@ -148,10 +148,10 @@ struct match {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (table.data !is null) args ~= arg("table", table);
-    if (nomatch.data !is null) args ~= arg("nomatch", nomatch);
-    if (incomparables.data !is null) args ~= arg("incomparables", incomparables);
+    if (x.isSet) args ~= arg("x", x);
+    if (table.isSet) args ~= arg("table", table);
+    if (nomatch.isSet) args ~= arg("nomatch", nomatch);
+    if (incomparables.isSet) args ~= arg("incomparables", incomparables);
     return callR("base::match", args);
   }
 }
@@ -165,8 +165,8 @@ struct printRle {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (x.isSet) args ~= arg("x", x);
+    if (digits.isSet) args ~= arg("digits", digits);
     if (prefix !is null) args ~= arg("prefix", prefix);
     args ~= dots;
     return callR("base::print.rle", args);
@@ -180,7 +180,7 @@ struct rep {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::rep", args);
   }
@@ -193,8 +193,8 @@ struct rep_len {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (lengthOut.data !is null) args ~= arg("length.out", lengthOut);
+    if (x.isSet) args ~= arg("x", x);
+    if (lengthOut.isSet) args ~= arg("length.out", lengthOut);
     return callR("base::rep_len", args);
   }
 }
@@ -206,7 +206,7 @@ struct repDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::rep.Date", args);
   }
@@ -219,7 +219,7 @@ struct repFactor {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::rep.factor", args);
   }
@@ -232,8 +232,8 @@ struct repInt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (times.data !is null) args ~= arg("times", times);
+    if (x.isSet) args ~= arg("x", x);
+    if (times.isSet) args ~= arg("times", times);
     return callR("base::rep.int", args);
   }
 }
@@ -245,7 +245,7 @@ struct repPOSIXct {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::rep.POSIXct", args);
   }
@@ -258,7 +258,7 @@ struct repPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::rep.POSIXlt", args);
   }
@@ -272,9 +272,9 @@ struct replace {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (list.data !is null) args ~= arg("list", list);
-    if (values.data !is null) args ~= arg("values", values);
+    if (x.isSet) args ~= arg("x", x);
+    if (list.isSet) args ~= arg("list", list);
+    if (values.isSet) args ~= arg("values", values);
     return callR("base::replace", args);
   }
 }
@@ -285,7 +285,7 @@ struct revDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::rev.default", args);
   }
 }
@@ -296,7 +296,7 @@ struct rle {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::rle", args);
   }
 }
@@ -310,8 +310,8 @@ struct rowsum {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (group.data !is null) args ~= arg("group", group);
+    if (x.isSet) args ~= arg("x", x);
+    if (group.isSet) args ~= arg("group", group);
     if (reorder != -1) args ~= arg("reorder", reorder != 0);
     args ~= dots;
     return callR("base::rowsum", args);
@@ -328,8 +328,8 @@ struct rowsumDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (group.data !is null) args ~= arg("group", group);
+    if (x.isSet) args ~= arg("x", x);
+    if (group.isSet) args ~= arg("group", group);
     if (reorder != -1) args ~= arg("reorder", reorder != 0);
     if (naRm != -1) args ~= arg("na.rm", naRm != 0);
     args ~= dots;
@@ -347,8 +347,8 @@ struct rowsumDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (group.data !is null) args ~= arg("group", group);
+    if (x.isSet) args ~= arg("x", x);
+    if (group.isSet) args ~= arg("group", group);
     if (reorder != -1) args ~= arg("reorder", reorder != 0);
     if (naRm != -1) args ~= arg("na.rm", naRm != 0);
     args ~= dots;
@@ -362,7 +362,7 @@ struct seq_along {
 
   RData send() {
     NamedArg[] args;
-    if (alongWith.data !is null) args ~= arg("along.with", alongWith);
+    if (alongWith.isSet) args ~= arg("along.with", alongWith);
     return callR("base::seq_along", args);
   }
 }
@@ -373,7 +373,7 @@ struct seq_len {
 
   RData send() {
     NamedArg[] args;
-    if (lengthOut.data !is null) args ~= arg("length.out", lengthOut);
+    if (lengthOut.isSet) args ~= arg("length.out", lengthOut);
     return callR("base::seq_len", args);
   }
 }
@@ -389,11 +389,11 @@ struct seqDate {
 
   RData send() {
     NamedArg[] args;
-    if (from.data !is null) args ~= arg("from", from);
-    if (to.data !is null) args ~= arg("to", to);
-    if (by.data !is null) args ~= arg("by", by);
-    if (lengthOut.data !is null) args ~= arg("length.out", lengthOut);
-    if (alongWith.data !is null) args ~= arg("along.with", alongWith);
+    if (from.isSet) args ~= arg("from", from);
+    if (to.isSet) args ~= arg("to", to);
+    if (by.isSet) args ~= arg("by", by);
+    if (lengthOut.isSet) args ~= arg("length.out", lengthOut);
+    if (alongWith.isSet) args ~= arg("along.with", alongWith);
     args ~= dots;
     return callR("base::seq.Date", args);
   }
@@ -412,9 +412,9 @@ struct seqDefault {
     NamedArg[] args;
     if (!isNaN(from)) args ~= arg("from", from);
     if (!isNaN(to)) args ~= arg("to", to);
-    if (by.data !is null) args ~= arg("by", by);
-    if (lengthOut.data !is null) args ~= arg("length.out", lengthOut);
-    if (alongWith.data !is null) args ~= arg("along.with", alongWith);
+    if (by.isSet) args ~= arg("by", by);
+    if (lengthOut.isSet) args ~= arg("length.out", lengthOut);
+    if (alongWith.isSet) args ~= arg("along.with", alongWith);
     args ~= dots;
     return callR("base::seq.default", args);
   }
@@ -431,11 +431,11 @@ struct seqInt {
 
   RData send() {
     NamedArg[] args;
-    if (from.data !is null) args ~= arg("from", from);
-    if (to.data !is null) args ~= arg("to", to);
-    if (by.data !is null) args ~= arg("by", by);
-    if (lengthOut.data !is null) args ~= arg("length.out", lengthOut);
-    if (alongWith.data !is null) args ~= arg("along.with", alongWith);
+    if (from.isSet) args ~= arg("from", from);
+    if (to.isSet) args ~= arg("to", to);
+    if (by.isSet) args ~= arg("by", by);
+    if (lengthOut.isSet) args ~= arg("length.out", lengthOut);
+    if (alongWith.isSet) args ~= arg("along.with", alongWith);
     args ~= dots;
     return callR("base::seq.int", args);
   }
@@ -452,11 +452,11 @@ struct seqPOSIXt {
 
   RData send() {
     NamedArg[] args;
-    if (from.data !is null) args ~= arg("from", from);
-    if (to.data !is null) args ~= arg("to", to);
-    if (by.data !is null) args ~= arg("by", by);
-    if (lengthOut.data !is null) args ~= arg("length.out", lengthOut);
-    if (alongWith.data !is null) args ~= arg("along.with", alongWith);
+    if (from.isSet) args ~= arg("from", from);
+    if (to.isSet) args ~= arg("to", to);
+    if (by.isSet) args ~= arg("by", by);
+    if (lengthOut.isSet) args ~= arg("length.out", lengthOut);
+    if (alongWith.isSet) args ~= arg("along.with", alongWith);
     args ~= dots;
     return callR("base::seq.POSIXt", args);
   }
@@ -469,7 +469,7 @@ struct sequence {
 
   RData send() {
     NamedArg[] args;
-    if (nvec.data !is null) args ~= arg("nvec", nvec);
+    if (nvec.isSet) args ~= arg("nvec", nvec);
     args ~= dots;
     return callR("base::sequence", args);
   }
@@ -485,10 +485,10 @@ struct sequenceDefault {
 
   RData send() {
     NamedArg[] args;
-    if (nvec.data !is null) args ~= arg("nvec", nvec);
+    if (nvec.isSet) args ~= arg("nvec", nvec);
     if (!isNaN(from)) args ~= arg("from", from);
     if (!isNaN(by)) args ~= arg("by", by);
-    if (recycle.data !is null) args ~= arg("recycle", recycle);
+    if (recycle.isSet) args ~= arg("recycle", recycle);
     args ~= dots;
     return callR("base::sequence.default", args);
   }
@@ -501,7 +501,7 @@ struct subset_2 {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::subset", args);
   }
@@ -517,9 +517,9 @@ struct subsetDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (subset.data !is null) args ~= arg("subset", subset);
-    if (select.data !is null) args ~= arg("select", select);
+    if (x.isSet) args ~= arg("x", x);
+    if (subset.isSet) args ~= arg("subset", subset);
+    if (select.isSet) args ~= arg("select", select);
     if (drop != -1) args ~= arg("drop", drop != 0);
     args ~= dots;
     return callR("base::subset.data.frame", args);
@@ -534,8 +534,8 @@ struct subsetDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (subset.data !is null) args ~= arg("subset", subset);
+    if (x.isSet) args ~= arg("x", x);
+    if (subset.isSet) args ~= arg("subset", subset);
     args ~= dots;
     return callR("base::subset.default", args);
   }
@@ -551,9 +551,9 @@ struct subsetMatrix {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (subset.data !is null) args ~= arg("subset", subset);
-    if (select.data !is null) args ~= arg("select", select);
+    if (x.isSet) args ~= arg("x", x);
+    if (subset.isSet) args ~= arg("subset", subset);
+    if (select.isSet) args ~= arg("select", select);
     if (drop != -1) args ~= arg("drop", drop != 0);
     args ~= dots;
     return callR("base::subset.matrix", args);
@@ -567,7 +567,7 @@ struct transform {
 
   RData send() {
     NamedArg[] args;
-    if (_data.data !is null) args ~= arg("_data", _data);
+    if (_data.isSet) args ~= arg("_data", _data);
     args ~= dots;
     return callR("base::transform", args);
   }
@@ -580,7 +580,7 @@ struct transformDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (_data.data !is null) args ~= arg("_data", _data);
+    if (_data.isSet) args ~= arg("_data", _data);
     args ~= dots;
     return callR("base::transform.data.frame", args);
   }
@@ -593,7 +593,7 @@ struct transformDefault {
 
   RData send() {
     NamedArg[] args;
-    if (_data.data !is null) args ~= arg("_data", _data);
+    if (_data.isSet) args ~= arg("_data", _data);
     args ~= dots;
     return callR("base::transform.default", args);
   }
@@ -607,7 +607,7 @@ struct unique {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     args ~= dots;
     return callR("base::unique", args);
@@ -624,7 +624,7 @@ struct uniqueArray {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     if (!isNaN(MARGIN)) args ~= arg("MARGIN", MARGIN);
     if (fromLast != -1) args ~= arg("fromLast", fromLast != 0);
@@ -642,7 +642,7 @@ struct uniqueDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     if (fromLast != -1) args ~= arg("fromLast", fromLast != 0);
     args ~= dots;
@@ -660,10 +660,10 @@ struct uniqueDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     if (fromLast != -1) args ~= arg("fromLast", fromLast != 0);
-    if (nmax.data !is null) args ~= arg("nmax", nmax);
+    if (nmax.isSet) args ~= arg("nmax", nmax);
     args ~= dots;
     return callR("base::unique.default", args);
   }
@@ -679,7 +679,7 @@ struct uniqueMatrix {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     if (!isNaN(MARGIN)) args ~= arg("MARGIN", MARGIN);
     if (fromLast != -1) args ~= arg("fromLast", fromLast != 0);
@@ -697,8 +697,8 @@ struct Vectorize {
 
   RData send() {
     NamedArg[] args;
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
-    if (vectorizeArgs.data !is null) args ~= arg("vectorize.args", vectorizeArgs);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
+    if (vectorizeArgs.isSet) args ~= arg("vectorize.args", vectorizeArgs);
     if (SIMPLIFY != -1) args ~= arg("SIMPLIFY", SIMPLIFY != 0);
     if (USENAMES != -1) args ~= arg("USE.NAMES", USENAMES != 0);
     return callR("base::Vectorize", args);

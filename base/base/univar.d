@@ -23,9 +23,9 @@ struct rangeNum {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (naRm.data !is null) args ~= arg("na.rm", naRm);
-    if (finite.data !is null) args ~= arg("finite", finite);
-    if (isNumeric.data !is null) args ~= arg("isNumeric", isNumeric);
+    if (naRm.isSet) args ~= arg("na.rm", naRm);
+    if (finite.isSet) args ~= arg("finite", finite);
+    if (isNumeric.isSet) args ~= arg("isNumeric", isNumeric);
     return callR("base::.rangeNum", args);
   }
 }
@@ -38,7 +38,7 @@ struct isUnsorted {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (naRm != -1) args ~= arg("na.rm", naRm != 0);
     if (strictly != -1) args ~= arg("strictly", strictly != 0);
     return callR("base::is.unsorted", args);
@@ -54,7 +54,7 @@ struct meanDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(trim)) args ~= arg("trim", trim);
     if (naRm != -1) args ~= arg("na.rm", naRm != 0);
     args ~= dots;
@@ -184,8 +184,8 @@ struct sort_by {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     args ~= dots;
     return callR("base::sort_by", args);
   }
@@ -199,8 +199,8 @@ struct sort_byDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     args ~= dots;
     return callR("base::sort_by.data.frame", args);
   }
@@ -214,8 +214,8 @@ struct sort_byDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     args ~= dots;
     return callR("base::sort_by.default", args);
   }
@@ -230,9 +230,9 @@ struct sortDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (decreasing != -1) args ~= arg("decreasing", decreasing != 0);
-    if (naLast.data !is null) args ~= arg("na.last", naLast);
+    if (naLast.isSet) args ~= arg("na.last", naLast);
     args ~= dots;
     return callR("base::sort.default", args);
   }
@@ -249,9 +249,9 @@ struct sortInt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (partial.data !is null) args ~= arg("partial", partial);
-    if (naLast.data !is null) args ~= arg("na.last", naLast);
+    if (x.isSet) args ~= arg("x", x);
+    if (partial.isSet) args ~= arg("partial", partial);
+    if (naLast.isSet) args ~= arg("na.last", naLast);
     if (decreasing != -1) args ~= arg("decreasing", decreasing != 0);
     if (method !is null) args ~= arg("method", method);
     if (indexReturn != -1) args ~= arg("index.return", indexReturn != 0);
@@ -269,8 +269,8 @@ struct sortList {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (partial.data !is null) args ~= arg("partial", partial);
+    if (x.isSet) args ~= arg("x", x);
+    if (partial.isSet) args ~= arg("partial", partial);
     if (naLast != -1) args ~= arg("na.last", naLast != 0);
     if (decreasing != -1) args ~= arg("decreasing", decreasing != 0);
     if (method !is null) args ~= arg("method", method);
@@ -287,9 +287,9 @@ struct sortPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (decreasing != -1) args ~= arg("decreasing", decreasing != 0);
-    if (naLast.data !is null) args ~= arg("na.last", naLast);
+    if (naLast.isSet) args ~= arg("na.last", naLast);
     args ~= dots;
     return callR("base::sort.POSIXlt", args);
   }
@@ -301,7 +301,7 @@ struct xtfrm {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::xtfrm", args);
   }
 }
@@ -312,7 +312,7 @@ struct xtfrmAsIs {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::xtfrm.AsIs", args);
   }
 }
@@ -323,7 +323,7 @@ struct xtfrmDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::xtfrm.data.frame", args);
   }
 }
@@ -334,7 +334,7 @@ struct xtfrmDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::xtfrm.Date", args);
   }
 }
@@ -345,7 +345,7 @@ struct xtfrmDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::xtfrm.default", args);
   }
 }
@@ -356,7 +356,7 @@ struct xtfrmDifftime {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::xtfrm.difftime", args);
   }
 }
@@ -367,7 +367,7 @@ struct xtfrmFactor {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::xtfrm.factor", args);
   }
 }
@@ -378,7 +378,7 @@ struct xtfrmPOSIXct {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::xtfrm.POSIXct", args);
   }
 }
@@ -389,7 +389,7 @@ struct xtfrmPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::xtfrm.POSIXlt", args);
   }
 }

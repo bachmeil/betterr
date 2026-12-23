@@ -19,7 +19,7 @@ struct asQr {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::as.qr", args);
   }
 }
@@ -34,9 +34,9 @@ struct backsolve {
 
   RData send() {
     NamedArg[] args;
-    if (r.data !is null) args ~= arg("r", r);
-    if (x.data !is null) args ~= arg("x", x);
-    if (k.data !is null) args ~= arg("k", k);
+    if (r.isSet) args ~= arg("r", r);
+    if (x.isSet) args ~= arg("x", x);
+    if (k.isSet) args ~= arg("k", k);
     if (upperTri != -1) args ~= arg("upper.tri", upperTri != 0);
     if (transpose != -1) args ~= arg("transpose", transpose != 0);
     return callR("base::backsolve", args);
@@ -50,7 +50,7 @@ struct chol {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::chol", args);
   }
@@ -66,7 +66,7 @@ struct cholDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (pivot != -1) args ~= arg("pivot", pivot != 0);
     if (LINPACK != -1) args ~= arg("LINPACK", LINPACK != 0);
     if (!isNaN(tol)) args ~= arg("tol", tol);
@@ -83,8 +83,8 @@ struct chol2inv {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (size.data !is null) args ~= arg("size", size);
+    if (x.isSet) args ~= arg("x", x);
+    if (size.isSet) args ~= arg("size", size);
     if (LINPACK != -1) args ~= arg("LINPACK", LINPACK != 0);
     return callR("base::chol2inv", args);
   }
@@ -98,8 +98,8 @@ struct crossprod {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     args ~= dots;
     return callR("base::crossprod", args);
   }
@@ -114,8 +114,8 @@ struct eigen {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (symmetric.data !is null) args ~= arg("symmetric", symmetric);
+    if (x.isSet) args ~= arg("x", x);
+    if (symmetric.isSet) args ~= arg("symmetric", symmetric);
     if (onlyValues != -1) args ~= arg("only.values", onlyValues != 0);
     if (EISPACK != -1) args ~= arg("EISPACK", EISPACK != 0);
     return callR("base::eigen", args);
@@ -132,9 +132,9 @@ struct forwardsolve {
 
   RData send() {
     NamedArg[] args;
-    if (l.data !is null) args ~= arg("l", l);
-    if (x.data !is null) args ~= arg("x", x);
-    if (k.data !is null) args ~= arg("k", k);
+    if (l.isSet) args ~= arg("l", l);
+    if (x.isSet) args ~= arg("x", x);
+    if (k.isSet) args ~= arg("k", k);
     if (upperTri != -1) args ~= arg("upper.tri", upperTri != 0);
     if (transpose != -1) args ~= arg("transpose", transpose != 0);
     return callR("base::forwardsolve", args);
@@ -147,7 +147,7 @@ struct isQr {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.qr", args);
   }
 }
@@ -160,9 +160,9 @@ struct LaSvd {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (nu.data !is null) args ~= arg("nu", nu);
-    if (nv.data !is null) args ~= arg("nv", nv);
+    if (x.isSet) args ~= arg("x", x);
+    if (nu.isSet) args ~= arg("nu", nu);
+    if (nv.isSet) args ~= arg("nv", nv);
     return callR("base::La.svd", args);
   }
 }
@@ -174,7 +174,7 @@ struct printEigen {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.eigen", args);
   }
@@ -187,7 +187,7 @@ struct qr {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::qr", args);
   }
@@ -200,8 +200,8 @@ struct qrCoef {
 
   RData send() {
     NamedArg[] args;
-    if (qr.data !is null) args ~= arg("qr", qr);
-    if (y.data !is null) args ~= arg("y", y);
+    if (qr.isSet) args ~= arg("qr", qr);
+    if (y.isSet) args ~= arg("y", y);
     return callR("base::qr.coef", args);
   }
 }
@@ -215,7 +215,7 @@ struct qrDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(tol)) args ~= arg("tol", tol);
     if (LAPACK != -1) args ~= arg("LAPACK", LAPACK != 0);
     args ~= dots;
@@ -231,9 +231,9 @@ struct qrFitted {
 
   RData send() {
     NamedArg[] args;
-    if (qr.data !is null) args ~= arg("qr", qr);
-    if (y.data !is null) args ~= arg("y", y);
-    if (k.data !is null) args ~= arg("k", k);
+    if (qr.isSet) args ~= arg("qr", qr);
+    if (y.isSet) args ~= arg("y", y);
+    if (k.isSet) args ~= arg("k", k);
     return callR("base::qr.fitted", args);
   }
 }
@@ -246,9 +246,9 @@ struct qrQ {
 
   RData send() {
     NamedArg[] args;
-    if (qr.data !is null) args ~= arg("qr", qr);
+    if (qr.isSet) args ~= arg("qr", qr);
     if (complete != -1) args ~= arg("complete", complete != 0);
-    if (Dvec.data !is null) args ~= arg("Dvec", Dvec);
+    if (Dvec.isSet) args ~= arg("Dvec", Dvec);
     return callR("base::qr.Q", args);
   }
 }
@@ -260,8 +260,8 @@ struct qrQty {
 
   RData send() {
     NamedArg[] args;
-    if (qr.data !is null) args ~= arg("qr", qr);
-    if (y.data !is null) args ~= arg("y", y);
+    if (qr.isSet) args ~= arg("qr", qr);
+    if (y.isSet) args ~= arg("y", y);
     return callR("base::qr.qty", args);
   }
 }
@@ -273,8 +273,8 @@ struct qrQy {
 
   RData send() {
     NamedArg[] args;
-    if (qr.data !is null) args ~= arg("qr", qr);
-    if (y.data !is null) args ~= arg("y", y);
+    if (qr.isSet) args ~= arg("qr", qr);
+    if (y.isSet) args ~= arg("y", y);
     return callR("base::qr.qy", args);
   }
 }
@@ -286,7 +286,7 @@ struct qrR {
 
   RData send() {
     NamedArg[] args;
-    if (qr.data !is null) args ~= arg("qr", qr);
+    if (qr.isSet) args ~= arg("qr", qr);
     if (complete != -1) args ~= arg("complete", complete != 0);
     return callR("base::qr.R", args);
   }
@@ -299,8 +299,8 @@ struct qrResid {
 
   RData send() {
     NamedArg[] args;
-    if (qr.data !is null) args ~= arg("qr", qr);
-    if (y.data !is null) args ~= arg("y", y);
+    if (qr.isSet) args ~= arg("qr", qr);
+    if (y.isSet) args ~= arg("y", y);
     return callR("base::qr.resid", args);
   }
 }
@@ -313,8 +313,8 @@ struct qrSolve {
 
   RData send() {
     NamedArg[] args;
-    if (a.data !is null) args ~= arg("a", a);
-    if (b.data !is null) args ~= arg("b", b);
+    if (a.isSet) args ~= arg("a", a);
+    if (b.isSet) args ~= arg("b", b);
     if (!isNaN(tol)) args ~= arg("tol", tol);
     return callR("base::qr.solve", args);
   }
@@ -328,9 +328,9 @@ struct qrX {
 
   RData send() {
     NamedArg[] args;
-    if (qr.data !is null) args ~= arg("qr", qr);
+    if (qr.isSet) args ~= arg("qr", qr);
     if (complete != -1) args ~= arg("complete", complete != 0);
-    if (ncol.data !is null) args ~= arg("ncol", ncol);
+    if (ncol.isSet) args ~= arg("ncol", ncol);
     return callR("base::qr.X", args);
   }
 }
@@ -343,8 +343,8 @@ struct solve {
 
   RData send() {
     NamedArg[] args;
-    if (a.data !is null) args ~= arg("a", a);
-    if (b.data !is null) args ~= arg("b", b);
+    if (a.isSet) args ~= arg("a", a);
+    if (b.isSet) args ~= arg("b", b);
     args ~= dots;
     return callR("base::solve", args);
   }
@@ -360,9 +360,9 @@ struct solveDefault {
 
   RData send() {
     NamedArg[] args;
-    if (a.data !is null) args ~= arg("a", a);
-    if (b.data !is null) args ~= arg("b", b);
-    if (tol.data !is null) args ~= arg("tol", tol);
+    if (a.isSet) args ~= arg("a", a);
+    if (b.isSet) args ~= arg("b", b);
+    if (tol.isSet) args ~= arg("tol", tol);
     if (LINPACK != -1) args ~= arg("LINPACK", LINPACK != 0);
     args ~= dots;
     return callR("base::solve.default", args);
@@ -377,8 +377,8 @@ struct solveQr {
 
   RData send() {
     NamedArg[] args;
-    if (a.data !is null) args ~= arg("a", a);
-    if (b.data !is null) args ~= arg("b", b);
+    if (a.isSet) args ~= arg("a", a);
+    if (b.isSet) args ~= arg("b", b);
     args ~= dots;
     return callR("base::solve.qr", args);
   }
@@ -393,9 +393,9 @@ struct svd {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (nu.data !is null) args ~= arg("nu", nu);
-    if (nv.data !is null) args ~= arg("nv", nv);
+    if (x.isSet) args ~= arg("x", x);
+    if (nu.isSet) args ~= arg("nu", nu);
+    if (nv.isSet) args ~= arg("nv", nv);
     if (LINPACK != -1) args ~= arg("LINPACK", LINPACK != 0);
     return callR("base::svd", args);
   }
@@ -409,8 +409,8 @@ struct tcrossprod {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     args ~= dots;
     return callR("base::tcrossprod", args);
   }

@@ -56,7 +56,7 @@ struct amatch_costs {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::.amatch_costs", args);
   }
 }
@@ -68,8 +68,8 @@ struct cache_class {
 
   RData send() {
     NamedArg[] args;
-    if (class_.data !is null) args ~= arg("class", class_);
-    if (extends.data !is null) args ~= arg("extends", extends);
+    if (class_.isSet) args ~= arg("class", class_);
+    if (extends.isSet) args ~= arg("extends", extends);
     return callR("base::.cache_class", args);
   }
 }
@@ -82,9 +82,9 @@ struct CallGraphics {
 
   RData send() {
     NamedArg[] args;
-    if (NAME.data !is null) args ~= arg(".NAME", NAME);
+    if (NAME.isSet) args ~= arg(".NAME", NAME);
     args ~= dots;
-    if (PACKAGE.data !is null) args ~= arg("PACKAGE", PACKAGE);
+    if (PACKAGE.isSet) args ~= arg("PACKAGE", PACKAGE);
     return callR("base::.Call.graphics", args);
   }
 }
@@ -107,7 +107,7 @@ struct Date {
 
   RData send() {
     NamedArg[] args;
-    if (xx.data !is null) args ~= arg("xx", xx);
+    if (xx.isSet) args ~= arg("xx", xx);
     if (cl !is null) args ~= arg("cl", cl);
     return callR("base::.Date", args);
   }
@@ -119,7 +119,7 @@ struct decode_numeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::.decode_numeric_version", args);
   }
 }
@@ -130,7 +130,7 @@ struct detach_2 {
 
   RData send() {
     NamedArg[] args;
-    if (pos.data !is null) args ~= arg("pos", pos);
+    if (pos.isSet) args ~= arg("pos", pos);
     return callR("base::.detach", args);
   }
 }
@@ -143,8 +143,8 @@ struct difftime {
 
   RData send() {
     NamedArg[] args;
-    if (xx.data !is null) args ~= arg("xx", xx);
-    if (units.data !is null) args ~= arg("units", units);
+    if (xx.isSet) args ~= arg("xx", xx);
+    if (units.isSet) args ~= arg("units", units);
     if (cl !is null) args ~= arg("cl", cl);
     return callR("base::.difftime", args);
   }
@@ -159,10 +159,10 @@ struct doSortWrap {
 
   RData send() {
     NamedArg[] args;
-    if (vec.data !is null) args ~= arg("vec", vec);
-    if (decr.data !is null) args ~= arg("decr", decr);
-    if (nalast.data !is null) args ~= arg("nalast", nalast);
-    if (noNA.data !is null) args ~= arg("noNA", noNA);
+    if (vec.isSet) args ~= arg("vec", vec);
+    if (decr.isSet) args ~= arg("decr", decr);
+    if (nalast.isSet) args ~= arg("nalast", nalast);
+    if (noNA.isSet) args ~= arg("noNA", noNA);
     return callR("base::.doSortWrap", args);
   }
 }
@@ -176,10 +176,10 @@ struct doWrap {
 
   RData send() {
     NamedArg[] args;
-    if (vec.data !is null) args ~= arg("vec", vec);
-    if (decr.data !is null) args ~= arg("decr", decr);
-    if (nalast.data !is null) args ~= arg("nalast", nalast);
-    if (noNA.data !is null) args ~= arg("noNA", noNA);
+    if (vec.isSet) args ~= arg("vec", vec);
+    if (decr.isSet) args ~= arg("decr", decr);
+    if (nalast.isSet) args ~= arg("nalast", nalast);
+    if (noNA.isSet) args ~= arg("noNA", noNA);
     return callR("base::.doWrap", args);
   }
 }
@@ -190,7 +190,7 @@ struct encode_numeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::.encode_numeric_version", args);
   }
 }
@@ -201,7 +201,7 @@ struct expand_R_libs_env_var {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::.expand_R_libs_env_var", args);
   }
 }
@@ -214,9 +214,9 @@ struct ExternalGraphics {
 
   RData send() {
     NamedArg[] args;
-    if (NAME.data !is null) args ~= arg(".NAME", NAME);
+    if (NAME.isSet) args ~= arg(".NAME", NAME);
     args ~= dots;
-    if (PACKAGE.data !is null) args ~= arg("PACKAGE", PACKAGE);
+    if (PACKAGE.isSet) args ~= arg("PACKAGE", PACKAGE);
     return callR("base::.External.graphics", args);
   }
 }
@@ -229,9 +229,9 @@ struct External2 {
 
   RData send() {
     NamedArg[] args;
-    if (NAME.data !is null) args ~= arg(".NAME", NAME);
+    if (NAME.isSet) args ~= arg(".NAME", NAME);
     args ~= dots;
-    if (PACKAGE.data !is null) args ~= arg("PACKAGE", PACKAGE);
+    if (PACKAGE.isSet) args ~= arg("PACKAGE", PACKAGE);
     return callR("base::.External2", args);
   }
 }
@@ -245,10 +245,10 @@ struct formula2varlist {
 
   RData send() {
     NamedArg[] args;
-    if (formula.data !is null) args ~= arg("formula", formula);
-    if (data.data !is null) args ~= arg("data", data);
+    if (formula.isSet) args ~= arg("formula", formula);
+    if (data.isSet) args ~= arg("data", data);
     if (warnLHS != -1) args ~= arg("warnLHS", warnLHS != 0);
-    if (ignoreLHS.data !is null) args ~= arg("ignoreLHS", ignoreLHS);
+    if (ignoreLHS.isSet) args ~= arg("ignoreLHS", ignoreLHS);
     return callR("base::.formula2varlist", args);
   }
 }
@@ -259,7 +259,7 @@ struct getNamespace {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     return callR("base::.getNamespace", args);
   }
 }
@@ -271,8 +271,8 @@ struct getNamespaceInfo {
 
   RData send() {
     NamedArg[] args;
-    if (ns.data !is null) args ~= arg("ns", ns);
-    if (which.data !is null) args ~= arg("which", which);
+    if (ns.isSet) args ~= arg("ns", ns);
+    if (which.isSet) args ~= arg("which", which);
     return callR("base::.getNamespaceInfo", args);
   }
 }
@@ -287,7 +287,7 @@ struct getRequiredPackages {
   RData send() {
     NamedArg[] args;
     if (file !is null) args ~= arg("file", file);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
     if (quietly != -1) args ~= arg("quietly", quietly != 0);
     if (useImports != -1) args ~= arg("useImports", useImports != 0);
     return callR("base::.getRequiredPackages", args);
@@ -303,9 +303,9 @@ struct getRequiredPackages2 {
 
   RData send() {
     NamedArg[] args;
-    if (pkgInfo.data !is null) args ~= arg("pkgInfo", pkgInfo);
+    if (pkgInfo.isSet) args ~= arg("pkgInfo", pkgInfo);
     if (quietly != -1) args ~= arg("quietly", quietly != 0);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
     if (useImports != -1) args ~= arg("useImports", useImports != 0);
     return callR("base::.getRequiredPackages2", args);
   }
@@ -319,9 +319,9 @@ struct gt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (i.data !is null) args ~= arg("i", i);
-    if (j.data !is null) args ~= arg("j", j);
+    if (x.isSet) args ~= arg("x", x);
+    if (i.isSet) args ~= arg("i", i);
+    if (j.isSet) args ~= arg("j", j);
     return callR("base::.gt", args);
   }
 }
@@ -333,8 +333,8 @@ struct gtn {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (strictly.data !is null) args ~= arg("strictly", strictly);
+    if (x.isSet) args ~= arg("x", x);
+    if (strictly.isSet) args ~= arg("strictly", strictly);
     return callR("base::.gtn", args);
   }
 }
@@ -345,7 +345,7 @@ struct isMethodsDispatchOn {
 
   RData send() {
     NamedArg[] args;
-    if (onOff.data !is null) args ~= arg("onOff", onOff);
+    if (onOff.isSet) args ~= arg("onOff", onOff);
     return callR("base::.isMethodsDispatchOn", args);
   }
 }
@@ -360,8 +360,8 @@ struct kronecker_2 {
 
   RData send() {
     NamedArg[] args;
-    if (X.data !is null) args ~= arg("X", X);
-    if (Y.data !is null) args ~= arg("Y", Y);
+    if (X.isSet) args ~= arg("X", X);
+    if (Y.isSet) args ~= arg("Y", Y);
     if (FUN !is null) args ~= arg("FUN", FUN);
     if (makeDimnames != -1) args ~= arg("make.dimnames", makeDimnames != 0);
     args ~= dots;
@@ -378,10 +378,10 @@ struct make_numeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (strict != -1) args ~= arg("strict", strict != 0);
-    if (regexp.data !is null) args ~= arg("regexp", regexp);
-    if (classes.data !is null) args ~= arg("classes", classes);
+    if (regexp.isSet) args ~= arg("regexp", regexp);
+    if (classes.isSet) args ~= arg("classes", classes);
     return callR("base::.make_numeric_version", args);
   }
 }
@@ -394,9 +394,9 @@ struct maskedMsg {
 
   RData send() {
     NamedArg[] args;
-    if (same.data !is null) args ~= arg("same", same);
-    if (pkg.data !is null) args ~= arg("pkg", pkg);
-    if (by.data !is null) args ~= arg("by", by);
+    if (same.isSet) args ~= arg("same", same);
+    if (pkg.isSet) args ~= arg("pkg", pkg);
+    if (by.isSet) args ~= arg("by", by);
     return callR("base::.maskedMsg", args);
   }
 }
@@ -408,8 +408,8 @@ struct mergeExportMethods {
 
   RData send() {
     NamedArg[] args;
-    if (new_.data !is null) args ~= arg("new", new_);
-    if (ns.data !is null) args ~= arg("ns", ns);
+    if (new_.isSet) args ~= arg("new", new_);
+    if (ns.isSet) args ~= arg("ns", ns);
     return callR("base::.mergeExportMethods", args);
   }
 }
@@ -422,9 +422,9 @@ struct mergeImportMethods {
 
   RData send() {
     NamedArg[] args;
-    if (impenv.data !is null) args ~= arg("impenv", impenv);
-    if (expenv.data !is null) args ~= arg("expenv", expenv);
-    if (metaname.data !is null) args ~= arg("metaname", metaname);
+    if (impenv.isSet) args ~= arg("impenv", impenv);
+    if (expenv.isSet) args ~= arg("expenv", expenv);
+    if (metaname.isSet) args ~= arg("metaname", metaname);
     return callR("base::.mergeImportMethods", args);
   }
 }
@@ -437,8 +437,8 @@ struct POSIXct {
 
   RData send() {
     NamedArg[] args;
-    if (xx.data !is null) args ~= arg("xx", xx);
-    if (tz.data !is null) args ~= arg("tz", tz);
+    if (xx.isSet) args ~= arg("xx", xx);
+    if (tz.isSet) args ~= arg("tz", tz);
     if (cl !is null) args ~= arg("cl", cl);
     return callR("base::.POSIXct", args);
   }
@@ -452,8 +452,8 @@ struct POSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (xx.data !is null) args ~= arg("xx", xx);
-    if (tz.data !is null) args ~= arg("tz", tz);
+    if (xx.isSet) args ~= arg("xx", xx);
+    if (tz.isSet) args ~= arg("tz", tz);
     if (cl !is null) args ~= arg("cl", cl);
     return callR("base::.POSIXlt", args);
   }
@@ -465,7 +465,7 @@ struct primTrace {
 
   RData send() {
     NamedArg[] args;
-    if (obj.data !is null) args ~= arg("obj", obj);
+    if (obj.isSet) args ~= arg("obj", obj);
     return callR("base::.primTrace", args);
   }
 }
@@ -476,7 +476,7 @@ struct primUntrace {
 
   RData send() {
     NamedArg[] args;
-    if (obj.data !is null) args ~= arg("obj", obj);
+    if (obj.isSet) args ~= arg("obj", obj);
     return callR("base::.primUntrace", args);
   }
 }
@@ -487,7 +487,7 @@ struct rmpkg {
 
   RData send() {
     NamedArg[] args;
-    if (pkg.data !is null) args ~= arg("pkg", pkg);
+    if (pkg.isSet) args ~= arg("pkg", pkg);
     return callR("base::.rmpkg", args);
   }
 }
@@ -499,7 +499,7 @@ struct row_names_info {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(type)) args ~= arg("type", type);
     return callR("base::.row_names_info", args);
   }
@@ -512,8 +512,8 @@ struct set_ops_need_as_vector {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     return callR("base::.set_ops_need_as_vector", args);
   }
 }
@@ -524,7 +524,7 @@ struct set_row_names {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
+    if (n.isSet) args ~= arg("n", n);
     return callR("base::.set_row_names", args);
   }
 }
@@ -536,7 +536,7 @@ struct subset {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::.subset", args);
   }
@@ -549,7 +549,7 @@ struct subset2 {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::.subset2", args);
   }
@@ -561,7 +561,7 @@ struct TAOCP1997init {
 
   RData send() {
     NamedArg[] args;
-    if (seed.data !is null) args ~= arg("seed", seed);
+    if (seed.isSet) args ~= arg("seed", seed);
     return callR("base::.TAOCP1997init", args);
   }
 }
@@ -576,11 +576,11 @@ struct asDataFrameComplex {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
+    if (x.isSet) args ~= arg("x", x);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
-    if (nm.data !is null) args ~= arg("nm", nm);
+    if (nm.isSet) args ~= arg("nm", nm);
     return callR("base::as.data.frame.complex", args);
   }
 }
@@ -595,11 +595,11 @@ struct asDataFrameDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
+    if (x.isSet) args ~= arg("x", x);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
-    if (nm.data !is null) args ~= arg("nm", nm);
+    if (nm.isSet) args ~= arg("nm", nm);
     return callR("base::as.data.frame.Date", args);
   }
 }
@@ -614,11 +614,11 @@ struct asDataFrameDifftime {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
+    if (x.isSet) args ~= arg("x", x);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
-    if (nm.data !is null) args ~= arg("nm", nm);
+    if (nm.isSet) args ~= arg("nm", nm);
     return callR("base::as.data.frame.difftime", args);
   }
 }
@@ -633,11 +633,11 @@ struct asDataFrameFactor {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
+    if (x.isSet) args ~= arg("x", x);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
-    if (nm.data !is null) args ~= arg("nm", nm);
+    if (nm.isSet) args ~= arg("nm", nm);
     return callR("base::as.data.frame.factor", args);
   }
 }
@@ -652,11 +652,11 @@ struct asDataFrameInteger {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
+    if (x.isSet) args ~= arg("x", x);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
-    if (nm.data !is null) args ~= arg("nm", nm);
+    if (nm.isSet) args ~= arg("nm", nm);
     return callR("base::as.data.frame.integer", args);
   }
 }
@@ -671,11 +671,11 @@ struct asDataFrameLogical {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
+    if (x.isSet) args ~= arg("x", x);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
-    if (nm.data !is null) args ~= arg("nm", nm);
+    if (nm.isSet) args ~= arg("nm", nm);
     return callR("base::as.data.frame.logical", args);
   }
 }
@@ -690,11 +690,11 @@ struct asDataFrameNoquote {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
+    if (x.isSet) args ~= arg("x", x);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
-    if (nm.data !is null) args ~= arg("nm", nm);
+    if (nm.isSet) args ~= arg("nm", nm);
     return callR("base::as.data.frame.noquote", args);
   }
 }
@@ -709,11 +709,11 @@ struct asDataFrameNumeric {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
+    if (x.isSet) args ~= arg("x", x);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
-    if (nm.data !is null) args ~= arg("nm", nm);
+    if (nm.isSet) args ~= arg("nm", nm);
     return callR("base::as.data.frame.numeric", args);
   }
 }
@@ -728,11 +728,11 @@ struct asDataFrameNumeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
+    if (x.isSet) args ~= arg("x", x);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
-    if (nm.data !is null) args ~= arg("nm", nm);
+    if (nm.isSet) args ~= arg("nm", nm);
     return callR("base::as.data.frame.numeric_version", args);
   }
 }
@@ -747,11 +747,11 @@ struct asDataFrameOrdered {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
+    if (x.isSet) args ~= arg("x", x);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
-    if (nm.data !is null) args ~= arg("nm", nm);
+    if (nm.isSet) args ~= arg("nm", nm);
     return callR("base::as.data.frame.ordered", args);
   }
 }
@@ -766,11 +766,11 @@ struct asDataFramePOSIXct {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
+    if (x.isSet) args ~= arg("x", x);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
-    if (nm.data !is null) args ~= arg("nm", nm);
+    if (nm.isSet) args ~= arg("nm", nm);
     return callR("base::as.data.frame.POSIXct", args);
   }
 }
@@ -785,11 +785,11 @@ struct asDataFrameRaw {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
+    if (x.isSet) args ~= arg("x", x);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
-    if (nm.data !is null) args ~= arg("nm", nm);
+    if (nm.isSet) args ~= arg("nm", nm);
     return callR("base::as.data.frame.raw", args);
   }
 }
@@ -801,7 +801,7 @@ struct asNamespace {
 
   RData send() {
     NamedArg[] args;
-    if (ns.data !is null) args ~= arg("ns", ns);
+    if (ns.isSet) args ~= arg("ns", ns);
     if (baseOK != -1) args ~= arg("base.OK", baseOK != 0);
     return callR("base::asNamespace", args);
   }
@@ -821,7 +821,7 @@ struct findPackageEnv {
 
   RData send() {
     NamedArg[] args;
-    if (info.data !is null) args ~= arg("info", info);
+    if (info.isSet) args ~= arg("info", info);
     return callR("base::findPackageEnv", args);
   }
 }
@@ -833,7 +833,7 @@ struct getCallingDLL {
 
   RData send() {
     NamedArg[] args;
-    if (f.data !is null) args ~= arg("f", f);
+    if (f.isSet) args ~= arg("f", f);
     if (doStop != -1) args ~= arg("doStop", doStop != 0);
     return callR("base::getCallingDLL", args);
   }
@@ -845,7 +845,7 @@ struct getCallingDLLe {
 
   RData send() {
     NamedArg[] args;
-    if (e.data !is null) args ~= arg("e", e);
+    if (e.isSet) args ~= arg("e", e);
     return callR("base::getCallingDLLe", args);
   }
 }
@@ -857,8 +857,8 @@ struct getExportedValue {
 
   RData send() {
     NamedArg[] args;
-    if (ns.data !is null) args ~= arg("ns", ns);
-    if (name.data !is null) args ~= arg("name", name);
+    if (ns.isSet) args ~= arg("ns", ns);
+    if (name.isSet) args ~= arg("name", name);
     return callR("base::getExportedValue", args);
   }
 }
@@ -869,7 +869,7 @@ struct getNamespace_2 {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     return callR("base::getNamespace", args);
   }
 }
@@ -880,7 +880,7 @@ struct getNamespaceExports {
 
   RData send() {
     NamedArg[] args;
-    if (ns.data !is null) args ~= arg("ns", ns);
+    if (ns.isSet) args ~= arg("ns", ns);
     return callR("base::getNamespaceExports", args);
   }
 }
@@ -891,7 +891,7 @@ struct getNamespaceImports {
 
   RData send() {
     NamedArg[] args;
-    if (ns.data !is null) args ~= arg("ns", ns);
+    if (ns.isSet) args ~= arg("ns", ns);
     return callR("base::getNamespaceImports", args);
   }
 }
@@ -903,8 +903,8 @@ struct getNamespaceInfo_2 {
 
   RData send() {
     NamedArg[] args;
-    if (ns.data !is null) args ~= arg("ns", ns);
-    if (which.data !is null) args ~= arg("which", which);
+    if (ns.isSet) args ~= arg("ns", ns);
+    if (which.isSet) args ~= arg("which", which);
     return callR("base::getNamespaceInfo", args);
   }
 }
@@ -915,7 +915,7 @@ struct getNamespaceName {
 
   RData send() {
     NamedArg[] args;
-    if (ns.data !is null) args ~= arg("ns", ns);
+    if (ns.isSet) args ~= arg("ns", ns);
     return callR("base::getNamespaceName", args);
   }
 }
@@ -926,7 +926,7 @@ struct getNamespaceUsers {
 
   RData send() {
     NamedArg[] args;
-    if (ns.data !is null) args ~= arg("ns", ns);
+    if (ns.isSet) args ~= arg("ns", ns);
     return callR("base::getNamespaceUsers", args);
   }
 }
@@ -937,7 +937,7 @@ struct getNamespaceVersion {
 
   RData send() {
     NamedArg[] args;
-    if (ns.data !is null) args ~= arg("ns", ns);
+    if (ns.isSet) args ~= arg("ns", ns);
     return callR("base::getNamespaceVersion", args);
   }
 }
@@ -951,10 +951,10 @@ struct importIntoEnv {
 
   RData send() {
     NamedArg[] args;
-    if (impenv.data !is null) args ~= arg("impenv", impenv);
-    if (impnames.data !is null) args ~= arg("impnames", impnames);
-    if (expenv.data !is null) args ~= arg("expenv", expenv);
-    if (expnames.data !is null) args ~= arg("expnames", expnames);
+    if (impenv.isSet) args ~= arg("impenv", impenv);
+    if (impnames.isSet) args ~= arg("impnames", impnames);
+    if (expenv.isSet) args ~= arg("expenv", expenv);
+    if (expnames.isSet) args ~= arg("expnames", expnames);
     return callR("base::importIntoEnv", args);
   }
 }
@@ -973,7 +973,7 @@ struct isBaseNamespace {
 
   RData send() {
     NamedArg[] args;
-    if (ns.data !is null) args ~= arg("ns", ns);
+    if (ns.isSet) args ~= arg("ns", ns);
     return callR("base::isBaseNamespace", args);
   }
 }
@@ -984,7 +984,7 @@ struct isNamespace {
 
   RData send() {
     NamedArg[] args;
-    if (ns.data !is null) args ~= arg("ns", ns);
+    if (ns.isSet) args ~= arg("ns", ns);
     return callR("base::isNamespace", args);
   }
 }
@@ -997,9 +997,9 @@ struct lazyLoad {
 
   RData send() {
     NamedArg[] args;
-    if (filebase.data !is null) args ~= arg("filebase", filebase);
-    if (envir.data !is null) args ~= arg("envir", envir);
-    if (filter.data !is null) args ~= arg("filter", filter);
+    if (filebase.isSet) args ~= arg("filebase", filebase);
+    if (envir.isSet) args ~= arg("envir", envir);
+    if (filter.isSet) args ~= arg("filter", filter);
     return callR("base::lazyLoad", args);
   }
 }
@@ -1012,9 +1012,9 @@ struct lazyLoadDBexec {
 
   RData send() {
     NamedArg[] args;
-    if (filebase.data !is null) args ~= arg("filebase", filebase);
-    if (fun.data !is null) args ~= arg("fun", fun);
-    if (filter.data !is null) args ~= arg("filter", filter);
+    if (filebase.isSet) args ~= arg("filebase", filebase);
+    if (fun.isSet) args ~= arg("fun", fun);
+    if (filter.isSet) args ~= arg("filter", filter);
     return callR("base::lazyLoadDBexec", args);
   }
 }
@@ -1028,10 +1028,10 @@ struct lazyLoadDBfetch {
 
   RData send() {
     NamedArg[] args;
-    if (key.data !is null) args ~= arg("key", key);
-    if (file.data !is null) args ~= arg("file", file);
-    if (compressed.data !is null) args ~= arg("compressed", compressed);
-    if (hook.data !is null) args ~= arg("hook", hook);
+    if (key.isSet) args ~= arg("key", key);
+    if (file.isSet) args ~= arg("file", file);
+    if (compressed.isSet) args ~= arg("compressed", compressed);
+    if (hook.isSet) args ~= arg("hook", hook);
     return callR("base::lazyLoadDBfetch", args);
   }
 }
@@ -1051,8 +1051,8 @@ struct namespaceExport {
 
   RData send() {
     NamedArg[] args;
-    if (ns.data !is null) args ~= arg("ns", ns);
-    if (vars.data !is null) args ~= arg("vars", vars);
+    if (ns.isSet) args ~= arg("ns", ns);
+    if (vars.isSet) args ~= arg("vars", vars);
     return callR("base::namespaceExport", args);
   }
 }
@@ -1066,10 +1066,10 @@ struct namespaceImport {
 
   RData send() {
     NamedArg[] args;
-    if (self.data !is null) args ~= arg("self", self);
+    if (self.isSet) args ~= arg("self", self);
     args ~= dots;
-    if (from.data !is null) args ~= arg("from", from);
-    if (except.data !is null) args ~= arg("except", except);
+    if (from.isSet) args ~= arg("from", from);
+    if (except.isSet) args ~= arg("except", except);
     return callR("base::namespaceImport", args);
   }
 }
@@ -1083,10 +1083,10 @@ struct namespaceImportClasses {
 
   RData send() {
     NamedArg[] args;
-    if (self.data !is null) args ~= arg("self", self);
-    if (ns.data !is null) args ~= arg("ns", ns);
-    if (vars.data !is null) args ~= arg("vars", vars);
-    if (from.data !is null) args ~= arg("from", from);
+    if (self.isSet) args ~= arg("self", self);
+    if (ns.isSet) args ~= arg("ns", ns);
+    if (vars.isSet) args ~= arg("vars", vars);
+    if (from.isSet) args ~= arg("from", from);
     return callR("base::namespaceImportClasses", args);
   }
 }
@@ -1103,13 +1103,13 @@ struct namespaceImportFrom {
 
   RData send() {
     NamedArg[] args;
-    if (self.data !is null) args ~= arg("self", self);
-    if (ns.data !is null) args ~= arg("ns", ns);
-    if (vars.data !is null) args ~= arg("vars", vars);
-    if (generics.data !is null) args ~= arg("generics", generics);
-    if (packages.data !is null) args ~= arg("packages", packages);
+    if (self.isSet) args ~= arg("self", self);
+    if (ns.isSet) args ~= arg("ns", ns);
+    if (vars.isSet) args ~= arg("vars", vars);
+    if (generics.isSet) args ~= arg("generics", generics);
+    if (packages.isSet) args ~= arg("packages", packages);
     if (from !is null) args ~= arg("from", from);
-    if (except.data !is null) args ~= arg("except", except);
+    if (except.isSet) args ~= arg("except", except);
     return callR("base::namespaceImportFrom", args);
   }
 }
@@ -1123,10 +1123,10 @@ struct namespaceImportMethods {
 
   RData send() {
     NamedArg[] args;
-    if (self.data !is null) args ~= arg("self", self);
-    if (ns.data !is null) args ~= arg("ns", ns);
-    if (vars.data !is null) args ~= arg("vars", vars);
-    if (from.data !is null) args ~= arg("from", from);
+    if (self.isSet) args ~= arg("self", self);
+    if (ns.isSet) args ~= arg("ns", ns);
+    if (vars.isSet) args ~= arg("vars", vars);
+    if (from.isSet) args ~= arg("from", from);
     return callR("base::namespaceImportMethods", args);
   }
 }
@@ -1138,8 +1138,8 @@ struct packageHasNamespace {
 
   RData send() {
     NamedArg[] args;
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (packageLib.data !is null) args ~= arg("package.lib", packageLib);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (packageLib.isSet) args ~= arg("package.lib", packageLib);
     return callR("base::packageHasNamespace", args);
   }
 }
@@ -1152,8 +1152,8 @@ struct parseNamespaceFile {
 
   RData send() {
     NamedArg[] args;
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (packageLib.data !is null) args ~= arg("package.lib", packageLib);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (packageLib.isSet) args ~= arg("package.lib", packageLib);
     if (mustExist != -1) args ~= arg("mustExist", mustExist != 0);
     return callR("base::parseNamespaceFile", args);
   }
@@ -1168,10 +1168,10 @@ struct registerS3method {
 
   RData send() {
     NamedArg[] args;
-    if (genname.data !is null) args ~= arg("genname", genname);
-    if (class_.data !is null) args ~= arg("class", class_);
-    if (method.data !is null) args ~= arg("method", method);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (genname.isSet) args ~= arg("genname", genname);
+    if (class_.isSet) args ~= arg("class", class_);
+    if (method.isSet) args ~= arg("method", method);
+    if (envir.isSet) args ~= arg("envir", envir);
     return callR("base::registerS3method", args);
   }
 }
@@ -1184,9 +1184,9 @@ struct registerS3methods {
 
   RData send() {
     NamedArg[] args;
-    if (info.data !is null) args ~= arg("info", info);
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (env.data !is null) args ~= arg("env", env);
+    if (info.isSet) args ~= arg("info", info);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (env.isSet) args ~= arg("env", env);
     return callR("base::registerS3methods", args);
   }
 }
@@ -1199,9 +1199,9 @@ struct setNamespaceInfo {
 
   RData send() {
     NamedArg[] args;
-    if (ns.data !is null) args ~= arg("ns", ns);
-    if (which.data !is null) args ~= arg("which", which);
-    if (val.data !is null) args ~= arg("val", val);
+    if (ns.isSet) args ~= arg("ns", ns);
+    if (which.isSet) args ~= arg("which", which);
+    if (val.isSet) args ~= arg("val", val);
     return callR("base::setNamespaceInfo", args);
   }
 }
@@ -1213,8 +1213,8 @@ struct sysLoadImage {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
-    if (quiet.data !is null) args ~= arg("quiet", quiet);
+    if (name.isSet) args ~= arg("name", name);
+    if (quiet.isSet) args ~= arg("quiet", quiet);
     return callR("base::sys.load.image", args);
   }
 }
@@ -1225,7 +1225,7 @@ struct sysSaveImage {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     return callR("base::sys.save.image", args);
   }
 }
@@ -1249,9 +1249,9 @@ struct xpdrowsDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (oldRows.data !is null) args ~= arg("old.rows", oldRows);
-    if (newRows.data !is null) args ~= arg("new.rows", newRows);
+    if (x.isSet) args ~= arg("x", x);
+    if (oldRows.isSet) args ~= arg("old.rows", oldRows);
+    if (newRows.isSet) args ~= arg("new.rows", newRows);
     return callR("base::xpdrows.data.frame", args);
   }
 }

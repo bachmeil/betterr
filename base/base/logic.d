@@ -47,7 +47,7 @@ struct anyDuplicated {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     args ~= dots;
     return callR("base::anyDuplicated", args);
@@ -64,7 +64,7 @@ struct anyDuplicatedArray {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     if (!isNaN(MARGIN)) args ~= arg("MARGIN", MARGIN);
     if (fromLast != -1) args ~= arg("fromLast", fromLast != 0);
@@ -82,7 +82,7 @@ struct anyDuplicatedDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     if (fromLast != -1) args ~= arg("fromLast", fromLast != 0);
     args ~= dots;
@@ -99,7 +99,7 @@ struct anyDuplicatedDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     if (fromLast != -1) args ~= arg("fromLast", fromLast != 0);
     args ~= dots;
@@ -117,7 +117,7 @@ struct anyDuplicatedMatrix {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     if (!isNaN(MARGIN)) args ~= arg("MARGIN", MARGIN);
     if (fromLast != -1) args ~= arg("fromLast", fromLast != 0);
@@ -135,9 +135,9 @@ struct arrayInd {
 
   RData send() {
     NamedArg[] args;
-    if (ind.data !is null) args ~= arg("ind", ind);
-    if (dim.data !is null) args ~= arg(".dim", dim);
-    if (dimnames.data !is null) args ~= arg(".dimnames", dimnames);
+    if (ind.isSet) args ~= arg("ind", ind);
+    if (dim.isSet) args ~= arg(".dim", dim);
+    if (dimnames.isSet) args ~= arg(".dimnames", dimnames);
     if (useNames != -1) args ~= arg("useNames", useNames != 0);
     return callR("base::arrayInd", args);
   }
@@ -150,8 +150,8 @@ struct bitwAnd {
 
   RData send() {
     NamedArg[] args;
-    if (a.data !is null) args ~= arg("a", a);
-    if (b.data !is null) args ~= arg("b", b);
+    if (a.isSet) args ~= arg("a", a);
+    if (b.isSet) args ~= arg("b", b);
     return callR("base::bitwAnd", args);
   }
 }
@@ -162,7 +162,7 @@ struct bitwNot {
 
   RData send() {
     NamedArg[] args;
-    if (a.data !is null) args ~= arg("a", a);
+    if (a.isSet) args ~= arg("a", a);
     return callR("base::bitwNot", args);
   }
 }
@@ -174,8 +174,8 @@ struct bitwOr {
 
   RData send() {
     NamedArg[] args;
-    if (a.data !is null) args ~= arg("a", a);
-    if (b.data !is null) args ~= arg("b", b);
+    if (a.isSet) args ~= arg("a", a);
+    if (b.isSet) args ~= arg("b", b);
     return callR("base::bitwOr", args);
   }
 }
@@ -187,8 +187,8 @@ struct bitwShiftL {
 
   RData send() {
     NamedArg[] args;
-    if (a.data !is null) args ~= arg("a", a);
-    if (n.data !is null) args ~= arg("n", n);
+    if (a.isSet) args ~= arg("a", a);
+    if (n.isSet) args ~= arg("n", n);
     return callR("base::bitwShiftL", args);
   }
 }
@@ -200,8 +200,8 @@ struct bitwShiftR {
 
   RData send() {
     NamedArg[] args;
-    if (a.data !is null) args ~= arg("a", a);
-    if (n.data !is null) args ~= arg("n", n);
+    if (a.isSet) args ~= arg("a", a);
+    if (n.isSet) args ~= arg("n", n);
     return callR("base::bitwShiftR", args);
   }
 }
@@ -213,8 +213,8 @@ struct bitwXor {
 
   RData send() {
     NamedArg[] args;
-    if (a.data !is null) args ~= arg("a", a);
-    if (b.data !is null) args ~= arg("b", b);
+    if (a.isSet) args ~= arg("a", a);
+    if (b.isSet) args ~= arg("b", b);
     return callR("base::bitwXor", args);
   }
 }
@@ -227,7 +227,7 @@ struct duplicated {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     args ~= dots;
     return callR("base::duplicated", args);
@@ -244,7 +244,7 @@ struct duplicatedArray {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     if (!isNaN(MARGIN)) args ~= arg("MARGIN", MARGIN);
     if (fromLast != -1) args ~= arg("fromLast", fromLast != 0);
@@ -262,7 +262,7 @@ struct duplicatedDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     if (fromLast != -1) args ~= arg("fromLast", fromLast != 0);
     args ~= dots;
@@ -280,10 +280,10 @@ struct duplicatedDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     if (fromLast != -1) args ~= arg("fromLast", fromLast != 0);
-    if (nmax.data !is null) args ~= arg("nmax", nmax);
+    if (nmax.isSet) args ~= arg("nmax", nmax);
     args ~= dots;
     return callR("base::duplicated.default", args);
   }
@@ -299,7 +299,7 @@ struct duplicatedMatrix {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     if (!isNaN(MARGIN)) args ~= arg("MARGIN", MARGIN);
     if (fromLast != -1) args ~= arg("fromLast", fromLast != 0);
@@ -316,9 +316,9 @@ struct ifelse {
 
   RData send() {
     NamedArg[] args;
-    if (test.data !is null) args ~= arg("test", test);
-    if (yes.data !is null) args ~= arg("yes", yes);
-    if (no.data !is null) args ~= arg("no", no);
+    if (test.isSet) args ~= arg("test", test);
+    if (yes.isSet) args ~= arg("yes", yes);
+    if (no.isSet) args ~= arg("no", no);
     return callR("base::ifelse", args);
   }
 }
@@ -329,7 +329,7 @@ struct isFALSE {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::isFALSE", args);
   }
 }
@@ -340,7 +340,7 @@ struct isTRUE {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::isTRUE", args);
   }
 }
@@ -353,7 +353,7 @@ struct which {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (arrInd != -1) args ~= arg("arr.ind", arrInd != 0);
     if (useNames != -1) args ~= arg("useNames", useNames != 0);
     return callR("base::which", args);
@@ -367,8 +367,8 @@ struct xor {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     return callR("base::xor", args);
   }
 }

@@ -19,7 +19,7 @@ struct julian {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::julian", args);
   }
@@ -33,8 +33,8 @@ struct julianDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (origin.data !is null) args ~= arg("origin", origin);
+    if (x.isSet) args ~= arg("x", x);
+    if (origin.isSet) args ~= arg("origin", origin);
     args ~= dots;
     return callR("base::julian.Date", args);
   }
@@ -48,8 +48,8 @@ struct julianPOSIXt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (origin.data !is null) args ~= arg("origin", origin);
+    if (x.isSet) args ~= arg("x", x);
+    if (origin.isSet) args ~= arg("origin", origin);
     args ~= dots;
     return callR("base::julian.POSIXt", args);
   }
@@ -62,8 +62,8 @@ struct months {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (abbreviate.data !is null) args ~= arg("abbreviate", abbreviate);
+    if (x.isSet) args ~= arg("x", x);
+    if (abbreviate.isSet) args ~= arg("abbreviate", abbreviate);
     return callR("base::months", args);
   }
 }
@@ -75,7 +75,7 @@ struct monthsDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (abbreviate != -1) args ~= arg("abbreviate", abbreviate != 0);
     return callR("base::months.Date", args);
   }
@@ -88,7 +88,7 @@ struct monthsPOSIXt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (abbreviate != -1) args ~= arg("abbreviate", abbreviate != 0);
     return callR("base::months.POSIXt", args);
   }
@@ -101,8 +101,8 @@ struct quarters {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (abbreviate.data !is null) args ~= arg("abbreviate", abbreviate);
+    if (x.isSet) args ~= arg("x", x);
+    if (abbreviate.isSet) args ~= arg("abbreviate", abbreviate);
     return callR("base::quarters", args);
   }
 }
@@ -114,7 +114,7 @@ struct quartersDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::quarters.Date", args);
   }
@@ -127,7 +127,7 @@ struct quartersPOSIXt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::quarters.POSIXt", args);
   }
@@ -140,7 +140,7 @@ struct roundDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::round.Date", args);
   }
@@ -153,7 +153,7 @@ struct roundPOSIXt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (units !is null) args ~= arg("units", units);
     return callR("base::round.POSIXt", args);
   }
@@ -167,7 +167,7 @@ struct truncDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (units !is null) args ~= arg("units", units);
     args ~= dots;
     return callR("base::trunc.Date", args);
@@ -182,7 +182,7 @@ struct truncPOSIXt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (units !is null) args ~= arg("units", units);
     args ~= dots;
     return callR("base::trunc.POSIXt", args);
@@ -196,8 +196,8 @@ struct weekdays {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (abbreviate.data !is null) args ~= arg("abbreviate", abbreviate);
+    if (x.isSet) args ~= arg("x", x);
+    if (abbreviate.isSet) args ~= arg("abbreviate", abbreviate);
     return callR("base::weekdays", args);
   }
 }
@@ -209,7 +209,7 @@ struct weekdaysDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (abbreviate != -1) args ~= arg("abbreviate", abbreviate != 0);
     return callR("base::weekdays.Date", args);
   }
@@ -222,7 +222,7 @@ struct weekdaysPOSIXt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (abbreviate != -1) args ~= arg("abbreviate", abbreviate != 0);
     return callR("base::weekdays.POSIXt", args);
   }

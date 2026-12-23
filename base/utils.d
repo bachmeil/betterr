@@ -20,8 +20,8 @@ struct AtNames {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
+    if (x.isSet) args ~= arg("x", x);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
     return callR("utils::.AtNames", args);
   }
 }
@@ -33,8 +33,8 @@ struct checkHT {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
-    if (d.data !is null) args ~= arg("d", d);
+    if (n.isSet) args ~= arg("n", n);
+    if (d.isSet) args ~= arg("d", d);
     return callR("utils::.checkHT", args);
   }
 }
@@ -46,8 +46,8 @@ struct DollarNames {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
+    if (x.isSet) args ~= arg("x", x);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
     return callR("utils::.DollarNames", args);
   }
 }
@@ -58,7 +58,7 @@ struct RtangleCodeLabel {
 
   RData send() {
     NamedArg[] args;
-    if (chunk.data !is null) args ~= arg("chunk", chunk);
+    if (chunk.isSet) args ~= arg("chunk", chunk);
     return callR("utils::.RtangleCodeLabel", args);
   }
 }
@@ -74,9 +74,9 @@ struct S3methods {
 
   RData send() {
     NamedArg[] args;
-    if (genericFunction.data !is null) args ~= arg("generic.function", genericFunction);
-    if (class_.data !is null) args ~= arg("class", class_);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (genericFunction.isSet) args ~= arg("generic.function", genericFunction);
+    if (class_.isSet) args ~= arg("class", class_);
+    if (envir.isSet) args ~= arg("envir", envir);
     if (allNames != -1) args ~= arg("all.names", allNames != 0);
     if (dropPath != -1) args ~= arg("dropPath", dropPath != 0);
     if (useEnv != -1) args ~= arg("useEnv", useEnv != 0);
@@ -97,12 +97,12 @@ struct adist {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
-    if (costs.data !is null) args ~= arg("costs", costs);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (costs.isSet) args ~= arg("costs", costs);
     if (counts != -1) args ~= arg("counts", counts != 0);
     if (fixed != -1) args ~= arg("fixed", fixed != 0);
-    if (partial.data !is null) args ~= arg("partial", partial);
+    if (partial.isSet) args ~= arg("partial", partial);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
     if (useBytes != -1) args ~= arg("useBytes", useBytes != 0);
     return callR("utils::adist", args);
@@ -127,7 +127,7 @@ struct apropos {
 
   RData send() {
     NamedArg[] args;
-    if (what.data !is null) args ~= arg("what", what);
+    if (what.isSet) args ~= arg("what", what);
     if (where != -1) args ~= arg("where", where != 0);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
     if (dot_internals != -1) args ~= arg("dot_internals", dot_internals != 0);
@@ -148,10 +148,10 @@ struct aregexec {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
-    if (text.data !is null) args ~= arg("text", text);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
+    if (text.isSet) args ~= arg("text", text);
     if (!isNaN(maxDistance)) args ~= arg("max.distance", maxDistance);
-    if (costs.data !is null) args ~= arg("costs", costs);
+    if (costs.isSet) args ~= arg("costs", costs);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
     if (fixed != -1) args ~= arg("fixed", fixed != 0);
     if (useBytes != -1) args ~= arg("useBytes", useBytes != 0);
@@ -165,7 +165,7 @@ struct argsAnywhere {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("utils::argsAnywhere", args);
   }
 }
@@ -176,7 +176,7 @@ struct asPerson {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("utils::as.person", args);
   }
 }
@@ -187,7 +187,7 @@ struct asPersonList {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("utils::as.personList", args);
   }
 }
@@ -198,7 +198,7 @@ struct asRelistable {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("utils::as.relistable", args);
   }
 }
@@ -209,7 +209,7 @@ struct asRoman {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("utils::as.roman", args);
   }
 }
@@ -220,7 +220,7 @@ struct asDateBuilt {
 
   RData send() {
     NamedArg[] args;
-    if (built.data !is null) args ~= arg("built", built);
+    if (built.isSet) args ~= arg("built", built);
     return callR("utils::asDateBuilt", args);
   }
 }
@@ -234,9 +234,9 @@ struct askYesNo {
 
   RData send() {
     NamedArg[] args;
-    if (msg.data !is null) args ~= arg("msg", msg);
+    if (msg.isSet) args ~= arg("msg", msg);
     if (default_ != -1) args ~= arg("default", default_ != 0);
-    if (prompts.data !is null) args ~= arg("prompts", prompts);
+    if (prompts.isSet) args ~= arg("prompts", prompts);
     args ~= dots;
     return callR("utils::askYesNo", args);
   }
@@ -253,12 +253,12 @@ struct aspell {
 
   RData send() {
     NamedArg[] args;
-    if (files.data !is null) args ~= arg("files", files);
-    if (filter.data !is null) args ~= arg("filter", filter);
-    if (control.data !is null) args ~= arg("control", control);
+    if (files.isSet) args ~= arg("files", files);
+    if (filter.isSet) args ~= arg("filter", filter);
+    if (control.isSet) args ~= arg("control", control);
     if (encoding !is null) args ~= arg("encoding", encoding);
-    if (program.data !is null) args ~= arg("program", program);
-    if (dictionaries.data !is null) args ~= arg("dictionaries", dictionaries);
+    if (program.isSet) args ~= arg("program", program);
+    if (dictionaries.isSet) args ~= arg("dictionaries", dictionaries);
     return callR("utils::aspell", args);
   }
 }
@@ -273,11 +273,11 @@ struct aspell_package_C_files {
 
   RData send() {
     NamedArg[] args;
-    if (dir.data !is null) args ~= arg("dir", dir);
-    if (ignore.data !is null) args ~= arg("ignore", ignore);
-    if (control.data !is null) args ~= arg("control", control);
-    if (program.data !is null) args ~= arg("program", program);
-    if (dictionaries.data !is null) args ~= arg("dictionaries", dictionaries);
+    if (dir.isSet) args ~= arg("dir", dir);
+    if (ignore.isSet) args ~= arg("ignore", ignore);
+    if (control.isSet) args ~= arg("control", control);
+    if (program.isSet) args ~= arg("program", program);
+    if (dictionaries.isSet) args ~= arg("dictionaries", dictionaries);
     return callR("utils::aspell_package_C_files", args);
   }
 }
@@ -292,11 +292,11 @@ struct aspell_package_R_files {
 
   RData send() {
     NamedArg[] args;
-    if (dir.data !is null) args ~= arg("dir", dir);
-    if (ignore.data !is null) args ~= arg("ignore", ignore);
-    if (control.data !is null) args ~= arg("control", control);
-    if (program.data !is null) args ~= arg("program", program);
-    if (dictionaries.data !is null) args ~= arg("dictionaries", dictionaries);
+    if (dir.isSet) args ~= arg("dir", dir);
+    if (ignore.isSet) args ~= arg("ignore", ignore);
+    if (control.isSet) args ~= arg("control", control);
+    if (program.isSet) args ~= arg("program", program);
+    if (dictionaries.isSet) args ~= arg("dictionaries", dictionaries);
     return callR("utils::aspell_package_R_files", args);
   }
 }
@@ -311,11 +311,11 @@ struct aspell_package_Rd_files {
 
   RData send() {
     NamedArg[] args;
-    if (dir.data !is null) args ~= arg("dir", dir);
+    if (dir.isSet) args ~= arg("dir", dir);
     if (drop !is null) args ~= arg("drop", drop);
-    if (control.data !is null) args ~= arg("control", control);
-    if (program.data !is null) args ~= arg("program", program);
-    if (dictionaries.data !is null) args ~= arg("dictionaries", dictionaries);
+    if (control.isSet) args ~= arg("control", control);
+    if (program.isSet) args ~= arg("program", program);
+    if (dictionaries.isSet) args ~= arg("dictionaries", dictionaries);
     return callR("utils::aspell_package_Rd_files", args);
   }
 }
@@ -329,10 +329,10 @@ struct aspell_package_vignettes {
 
   RData send() {
     NamedArg[] args;
-    if (dir.data !is null) args ~= arg("dir", dir);
-    if (control.data !is null) args ~= arg("control", control);
-    if (program.data !is null) args ~= arg("program", program);
-    if (dictionaries.data !is null) args ~= arg("dictionaries", dictionaries);
+    if (dir.isSet) args ~= arg("dir", dir);
+    if (control.isSet) args ~= arg("control", control);
+    if (program.isSet) args ~= arg("program", program);
+    if (dictionaries.isSet) args ~= arg("dictionaries", dictionaries);
     return callR("utils::aspell_package_vignettes", args);
   }
 }
@@ -346,10 +346,10 @@ struct aspell_write_personal_dictionary_file {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (out_.data !is null) args ~= arg("out", out_);
+    if (x.isSet) args ~= arg("x", x);
+    if (out_.isSet) args ~= arg("out", out_);
     if (language !is null) args ~= arg("language", language);
-    if (program.data !is null) args ~= arg("program", program);
+    if (program.isSet) args ~= arg("program", program);
     return callR("utils::aspell_write_personal_dictionary_file", args);
   }
 }
@@ -361,8 +361,8 @@ struct assignInMyNamespace {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (value.data !is null) args ~= arg("value", value);
+    if (x.isSet) args ~= arg("x", x);
+    if (value.isSet) args ~= arg("value", value);
     return callR("utils::assignInMyNamespace", args);
   }
 }
@@ -377,11 +377,11 @@ struct assignInNamespace {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (value.data !is null) args ~= arg("value", value);
-    if (ns.data !is null) args ~= arg("ns", ns);
+    if (x.isSet) args ~= arg("x", x);
+    if (value.isSet) args ~= arg("value", value);
+    if (ns.isSet) args ~= arg("ns", ns);
     if (!isNaN(pos)) args ~= arg("pos", pos);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (envir.isSet) args ~= arg("envir", envir);
     return callR("utils::assignInNamespace", args);
   }
 }
@@ -403,15 +403,15 @@ struct availablePackages {
 
   RData send() {
     NamedArg[] args;
-    if (contriburl.data !is null) args ~= arg("contriburl", contriburl);
-    if (method.data !is null) args ~= arg("method", method);
-    if (fields.data !is null) args ~= arg("fields", fields);
-    if (type.data !is null) args ~= arg("type", type);
-    if (filters.data !is null) args ~= arg("filters", filters);
-    if (repos.data !is null) args ~= arg("repos", repos);
+    if (contriburl.isSet) args ~= arg("contriburl", contriburl);
+    if (method.isSet) args ~= arg("method", method);
+    if (fields.isSet) args ~= arg("fields", fields);
+    if (type.isSet) args ~= arg("type", type);
+    if (filters.isSet) args ~= arg("filters", filters);
+    if (repos.isSet) args ~= arg("repos", repos);
     if (ignore_repo_cache != -1) args ~= arg("ignore_repo_cache", ignore_repo_cache != 0);
-    if (max_repo_cache_age.data !is null) args ~= arg("max_repo_cache_age", max_repo_cache_age);
-    if (cache_user_dir.data !is null) args ~= arg("cache_user_dir", cache_user_dir);
+    if (max_repo_cache_age.isSet) args ~= arg("max_repo_cache_age", max_repo_cache_age);
+    if (cache_user_dir.isSet) args ~= arg("cache_user_dir", cache_user_dir);
     if (quiet != -1) args ~= arg("quiet", quiet != 0);
     if (verbose != -1) args ~= arg("verbose", verbose != 0);
     args ~= dots;
@@ -433,15 +433,15 @@ struct bibentry {
 
   RData send() {
     NamedArg[] args;
-    if (bibtype.data !is null) args ~= arg("bibtype", bibtype);
-    if (textVersion.data !is null) args ~= arg("textVersion", textVersion);
-    if (header.data !is null) args ~= arg("header", header);
-    if (footer.data !is null) args ~= arg("footer", footer);
-    if (key.data !is null) args ~= arg("key", key);
+    if (bibtype.isSet) args ~= arg("bibtype", bibtype);
+    if (textVersion.isSet) args ~= arg("textVersion", textVersion);
+    if (header.isSet) args ~= arg("header", header);
+    if (footer.isSet) args ~= arg("footer", footer);
+    if (key.isSet) args ~= arg("key", key);
     args ~= dots;
-    if (other.data !is null) args ~= arg("other", other);
-    if (mheader.data !is null) args ~= arg("mheader", mheader);
-    if (mfooter.data !is null) args ~= arg("mfooter", mfooter);
+    if (other.isSet) args ~= arg("other", other);
+    if (mheader.isSet) args ~= arg("mheader", mheader);
+    if (mfooter.isSet) args ~= arg("mfooter", mfooter);
     return callR("utils::bibentry", args);
   }
 }
@@ -452,7 +452,7 @@ struct bitstring {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("utils::bitstring", args);
   }
 }
@@ -470,13 +470,13 @@ struct browseEnv {
 
   RData send() {
     NamedArg[] args;
-    if (envir.data !is null) args ~= arg("envir", envir);
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
+    if (envir.isSet) args ~= arg("envir", envir);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
     if (excludepatt !is null) args ~= arg("excludepatt", excludepatt);
-    if (html.data !is null) args ~= arg("html", html);
+    if (html.isSet) args ~= arg("html", html);
     if (expanded != -1) args ~= arg("expanded", expanded != 0);
-    if (properties.data !is null) args ~= arg("properties", properties);
-    if (main.data !is null) args ~= arg("main", main);
+    if (properties.isSet) args ~= arg("properties", properties);
+    if (main.isSet) args ~= arg("main", main);
     if (debugMe != -1) args ~= arg("debugMe", debugMe != 0);
     return callR("utils::browseEnv", args);
   }
@@ -491,10 +491,10 @@ struct browseURL {
 
   RData send() {
     NamedArg[] args;
-    if (url.data !is null) args ~= arg("url", url);
-    if (browser.data !is null) args ~= arg("browser", browser);
+    if (url.isSet) args ~= arg("url", url);
+    if (browser.isSet) args ~= arg("browser", browser);
     if (encodeIfNeeded != -1) args ~= arg("encodeIfNeeded", encodeIfNeeded != 0);
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
     return callR("utils::browseURL", args);
   }
 }
@@ -507,8 +507,8 @@ struct browseVignettes {
 
   RData send() {
     NamedArg[] args;
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
     if (all != -1) args ~= arg("all", all != 0);
     return callR("utils::browseVignettes", args);
   }
@@ -526,10 +526,10 @@ struct bugReport {
   RData send() {
     NamedArg[] args;
     if (subject !is null) args ~= arg("subject", subject);
-    if (address.data !is null) args ~= arg("address", address);
+    if (address.isSet) args ~= arg("address", address);
     if (file !is null) args ~= arg("file", file);
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
     args ~= dots;
     return callR("utils::bug.report", args);
   }
@@ -546,7 +546,7 @@ struct captureOutput {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (file.data !is null) args ~= arg("file", file);
+    if (file.isSet) args ~= arg("file", file);
     if (append != -1) args ~= arg("append", append != 0);
     if (type !is null) args ~= arg("type", type);
     if (split != -1) args ~= arg("split", split != 0);
@@ -568,14 +568,14 @@ struct changedFiles {
 
   RData send() {
     NamedArg[] args;
-    if (before.data !is null) args ~= arg("before", before);
-    if (after.data !is null) args ~= arg("after", after);
-    if (path.data !is null) args ~= arg("path", path);
-    if (timestamp.data !is null) args ~= arg("timestamp", timestamp);
+    if (before.isSet) args ~= arg("before", before);
+    if (after.isSet) args ~= arg("after", after);
+    if (path.isSet) args ~= arg("path", path);
+    if (timestamp.isSet) args ~= arg("timestamp", timestamp);
     if (checkFileInfo !is null) args ~= arg("check.file.info", checkFileInfo);
-    if (md5sum.data !is null) args ~= arg("md5sum", md5sum);
-    if (digest.data !is null) args ~= arg("digest", digest);
-    if (fullNames.data !is null) args ~= arg("full.names", fullNames);
+    if (md5sum.isSet) args ~= arg("md5sum", md5sum);
+    if (digest.isSet) args ~= arg("digest", digest);
+    if (fullNames.isSet) args ~= arg("full.names", fullNames);
     args ~= dots;
     return callR("utils::changedFiles", args);
   }
@@ -588,8 +588,8 @@ struct charClass {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (class_.data !is null) args ~= arg("class", class_);
+    if (x.isSet) args ~= arg("x", x);
+    if (class_.isSet) args ~= arg("class", class_);
     return callR("utils::charClass", args);
   }
 }
@@ -600,7 +600,7 @@ struct checkCRAN {
 
   RData send() {
     NamedArg[] args;
-    if (method.data !is null) args ~= arg("method", method);
+    if (method.isSet) args ~= arg("method", method);
     return callR("utils::checkCRAN", args);
   }
 }
@@ -613,8 +613,8 @@ struct chooseBioCmirror {
 
   RData send() {
     NamedArg[] args;
-    if (graphics.data !is null) args ~= arg("graphics", graphics);
-    if (ind.data !is null) args ~= arg("ind", ind);
+    if (graphics.isSet) args ~= arg("graphics", graphics);
+    if (ind.isSet) args ~= arg("ind", ind);
     if (localOnly != -1) args ~= arg("local.only", localOnly != 0);
     return callR("utils::chooseBioCmirror", args);
   }
@@ -628,8 +628,8 @@ struct chooseCRANmirror {
 
   RData send() {
     NamedArg[] args;
-    if (graphics.data !is null) args ~= arg("graphics", graphics);
-    if (ind.data !is null) args ~= arg("ind", ind);
+    if (graphics.isSet) args ~= arg("graphics", graphics);
+    if (ind.isSet) args ~= arg("ind", ind);
     if (localOnly != -1) args ~= arg("local.only", localOnly != 0);
     return callR("utils::chooseCRANmirror", args);
   }
@@ -644,8 +644,8 @@ struct citation {
   RData send() {
     NamedArg[] args;
     if (package_ !is null) args ~= arg("package", package_);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (auto_.data !is null) args ~= arg("auto", auto_);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (auto_.isSet) args ~= arg("auto", auto_);
     return callR("utils::citation", args);
   }
 }
@@ -658,8 +658,8 @@ struct cite {
 
   RData send() {
     NamedArg[] args;
-    if (keys.data !is null) args ~= arg("keys", keys);
-    if (bib.data !is null) args ~= arg("bib", bib);
+    if (keys.isSet) args ~= arg("keys", keys);
+    if (bib.isSet) args ~= arg("bib", bib);
     args ~= dots;
     return callR("utils::cite", args);
   }
@@ -680,16 +680,16 @@ struct citeNatbib {
 
   RData send() {
     NamedArg[] args;
-    if (keys.data !is null) args ~= arg("keys", keys);
-    if (bib.data !is null) args ~= arg("bib", bib);
+    if (keys.isSet) args ~= arg("keys", keys);
+    if (bib.isSet) args ~= arg("bib", bib);
     if (textual != -1) args ~= arg("textual", textual != 0);
-    if (before.data !is null) args ~= arg("before", before);
-    if (after.data !is null) args ~= arg("after", after);
+    if (before.isSet) args ~= arg("before", before);
+    if (after.isSet) args ~= arg("after", after);
     if (mode !is null) args ~= arg("mode", mode);
     if (abbreviate != -1) args ~= arg("abbreviate", abbreviate != 0);
     if (longnamesfirst != -1) args ~= arg("longnamesfirst", longnamesfirst != 0);
     if (bibpunct !is null) args ~= arg("bibpunct", bibpunct);
-    if (previous.data !is null) args ~= arg("previous", previous);
+    if (previous.isSet) args ~= arg("previous", previous);
     return callR("utils::citeNatbib", args);
   }
 }
@@ -704,10 +704,10 @@ struct citEntry {
 
   RData send() {
     NamedArg[] args;
-    if (entry.data !is null) args ~= arg("entry", entry);
-    if (textVersion.data !is null) args ~= arg("textVersion", textVersion);
-    if (header.data !is null) args ~= arg("header", header);
-    if (footer.data !is null) args ~= arg("footer", footer);
+    if (entry.isSet) args ~= arg("entry", entry);
+    if (textVersion.isSet) args ~= arg("textVersion", textVersion);
+    if (header.isSet) args ~= arg("header", header);
+    if (footer.isSet) args ~= arg("footer", footer);
     args ~= dots;
     return callR("utils::citEntry", args);
   }
@@ -742,7 +742,7 @@ struct closeSocket {
 
   RData send() {
     NamedArg[] args;
-    if (socket.data !is null) args ~= arg("socket", socket);
+    if (socket.isSet) args ~= arg("socket", socket);
     args ~= dots;
     return callR("utils::close.socket", args);
   }
@@ -754,7 +754,7 @@ struct clrhash {
 
   RData send() {
     NamedArg[] args;
-    if (h.data !is null) args ~= arg("h", h);
+    if (h.isSet) args ~= arg("h", h);
     return callR("utils::clrhash", args);
   }
 }
@@ -769,9 +769,9 @@ struct combn {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (m.data !is null) args ~= arg("m", m);
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
+    if (x.isSet) args ~= arg("x", x);
+    if (m.isSet) args ~= arg("m", m);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
     if (simplify != -1) args ~= arg("simplify", simplify != 0);
     args ~= dots;
     return callR("utils::combn", args);
@@ -785,8 +785,8 @@ struct compareVersion {
 
   RData send() {
     NamedArg[] args;
-    if (a.data !is null) args ~= arg("a", a);
-    if (b.data !is null) args ~= arg("b", b);
+    if (a.isSet) args ~= arg("a", a);
+    if (b.isSet) args ~= arg("b", b);
     return callR("utils::compareVersion", args);
   }
 }
@@ -798,8 +798,8 @@ struct contribUrl {
 
   RData send() {
     NamedArg[] args;
-    if (repos.data !is null) args ~= arg("repos", repos);
-    if (type.data !is null) args ~= arg("type", type);
+    if (repos.isSet) args ~= arg("repos", repos);
+    if (type.isSet) args ~= arg("type", type);
     return callR("utils::contrib.url", args);
   }
 }
@@ -815,7 +815,7 @@ struct countFields {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
+    if (file.isSet) args ~= arg("file", file);
     if (sep !is null) args ~= arg("sep", sep);
     if (quote !is null) args ~= arg("quote", quote);
     if (!isNaN(skip)) args ~= arg("skip", skip);
@@ -838,14 +838,14 @@ struct createPost {
 
   RData send() {
     NamedArg[] args;
-    if (instructions.data !is null) args ~= arg("instructions", instructions);
+    if (instructions.isSet) args ~= arg("instructions", instructions);
     if (description !is null) args ~= arg("description", description);
     if (subject !is null) args ~= arg("subject", subject);
-    if (method.data !is null) args ~= arg("method", method);
+    if (method.isSet) args ~= arg("method", method);
     if (address !is null) args ~= arg("address", address);
-    if (ccaddress.data !is null) args ~= arg("ccaddress", ccaddress);
+    if (ccaddress.isSet) args ~= arg("ccaddress", ccaddress);
     if (filename !is null) args ~= arg("filename", filename);
-    if (info.data !is null) args ~= arg("info", info);
+    if (info.isSet) args ~= arg("info", info);
     return callR("utils::create.post", args);
   }
 }
@@ -863,11 +863,11 @@ struct data {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (list.data !is null) args ~= arg("list", list);
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (list.isSet) args ~= arg("list", list);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
+    if (envir.isSet) args ~= arg("envir", envir);
     if (overwrite != -1) args ~= arg("overwrite", overwrite != 0);
     return callR("utils::data", args);
   }
@@ -882,8 +882,8 @@ struct dataEntry {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (Modes.data !is null) args ~= arg("Modes", Modes);
-    if (Names.data !is null) args ~= arg("Names", Names);
+    if (Modes.isSet) args ~= arg("Modes", Modes);
+    if (Names.isSet) args ~= arg("Names", Names);
     return callR("utils::data.entry", args);
   }
 }
@@ -895,8 +895,8 @@ struct dataentry {
 
   RData send() {
     NamedArg[] args;
-    if (data.data !is null) args ~= arg("data", data);
-    if (modes.data !is null) args ~= arg("modes", modes);
+    if (data.isSet) args ~= arg("data", data);
+    if (modes.isSet) args ~= arg("modes", modes);
     return callR("utils::dataentry", args);
   }
 }
@@ -910,8 +910,8 @@ struct de {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (Modes.data !is null) args ~= arg("Modes", Modes);
-    if (Names.data !is null) args ~= arg("Names", Names);
+    if (Modes.isSet) args ~= arg("Modes", Modes);
+    if (Names.isSet) args ~= arg("Names", Names);
     return callR("utils::de", args);
   }
 }
@@ -922,7 +922,7 @@ struct deNcols {
 
   RData send() {
     NamedArg[] args;
-    if (inlist.data !is null) args ~= arg("inlist", inlist);
+    if (inlist.isSet) args ~= arg("inlist", inlist);
     return callR("utils::de.ncols", args);
   }
 }
@@ -937,11 +937,11 @@ struct deRestore {
 
   RData send() {
     NamedArg[] args;
-    if (inlist.data !is null) args ~= arg("inlist", inlist);
-    if (ncols.data !is null) args ~= arg("ncols", ncols);
-    if (coltypes.data !is null) args ~= arg("coltypes", coltypes);
-    if (argnames.data !is null) args ~= arg("argnames", argnames);
-    if (args_.data !is null) args ~= arg("args", args_);
+    if (inlist.isSet) args ~= arg("inlist", inlist);
+    if (ncols.isSet) args ~= arg("ncols", ncols);
+    if (coltypes.isSet) args ~= arg("coltypes", coltypes);
+    if (argnames.isSet) args ~= arg("argnames", argnames);
+    if (args_.isSet) args ~= arg("args", args_);
     return callR("utils::de.restore", args);
   }
 }
@@ -954,9 +954,9 @@ struct deSetup {
 
   RData send() {
     NamedArg[] args;
-    if (ilist.data !is null) args ~= arg("ilist", ilist);
-    if (listNames.data !is null) args ~= arg("list.names", listNames);
-    if (incols.data !is null) args ~= arg("incols", incols);
+    if (ilist.isSet) args ~= arg("ilist", ilist);
+    if (listNames.isSet) args ~= arg("list.names", listNames);
+    if (incols.isSet) args ~= arg("incols", incols);
     return callR("utils::de.setup", args);
   }
 }
@@ -968,7 +968,7 @@ struct debugcall {
 
   RData send() {
     NamedArg[] args;
-    if (call.data !is null) args ~= arg("call", call);
+    if (call.isSet) args ~= arg("call", call);
     if (once != -1) args ~= arg("once", once != 0);
     return callR("utils::debugcall", args);
   }
@@ -980,7 +980,7 @@ struct debugger {
 
   RData send() {
     NamedArg[] args;
-    if (dump.data !is null) args ~= arg("dump", dump);
+    if (dump.isSet) args ~= arg("dump", dump);
     return callR("utils::debugger", args);
   }
 }
@@ -999,15 +999,15 @@ struct demo {
 
   RData send() {
     NamedArg[] args;
-    if (topic.data !is null) args ~= arg("topic", topic);
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
+    if (topic.isSet) args ~= arg("topic", topic);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
     if (characterOnly != -1) args ~= arg("character.only", characterOnly != 0);
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
     if (type !is null) args ~= arg("type", type);
     if (echo != -1) args ~= arg("echo", echo != 0);
-    if (ask.data !is null) args ~= arg("ask", ask);
-    if (encoding.data !is null) args ~= arg("encoding", encoding);
+    if (ask.isSet) args ~= arg("ask", ask);
+    if (encoding.isSet) args ~= arg("encoding", encoding);
     return callR("utils::demo", args);
   }
 }
@@ -1026,14 +1026,14 @@ struct downloadFile {
 
   RData send() {
     NamedArg[] args;
-    if (url.data !is null) args ~= arg("url", url);
-    if (destfile.data !is null) args ~= arg("destfile", destfile);
-    if (method.data !is null) args ~= arg("method", method);
+    if (url.isSet) args ~= arg("url", url);
+    if (destfile.isSet) args ~= arg("destfile", destfile);
+    if (method.isSet) args ~= arg("method", method);
     if (quiet != -1) args ~= arg("quiet", quiet != 0);
     if (mode !is null) args ~= arg("mode", mode);
     if (cacheOK != -1) args ~= arg("cacheOK", cacheOK != 0);
-    if (extra.data !is null) args ~= arg("extra", extra);
-    if (headers.data !is null) args ~= arg("headers", headers);
+    if (extra.isSet) args ~= arg("extra", extra);
+    if (headers.isSet) args ~= arg("headers", headers);
     args ~= dots;
     return callR("utils::download.file", args);
   }
@@ -1052,13 +1052,13 @@ struct downloadPackages {
 
   RData send() {
     NamedArg[] args;
-    if (pkgs.data !is null) args ~= arg("pkgs", pkgs);
-    if (destdir.data !is null) args ~= arg("destdir", destdir);
-    if (available.data !is null) args ~= arg("available", available);
-    if (repos.data !is null) args ~= arg("repos", repos);
-    if (contriburl.data !is null) args ~= arg("contriburl", contriburl);
-    if (method.data !is null) args ~= arg("method", method);
-    if (type.data !is null) args ~= arg("type", type);
+    if (pkgs.isSet) args ~= arg("pkgs", pkgs);
+    if (destdir.isSet) args ~= arg("destdir", destdir);
+    if (available.isSet) args ~= arg("available", available);
+    if (repos.isSet) args ~= arg("repos", repos);
+    if (contriburl.isSet) args ~= arg("contriburl", contriburl);
+    if (method.isSet) args ~= arg("method", method);
+    if (type.isSet) args ~= arg("type", type);
     args ~= dots;
     return callR("utils::download.packages", args);
   }
@@ -1086,7 +1086,7 @@ struct edit {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     args ~= dots;
     return callR("utils::edit", args);
   }
@@ -1099,7 +1099,7 @@ struct emacs {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     if (file !is null) args ~= arg("file", file);
     return callR("utils::emacs", args);
   }
@@ -1125,21 +1125,21 @@ struct example {
 
   RData send() {
     NamedArg[] args;
-    if (topic.data !is null) args ~= arg("topic", topic);
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
+    if (topic.isSet) args ~= arg("topic", topic);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
     if (characterOnly != -1) args ~= arg("character.only", characterOnly != 0);
     if (giveLines != -1) args ~= arg("give.lines", giveLines != 0);
     if (local != -1) args ~= arg("local", local != 0);
     if (type !is null) args ~= arg("type", type);
     if (echo != -1) args ~= arg("echo", echo != 0);
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
     if (setRNG != -1) args ~= arg("setRNG", setRNG != 0);
-    if (ask.data !is null) args ~= arg("ask", ask);
-    if (promptPrefix.data !is null) args ~= arg("prompt.prefix", promptPrefix);
+    if (ask.isSet) args ~= arg("ask", ask);
+    if (promptPrefix.isSet) args ~= arg("prompt.prefix", promptPrefix);
     if (catchAborts != -1) args ~= arg("catch.aborts", catchAborts != 0);
     if (runDontrun != -1) args ~= arg("run.dontrun", runDontrun != 0);
-    if (runDonttest.data !is null) args ~= arg("run.donttest", runDonttest);
+    if (runDonttest.isSet) args ~= arg("run.donttest", runDonttest);
     return callR("utils::example", args);
   }
 }
@@ -1152,9 +1152,9 @@ struct file_test {
 
   RData send() {
     NamedArg[] args;
-    if (op.data !is null) args ~= arg("op", op);
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (op.isSet) args ~= arg("op", op);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     return callR("utils::file_test", args);
   }
 }
@@ -1169,8 +1169,8 @@ struct fileEdit {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (title.data !is null) args ~= arg("title", title);
-    if (editor.data !is null) args ~= arg("editor", editor);
+    if (title.isSet) args ~= arg("title", title);
+    if (editor.isSet) args ~= arg("editor", editor);
     if (fileEncoding !is null) args ~= arg("fileEncoding", fileEncoding);
     return callR("utils::file.edit", args);
   }
@@ -1190,10 +1190,10 @@ struct fileSnapshot {
     NamedArg[] args;
     if (path !is null) args ~= arg("path", path);
     if (fileInfo != -1) args ~= arg("file.info", fileInfo != 0);
-    if (timestamp.data !is null) args ~= arg("timestamp", timestamp);
+    if (timestamp.isSet) args ~= arg("timestamp", timestamp);
     if (md5sum != -1) args ~= arg("md5sum", md5sum != 0);
-    if (digest.data !is null) args ~= arg("digest", digest);
-    if (fullNames.data !is null) args ~= arg("full.names", fullNames);
+    if (digest.isSet) args ~= arg("digest", digest);
+    if (fullNames.isSet) args ~= arg("full.names", fullNames);
     args ~= dots;
     return callR("utils::fileSnapshot", args);
   }
@@ -1208,7 +1208,7 @@ struct find {
 
   RData send() {
     NamedArg[] args;
-    if (what.data !is null) args ~= arg("what", what);
+    if (what.isSet) args ~= arg("what", what);
     if (mode !is null) args ~= arg("mode", mode);
     if (numeric != -1) args ~= arg("numeric", numeric != 0);
     if (simpleWords != -1) args ~= arg("simple.words", simpleWords != 0);
@@ -1237,11 +1237,11 @@ struct findLineNum {
 
   RData send() {
     NamedArg[] args;
-    if (srcfile.data !is null) args ~= arg("srcfile", srcfile);
-    if (line.data !is null) args ~= arg("line", line);
+    if (srcfile.isSet) args ~= arg("srcfile", srcfile);
+    if (line.isSet) args ~= arg("line", line);
     if (nameonly != -1) args ~= arg("nameonly", nameonly != 0);
-    if (envir.data !is null) args ~= arg("envir", envir);
-    if (lastenv.data !is null) args ~= arg("lastenv", lastenv);
+    if (envir.isSet) args ~= arg("envir", envir);
+    if (lastenv.isSet) args ~= arg("lastenv", lastenv);
     return callR("utils::findLineNum", args);
   }
 }
@@ -1255,10 +1255,10 @@ struct findMatches {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
-    if (values.data !is null) args ~= arg("values", values);
-    if (fuzzy.data !is null) args ~= arg("fuzzy", fuzzy);
-    if (backtick.data !is null) args ~= arg("backtick", backtick);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
+    if (values.isSet) args ~= arg("values", values);
+    if (fuzzy.isSet) args ~= arg("fuzzy", fuzzy);
+    if (backtick.isSet) args ~= arg("backtick", backtick);
     return callR("utils::findMatches", args);
   }
 }
@@ -1270,7 +1270,7 @@ struct fix {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("utils::fix", args);
   }
@@ -1286,10 +1286,10 @@ struct fixInNamespace {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (ns.data !is null) args ~= arg("ns", ns);
+    if (x.isSet) args ~= arg("x", x);
+    if (ns.isSet) args ~= arg("ns", ns);
     if (!isNaN(pos)) args ~= arg("pos", pos);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (envir.isSet) args ~= arg("envir", envir);
     args ~= dots;
     return callR("utils::fixInNamespace", args);
   }
@@ -1313,11 +1313,11 @@ struct formatOL {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (type !is null) args ~= arg("type", type);
     if (!isNaN(offset)) args ~= arg("offset", offset);
     if (!isNaN(start)) args ~= arg("start", start);
-    if (width.data !is null) args ~= arg("width", width);
+    if (width.isSet) args ~= arg("width", width);
     return callR("utils::formatOL", args);
   }
 }
@@ -1331,10 +1331,10 @@ struct formatUL {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (label !is null) args ~= arg("label", label);
     if (!isNaN(offset)) args ~= arg("offset", offset);
-    if (width.data !is null) args ~= arg("width", width);
+    if (width.isSet) args ~= arg("width", width);
     return callR("utils::formatUL", args);
   }
 }
@@ -1345,7 +1345,7 @@ struct getAnywhere {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("utils::getAnywhere", args);
   }
 }
@@ -1372,10 +1372,10 @@ struct getFromNamespace {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (ns.data !is null) args ~= arg("ns", ns);
+    if (x.isSet) args ~= arg("x", x);
+    if (ns.isSet) args ~= arg("ns", ns);
     if (!isNaN(pos)) args ~= arg("pos", pos);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (envir.isSet) args ~= arg("envir", envir);
     return callR("utils::getFromNamespace", args);
   }
 }
@@ -1388,9 +1388,9 @@ struct gethash {
 
   RData send() {
     NamedArg[] args;
-    if (h.data !is null) args ~= arg("h", h);
-    if (key.data !is null) args ~= arg("key", key);
-    if (nomatch.data !is null) args ~= arg("nomatch", nomatch);
+    if (h.isSet) args ~= arg("h", h);
+    if (key.isSet) args ~= arg("key", key);
+    if (nomatch.isSet) args ~= arg("nomatch", nomatch);
     return callR("utils::gethash", args);
   }
 }
@@ -1402,8 +1402,8 @@ struct getParseData {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (includeText.data !is null) args ~= arg("includeText", includeText);
+    if (x.isSet) args ~= arg("x", x);
+    if (includeText.isSet) args ~= arg("includeText", includeText);
     return callR("utils::getParseData", args);
   }
 }
@@ -1415,8 +1415,8 @@ struct getParseText {
 
   RData send() {
     NamedArg[] args;
-    if (parseData.data !is null) args ~= arg("parseData", parseData);
-    if (id.data !is null) args ~= arg("id", id);
+    if (parseData.isSet) args ~= arg("parseData", parseData);
+    if (id.isSet) args ~= arg("id", id);
     return callR("utils::getParseText", args);
   }
 }
@@ -1430,10 +1430,10 @@ struct getS3method {
 
   RData send() {
     NamedArg[] args;
-    if (f.data !is null) args ~= arg("f", f);
-    if (class_.data !is null) args ~= arg("class", class_);
+    if (f.isSet) args ~= arg("f", f);
+    if (class_.isSet) args ~= arg("class", class_);
     if (optional != -1) args ~= arg("optional", optional != 0);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (envir.isSet) args ~= arg("envir", envir);
     return callR("utils::getS3method", args);
   }
 }
@@ -1445,7 +1445,7 @@ struct getSrcDirectory {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (unique != -1) args ~= arg("unique", unique != 0);
     return callR("utils::getSrcDirectory", args);
   }
@@ -1459,7 +1459,7 @@ struct getSrcFilename {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (fullNames != -1) args ~= arg("full.names", fullNames != 0);
     if (unique != -1) args ~= arg("unique", unique != 0);
     return callR("utils::getSrcFilename", args);
@@ -1474,7 +1474,7 @@ struct getSrcLocation {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (which !is null) args ~= arg("which", which);
     if (first != -1) args ~= arg("first", first != 0);
     return callR("utils::getSrcLocation", args);
@@ -1487,7 +1487,7 @@ struct getSrcref {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("utils::getSrcref", args);
   }
 }
@@ -1498,7 +1498,7 @@ struct getTxtProgressBar {
 
   RData send() {
     NamedArg[] args;
-    if (pb.data !is null) args ~= arg("pb", pb);
+    if (pb.isSet) args ~= arg("pb", pb);
     return callR("utils::getTxtProgressBar", args);
   }
 }
@@ -1511,7 +1511,7 @@ struct glob2rx {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
     if (trimHead != -1) args ~= arg("trim.head", trimHead != 0);
     if (trimTail != -1) args ~= arg("trim.tail", trimTail != 0);
     return callR("utils::glob2rx", args);
@@ -1526,8 +1526,8 @@ struct globalVariables {
 
   RData send() {
     NamedArg[] args;
-    if (names.data !is null) args ~= arg("names", names);
-    if (package_.data !is null) args ~= arg("package", package_);
+    if (names.isSet) args ~= arg("names", names);
+    if (package_.isSet) args ~= arg("package", package_);
     if (add != -1) args ~= arg("add", add != 0);
     return callR("utils::globalVariables", args);
   }
@@ -1541,7 +1541,7 @@ struct hashtab {
   RData send() {
     NamedArg[] args;
     if (type !is null) args ~= arg("type", type);
-    if (size.data !is null) args ~= arg("size", size);
+    if (size.isSet) args ~= arg("size", size);
     return callR("utils::hashtab", args);
   }
 }
@@ -1553,8 +1553,8 @@ struct hasName {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (name.data !is null) args ~= arg("name", name);
+    if (x.isSet) args ~= arg("x", x);
+    if (name.isSet) args ~= arg("name", name);
     return callR("utils::hasName", args);
   }
 }
@@ -1566,7 +1566,7 @@ struct head {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("utils::head", args);
   }
@@ -1580,7 +1580,7 @@ struct headMatrix {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(n)) args ~= arg("n", n);
     args ~= dots;
     return callR("utils::head.matrix", args);
@@ -1598,12 +1598,12 @@ struct help {
 
   RData send() {
     NamedArg[] args;
-    if (topic.data !is null) args ~= arg("topic", topic);
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
-    if (tryAllPackages.data !is null) args ~= arg("try.all.packages", tryAllPackages);
-    if (help_type.data !is null) args ~= arg("help_type", help_type);
+    if (topic.isSet) args ~= arg("topic", topic);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
+    if (tryAllPackages.isSet) args ~= arg("try.all.packages", tryAllPackages);
+    if (help_type.isSet) args ~= arg("help_type", help_type);
     return callR("utils::help", args);
   }
 }
@@ -1644,20 +1644,20 @@ struct helpSearch {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
     if (fields !is null) args ~= arg("fields", fields);
-    if (apropos.data !is null) args ~= arg("apropos", apropos);
-    if (keyword.data !is null) args ~= arg("keyword", keyword);
-    if (whatis.data !is null) args ~= arg("whatis", whatis);
+    if (apropos.isSet) args ~= arg("apropos", apropos);
+    if (keyword.isSet) args ~= arg("keyword", keyword);
+    if (whatis.isSet) args ~= arg("whatis", whatis);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (helpDb.data !is null) args ~= arg("help.db", helpDb);
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (helpDb.isSet) args ~= arg("help.db", helpDb);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
     if (rebuild != -1) args ~= arg("rebuild", rebuild != 0);
-    if (agrep.data !is null) args ~= arg("agrep", agrep);
+    if (agrep.isSet) args ~= arg("agrep", agrep);
     if (use_UTF8 != -1) args ~= arg("use_UTF8", use_UTF8 != 0);
-    if (types.data !is null) args ~= arg("types", types);
+    if (types.isSet) args ~= arg("types", types);
     return callR("utils::help.search", args);
   }
 }
@@ -1675,10 +1675,10 @@ struct helpStart {
     NamedArg[] args;
     if (update != -1) args ~= arg("update", update != 0);
     if (gui !is null) args ~= arg("gui", gui);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (browser.data !is null) args ~= arg("browser", browser);
-    if (remote.data !is null) args ~= arg("remote", remote);
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (browser.isSet) args ~= arg("browser", browser);
+    if (remote.isSet) args ~= arg("remote", remote);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
     return callR("utils::help.start", args);
   }
 }
@@ -1694,7 +1694,7 @@ struct history {
     NamedArg[] args;
     if (!isNaN(maxShow)) args ~= arg("max.show", maxShow);
     if (reverse != -1) args ~= arg("reverse", reverse != 0);
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
     args ~= dots;
     return callR("utils::history", args);
   }
@@ -1711,10 +1711,10 @@ struct hsearch_db {
 
   RData send() {
     NamedArg[] args;
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (types.data !is null) args ~= arg("types", types);
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (types.isSet) args ~= arg("types", types);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
     if (rebuild != -1) args ~= arg("rebuild", rebuild != 0);
     if (use_UTF8 != -1) args ~= arg("use_UTF8", use_UTF8 != 0);
     return callR("utils::hsearch_db", args);
@@ -1727,7 +1727,7 @@ struct hsearch_db_concepts {
 
   RData send() {
     NamedArg[] args;
-    if (db.data !is null) args ~= arg("db", db);
+    if (db.isSet) args ~= arg("db", db);
     return callR("utils::hsearch_db_concepts", args);
   }
 }
@@ -1738,7 +1738,7 @@ struct hsearch_db_keywords {
 
   RData send() {
     NamedArg[] args;
-    if (db.data !is null) args ~= arg("db", db);
+    if (db.isSet) args ~= arg("db", db);
     return callR("utils::hsearch_db_keywords", args);
   }
 }
@@ -1767,22 +1767,22 @@ struct installPackages {
 
   RData send() {
     NamedArg[] args;
-    if (pkgs.data !is null) args ~= arg("pkgs", pkgs);
-    if (lib.data !is null) args ~= arg("lib", lib);
-    if (repos.data !is null) args ~= arg("repos", repos);
-    if (contriburl.data !is null) args ~= arg("contriburl", contriburl);
-    if (method.data !is null) args ~= arg("method", method);
-    if (available.data !is null) args ~= arg("available", available);
-    if (destdir.data !is null) args ~= arg("destdir", destdir);
-    if (dependencies.data !is null) args ~= arg("dependencies", dependencies);
-    if (type.data !is null) args ~= arg("type", type);
-    if (configureArgs.data !is null) args ~= arg("configure.args", configureArgs);
-    if (configureVars.data !is null) args ~= arg("configure.vars", configureVars);
+    if (pkgs.isSet) args ~= arg("pkgs", pkgs);
+    if (lib.isSet) args ~= arg("lib", lib);
+    if (repos.isSet) args ~= arg("repos", repos);
+    if (contriburl.isSet) args ~= arg("contriburl", contriburl);
+    if (method.isSet) args ~= arg("method", method);
+    if (available.isSet) args ~= arg("available", available);
+    if (destdir.isSet) args ~= arg("destdir", destdir);
+    if (dependencies.isSet) args ~= arg("dependencies", dependencies);
+    if (type.isSet) args ~= arg("type", type);
+    if (configureArgs.isSet) args ~= arg("configure.args", configureArgs);
+    if (configureVars.isSet) args ~= arg("configure.vars", configureVars);
     if (clean != -1) args ~= arg("clean", clean != 0);
-    if (Ncpus.data !is null) args ~= arg("Ncpus", Ncpus);
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
+    if (Ncpus.isSet) args ~= arg("Ncpus", Ncpus);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
     if (libs_only != -1) args ~= arg("libs_only", libs_only != 0);
-    if (INSTALL_opts.data !is null) args ~= arg("INSTALL_opts", INSTALL_opts);
+    if (INSTALL_opts.isSet) args ~= arg("INSTALL_opts", INSTALL_opts);
     if (quiet != -1) args ~= arg("quiet", quiet != 0);
     if (keep_outputs != -1) args ~= arg("keep_outputs", keep_outputs != 0);
     args ~= dots;
@@ -1802,12 +1802,12 @@ struct installedPackages {
 
   RData send() {
     NamedArg[] args;
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (priority.data !is null) args ~= arg("priority", priority);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (priority.isSet) args ~= arg("priority", priority);
     if (noCache != -1) args ~= arg("noCache", noCache != 0);
-    if (cache_user_dir.data !is null) args ~= arg("cache_user_dir", cache_user_dir);
-    if (fields.data !is null) args ~= arg("fields", fields);
-    if (subarch.data !is null) args ~= arg("subarch", subarch);
+    if (cache_user_dir.isSet) args ~= arg("cache_user_dir", cache_user_dir);
+    if (fields.isSet) args ~= arg("fields", fields);
+    if (subarch.isSet) args ~= arg("subarch", subarch);
     args ~= dots;
     return callR("utils::installed.packages", args);
   }
@@ -1819,7 +1819,7 @@ struct isHashtab {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("utils::is.hashtab", args);
   }
 }
@@ -1830,7 +1830,7 @@ struct isRelistable {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("utils::is.relistable", args);
   }
 }
@@ -1844,10 +1844,10 @@ struct isS3method {
 
   RData send() {
     NamedArg[] args;
-    if (method.data !is null) args ~= arg("method", method);
-    if (f.data !is null) args ~= arg("f", f);
-    if (class_.data !is null) args ~= arg("class", class_);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (method.isSet) args ~= arg("method", method);
+    if (f.isSet) args ~= arg("f", f);
+    if (class_.isSet) args ~= arg("class", class_);
+    if (envir.isSet) args ~= arg("envir", envir);
     return callR("utils::isS3method", args);
   }
 }
@@ -1858,7 +1858,7 @@ struct isS3stdGeneric {
 
   RData send() {
     NamedArg[] args;
-    if (f.data !is null) args ~= arg("f", f);
+    if (f.isSet) args ~= arg("f", f);
     return callR("utils::isS3stdGeneric", args);
   }
 }
@@ -1870,8 +1870,8 @@ struct limitedLabels {
 
   RData send() {
     NamedArg[] args;
-    if (value.data !is null) args ~= arg("value", value);
-    if (maxwidth.data !is null) args ~= arg("maxwidth", maxwidth);
+    if (value.isSet) args ~= arg("value", value);
+    if (maxwidth.isSet) args ~= arg("maxwidth", maxwidth);
     return callR("utils::limitedLabels", args);
   }
 }
@@ -1893,7 +1893,7 @@ struct localeToCharset {
 
   RData send() {
     NamedArg[] args;
-    if (locale.data !is null) args ~= arg("locale", locale);
+    if (locale.isSet) args ~= arg("locale", locale);
     return callR("utils::localeToCharset", args);
   }
 }
@@ -1910,10 +1910,10 @@ struct lsStr {
   RData send() {
     NamedArg[] args;
     if (!isNaN(pos)) args ~= arg("pos", pos);
-    if (name.data !is null) args ~= arg("name", name);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (name.isSet) args ~= arg("name", name);
+    if (envir.isSet) args ~= arg("envir", envir);
     if (allNames != -1) args ~= arg("all.names", allNames != 0);
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
     if (mode !is null) args ~= arg("mode", mode);
     return callR("utils::ls.str", args);
   }
@@ -1928,7 +1928,7 @@ struct lsfStr {
   RData send() {
     NamedArg[] args;
     if (!isNaN(pos)) args ~= arg("pos", pos);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (envir.isSet) args ~= arg("envir", envir);
     args ~= dots;
     return callR("utils::lsf.str", args);
   }
@@ -1940,7 +1940,7 @@ struct maintainer {
 
   RData send() {
     NamedArg[] args;
-    if (pkg.data !is null) args ~= arg("pkg", pkg);
+    if (pkg.isSet) args ~= arg("pkg", pkg);
     return callR("utils::maintainer", args);
   }
 }
@@ -1954,10 +1954,10 @@ struct makePackagesHtml {
 
   RData send() {
     NamedArg[] args;
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
     if (temp != -1) args ~= arg("temp", temp != 0);
     if (verbose != -1) args ~= arg("verbose", verbose != 0);
-    if (docdir.data !is null) args ~= arg("docdir", docdir);
+    if (docdir.isSet) args ~= arg("docdir", docdir);
     return callR("utils::make.packages.html", args);
   }
 }
@@ -1972,7 +1972,7 @@ struct makeSocket {
   RData send() {
     NamedArg[] args;
     if (host !is null) args ~= arg("host", host);
-    if (port.data !is null) args ~= arg("port", port);
+    if (port.isSet) args ~= arg("port", port);
     if (fail != -1) args ~= arg("fail", fail != 0);
     if (server != -1) args ~= arg("server", server != 0);
     return callR("utils::make.socket", args);
@@ -1985,7 +1985,7 @@ struct makeRweaveLatexCodeRunner {
 
   RData send() {
     NamedArg[] args;
-    if (evalFunc.data !is null) args ~= arg("evalFunc", evalFunc);
+    if (evalFunc.isSet) args ~= arg("evalFunc", evalFunc);
     return callR("utils::makeRweaveLatexCodeRunner", args);
   }
 }
@@ -1997,8 +1997,8 @@ struct maphash {
 
   RData send() {
     NamedArg[] args;
-    if (h.data !is null) args ~= arg("h", h);
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
+    if (h.isSet) args ~= arg("h", h);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
     return callR("utils::maphash", args);
   }
 }
@@ -2009,7 +2009,7 @@ struct memoryLimit {
 
   RData send() {
     NamedArg[] args;
-    if (size.data !is null) args ~= arg("size", size);
+    if (size.isSet) args ~= arg("size", size);
     return callR("utils::memory.limit", args);
   }
 }
@@ -2033,9 +2033,9 @@ struct menu {
 
   RData send() {
     NamedArg[] args;
-    if (choices.data !is null) args ~= arg("choices", choices);
+    if (choices.isSet) args ~= arg("choices", choices);
     if (graphics != -1) args ~= arg("graphics", graphics != 0);
-    if (title.data !is null) args ~= arg("title", title);
+    if (title.isSet) args ~= arg("title", title);
     return callR("utils::menu", args);
   }
 }
@@ -2049,8 +2049,8 @@ struct methods {
 
   RData send() {
     NamedArg[] args;
-    if (genericFunction.data !is null) args ~= arg("generic.function", genericFunction);
-    if (class_.data !is null) args ~= arg("class", class_);
+    if (genericFunction.isSet) args ~= arg("generic.function", genericFunction);
+    if (class_.isSet) args ~= arg("class", class_);
     if (allNames != -1) args ~= arg("all.names", allNames != 0);
     if (dropPath != -1) args ~= arg("dropPath", dropPath != 0);
     return callR("utils::methods", args);
@@ -2066,7 +2066,7 @@ struct mirror2html {
 
   RData send() {
     NamedArg[] args;
-    if (mirrors.data !is null) args ~= arg("mirrors", mirrors);
+    if (mirrors.isSet) args ~= arg("mirrors", mirrors);
     if (file !is null) args ~= arg("file", file);
     if (head !is null) args ~= arg("head", head);
     if (foot !is null) args ~= arg("foot", foot);
@@ -2082,8 +2082,8 @@ struct modifyList {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (val.data !is null) args ~= arg("val", val);
+    if (x.isSet) args ~= arg("x", x);
+    if (val.isSet) args ~= arg("val", val);
     if (keepNull != -1) args ~= arg("keep.null", keepNull != 0);
     return callR("utils::modifyList", args);
   }
@@ -2103,15 +2103,15 @@ struct newPackages {
 
   RData send() {
     NamedArg[] args;
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (repos.data !is null) args ~= arg("repos", repos);
-    if (contriburl.data !is null) args ~= arg("contriburl", contriburl);
-    if (instPkgs.data !is null) args ~= arg("instPkgs", instPkgs);
-    if (method.data !is null) args ~= arg("method", method);
-    if (available.data !is null) args ~= arg("available", available);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (repos.isSet) args ~= arg("repos", repos);
+    if (contriburl.isSet) args ~= arg("contriburl", contriburl);
+    if (instPkgs.isSet) args ~= arg("instPkgs", instPkgs);
+    if (method.isSet) args ~= arg("method", method);
+    if (available.isSet) args ~= arg("available", available);
     if (ask != -1) args ~= arg("ask", ask != 0);
     args ~= dots;
-    if (type.data !is null) args ~= arg("type", type);
+    if (type.isSet) args ~= arg("type", type);
     return callR("utils::new.packages", args);
   }
 }
@@ -2127,12 +2127,12 @@ struct news {
 
   RData send() {
     NamedArg[] args;
-    if (query.data !is null) args ~= arg("query", query);
+    if (query.isSet) args ~= arg("query", query);
     if (package_ !is null) args ~= arg("package", package_);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (format.data !is null) args ~= arg("format", format);
-    if (reader.data !is null) args ~= arg("reader", reader);
-    if (db.data !is null) args ~= arg("db", db);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (format.isSet) args ~= arg("format", format);
+    if (reader.isSet) args ~= arg("reader", reader);
+    if (db.isSet) args ~= arg("db", db);
     return callR("utils::news", args);
   }
 }
@@ -2143,7 +2143,7 @@ struct nsl {
 
   RData send() {
     NamedArg[] args;
-    if (hostname.data !is null) args ~= arg("hostname", hostname);
+    if (hostname.isSet) args ~= arg("hostname", hostname);
     return callR("utils::nsl", args);
   }
 }
@@ -2154,7 +2154,7 @@ struct numhash {
 
   RData send() {
     NamedArg[] args;
-    if (h.data !is null) args ~= arg("h", h);
+    if (h.isSet) args ~= arg("h", h);
     return callR("utils::numhash", args);
   }
 }
@@ -2165,7 +2165,7 @@ struct objectSize {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("utils::object.size", args);
   }
 }
@@ -2184,15 +2184,15 @@ struct oldPackages {
 
   RData send() {
     NamedArg[] args;
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (repos.data !is null) args ~= arg("repos", repos);
-    if (contriburl.data !is null) args ~= arg("contriburl", contriburl);
-    if (instPkgs.data !is null) args ~= arg("instPkgs", instPkgs);
-    if (method.data !is null) args ~= arg("method", method);
-    if (available.data !is null) args ~= arg("available", available);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (repos.isSet) args ~= arg("repos", repos);
+    if (contriburl.isSet) args ~= arg("contriburl", contriburl);
+    if (instPkgs.isSet) args ~= arg("instPkgs", instPkgs);
+    if (method.isSet) args ~= arg("method", method);
+    if (available.isSet) args ~= arg("available", available);
     if (checkBuilt != -1) args ~= arg("checkBuilt", checkBuilt != 0);
     args ~= dots;
-    if (type.data !is null) args ~= arg("type", type);
+    if (type.isSet) args ~= arg("type", type);
     return callR("utils::old.packages", args);
   }
 }
@@ -2210,11 +2210,11 @@ struct packageSkeleton {
   RData send() {
     NamedArg[] args;
     if (name !is null) args ~= arg("name", name);
-    if (list.data !is null) args ~= arg("list", list);
-    if (environment.data !is null) args ~= arg("environment", environment);
+    if (list.isSet) args ~= arg("list", list);
+    if (environment.isSet) args ~= arg("environment", environment);
     if (path !is null) args ~= arg("path", path);
     if (force != -1) args ~= arg("force", force != 0);
-    if (code_files.data !is null) args ~= arg("code_files", code_files);
+    if (code_files.isSet) args ~= arg("code_files", code_files);
     if (encoding !is null) args ~= arg("encoding", encoding);
     return callR("utils::package.skeleton", args);
   }
@@ -2230,11 +2230,11 @@ struct packageDate {
 
   RData send() {
     NamedArg[] args;
-    if (pkg.data !is null) args ~= arg("pkg", pkg);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
+    if (pkg.isSet) args ~= arg("pkg", pkg);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
     if (dateFields !is null) args ~= arg("date.fields", dateFields);
     if (tryFormats !is null) args ~= arg("tryFormats", tryFormats);
-    if (desc.data !is null) args ~= arg("desc", desc);
+    if (desc.isSet) args ~= arg("desc", desc);
     return callR("utils::packageDate", args);
   }
 }
@@ -2249,9 +2249,9 @@ struct packageDescription {
 
   RData send() {
     NamedArg[] args;
-    if (pkg.data !is null) args ~= arg("pkg", pkg);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (fields.data !is null) args ~= arg("fields", fields);
+    if (pkg.isSet) args ~= arg("pkg", pkg);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (fields.isSet) args ~= arg("fields", fields);
     if (drop != -1) args ~= arg("drop", drop != 0);
     if (encoding !is null) args ~= arg("encoding", encoding);
     return callR("utils::packageDescription", args);
@@ -2264,7 +2264,7 @@ struct packageName {
 
   RData send() {
     NamedArg[] args;
-    if (env.data !is null) args ~= arg("env", env);
+    if (env.isSet) args ~= arg("env", env);
     return callR("utils::packageName", args);
   }
 }
@@ -2279,10 +2279,10 @@ struct packageStatus {
 
   RData send() {
     NamedArg[] args;
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (repositories.data !is null) args ~= arg("repositories", repositories);
-    if (method.data !is null) args ~= arg("method", method);
-    if (type.data !is null) args ~= arg("type", type);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (repositories.isSet) args ~= arg("repositories", repositories);
+    if (method.isSet) args ~= arg("method", method);
+    if (type.isSet) args ~= arg("type", type);
     args ~= dots;
     return callR("utils::packageStatus", args);
   }
@@ -2295,8 +2295,8 @@ struct packageVersion {
 
   RData send() {
     NamedArg[] args;
-    if (pkg.data !is null) args ~= arg("pkg", pkg);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
+    if (pkg.isSet) args ~= arg("pkg", pkg);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
     return callR("utils::packageVersion", args);
   }
 }
@@ -2309,7 +2309,7 @@ struct page {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (method !is null) args ~= arg("method", method);
     args ~= dots;
     return callR("utils::page", args);
@@ -2329,14 +2329,14 @@ struct person {
 
   RData send() {
     NamedArg[] args;
-    if (given.data !is null) args ~= arg("given", given);
-    if (family.data !is null) args ~= arg("family", family);
-    if (middle.data !is null) args ~= arg("middle", middle);
-    if (email.data !is null) args ~= arg("email", email);
-    if (role.data !is null) args ~= arg("role", role);
-    if (comment.data !is null) args ~= arg("comment", comment);
-    if (first.data !is null) args ~= arg("first", first);
-    if (last.data !is null) args ~= arg("last", last);
+    if (given.isSet) args ~= arg("given", given);
+    if (family.isSet) args ~= arg("family", family);
+    if (middle.isSet) args ~= arg("middle", middle);
+    if (email.isSet) args ~= arg("email", email);
+    if (role.isSet) args ~= arg("role", role);
+    if (comment.isSet) args ~= arg("comment", comment);
+    if (first.isSet) args ~= arg("first", first);
+    if (last.isSet) args ~= arg("last", last);
     return callR("utils::person", args);
   }
 }
@@ -2359,7 +2359,7 @@ struct pico {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     if (file !is null) args ~= arg("file", file);
     return callR("utils::pico", args);
   }
@@ -2382,9 +2382,9 @@ struct prompt {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
-    if (filename.data !is null) args ~= arg("filename", filename);
-    if (name.data !is null) args ~= arg("name", name);
+    if (object.isSet) args ~= arg("object", object);
+    if (filename.isSet) args ~= arg("filename", filename);
+    if (name.isSet) args ~= arg("name", name);
     args ~= dots;
     return callR("utils::prompt", args);
   }
@@ -2398,9 +2398,9 @@ struct promptData {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
-    if (filename.data !is null) args ~= arg("filename", filename);
-    if (name.data !is null) args ~= arg("name", name);
+    if (object.isSet) args ~= arg("object", object);
+    if (filename.isSet) args ~= arg("filename", filename);
+    if (name.isSet) args ~= arg("name", name);
     return callR("utils::promptData", args);
   }
 }
@@ -2416,11 +2416,11 @@ struct promptImport {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
-    if (filename.data !is null) args ~= arg("filename", filename);
-    if (name.data !is null) args ~= arg("name", name);
-    if (importedFrom.data !is null) args ~= arg("importedFrom", importedFrom);
-    if (importPage.data !is null) args ~= arg("importPage", importPage);
+    if (object.isSet) args ~= arg("object", object);
+    if (filename.isSet) args ~= arg("filename", filename);
+    if (name.isSet) args ~= arg("name", name);
+    if (importedFrom.isSet) args ~= arg("importedFrom", importedFrom);
+    if (importPage.isSet) args ~= arg("importPage", importPage);
     args ~= dots;
     return callR("utils::promptImport", args);
   }
@@ -2436,10 +2436,10 @@ struct promptPackage {
 
   RData send() {
     NamedArg[] args;
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (filename.data !is null) args ~= arg("filename", filename);
-    if (name.data !is null) args ~= arg("name", name);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (filename.isSet) args ~= arg("filename", filename);
+    if (name.isSet) args ~= arg("name", name);
     if (final_ != -1) args ~= arg("final", final_ != 0);
     return callR("utils::promptPackage", args);
   }
@@ -2451,7 +2451,7 @@ struct rcGetOption {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     return callR("utils::rc.getOption", args);
   }
 }
@@ -2486,20 +2486,20 @@ struct rcSettings {
 
   RData send() {
     NamedArg[] args;
-    if (ops.data !is null) args ~= arg("ops", ops);
-    if (ns.data !is null) args ~= arg("ns", ns);
-    if (args_.data !is null) args ~= arg("args", args_);
-    if (dots_.data !is null) args ~= arg("dots", dots_);
-    if (func.data !is null) args ~= arg("func", func);
-    if (ipck.data !is null) args ~= arg("ipck", ipck);
-    if (S3.data !is null) args ~= arg("S3", S3);
-    if (data.data !is null) args ~= arg("data", data);
-    if (help.data !is null) args ~= arg("help", help);
-    if (argdb.data !is null) args ~= arg("argdb", argdb);
-    if (fuzzy.data !is null) args ~= arg("fuzzy", fuzzy);
-    if (quotes.data !is null) args ~= arg("quotes", quotes);
-    if (files.data !is null) args ~= arg("files", files);
-    if (backtick.data !is null) args ~= arg("backtick", backtick);
+    if (ops.isSet) args ~= arg("ops", ops);
+    if (ns.isSet) args ~= arg("ns", ns);
+    if (args_.isSet) args ~= arg("args", args_);
+    if (dots_.isSet) args ~= arg("dots", dots_);
+    if (func.isSet) args ~= arg("func", func);
+    if (ipck.isSet) args ~= arg("ipck", ipck);
+    if (S3.isSet) args ~= arg("S3", S3);
+    if (data.isSet) args ~= arg("data", data);
+    if (help.isSet) args ~= arg("help", help);
+    if (argdb.isSet) args ~= arg("argdb", argdb);
+    if (fuzzy.isSet) args ~= arg("fuzzy", fuzzy);
+    if (quotes.isSet) args ~= arg("quotes", quotes);
+    if (files.isSet) args ~= arg("files", files);
+    if (backtick.isSet) args ~= arg("backtick", backtick);
     return callR("utils::rc.settings", args);
   }
 }
@@ -2525,7 +2525,7 @@ struct readCsv {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
+    if (file.isSet) args ~= arg("file", file);
     if (header != -1) args ~= arg("header", header != 0);
     if (sep !is null) args ~= arg("sep", sep);
     if (quote !is null) args ~= arg("quote", quote);
@@ -2550,7 +2550,7 @@ struct readCsv2 {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
+    if (file.isSet) args ~= arg("file", file);
     if (header != -1) args ~= arg("header", header != 0);
     if (sep !is null) args ~= arg("sep", sep);
     if (quote !is null) args ~= arg("quote", quote);
@@ -2575,7 +2575,7 @@ struct readDelim {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
+    if (file.isSet) args ~= arg("file", file);
     if (header != -1) args ~= arg("header", header != 0);
     if (sep !is null) args ~= arg("sep", sep);
     if (quote !is null) args ~= arg("quote", quote);
@@ -2600,7 +2600,7 @@ struct readDelim2 {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
+    if (file.isSet) args ~= arg("file", file);
     if (header != -1) args ~= arg("header", header != 0);
     if (sep !is null) args ~= arg("sep", sep);
     if (quote !is null) args ~= arg("quote", quote);
@@ -2633,15 +2633,15 @@ struct readDIF {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
+    if (file.isSet) args ~= arg("file", file);
     if (header != -1) args ~= arg("header", header != 0);
     if (dec !is null) args ~= arg("dec", dec);
     if (numerals !is null) args ~= arg("numerals", numerals);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
-    if (colNames.data !is null) args ~= arg("col.names", colNames);
-    if (asIs.data !is null) args ~= arg("as.is", asIs);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
+    if (colNames.isSet) args ~= arg("col.names", colNames);
+    if (asIs.isSet) args ~= arg("as.is", asIs);
     if (naStrings !is null) args ~= arg("na.strings", naStrings);
-    if (colClasses.data !is null) args ~= arg("colClasses", colClasses);
+    if (colClasses.isSet) args ~= arg("colClasses", colClasses);
     if (!isNaN(nrows)) args ~= arg("nrows", nrows);
     if (!isNaN(skip)) args ~= arg("skip", skip);
     if (checkNames != -1) args ~= arg("check.names", checkNames != 0);
@@ -2663,11 +2663,11 @@ struct readFortran {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
-    if (format.data !is null) args ~= arg("format", format);
+    if (file.isSet) args ~= arg("file", file);
+    if (format.isSet) args ~= arg("format", format);
     args ~= dots;
     if (asIs != -1) args ~= arg("as.is", asIs != 0);
-    if (colClasses.data !is null) args ~= arg("colClasses", colClasses);
+    if (colClasses.isSet) args ~= arg("colClasses", colClasses);
     return callR("utils::read.fortran", args);
   }
 }
@@ -2688,13 +2688,13 @@ struct readFwf {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
-    if (widths.data !is null) args ~= arg("widths", widths);
+    if (file.isSet) args ~= arg("file", file);
+    if (widths.isSet) args ~= arg("widths", widths);
     if (header != -1) args ~= arg("header", header != 0);
     if (sep !is null) args ~= arg("sep", sep);
     if (!isNaN(skip)) args ~= arg("skip", skip);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
-    if (colNames.data !is null) args ~= arg("col.names", colNames);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
+    if (colNames.isSet) args ~= arg("col.names", colNames);
     if (!isNaN(n)) args ~= arg("n", n);
     if (!isNaN(buffersize)) args ~= arg("buffersize", buffersize);
     if (fileEncoding !is null) args ~= arg("fileEncoding", fileEncoding);
@@ -2711,7 +2711,7 @@ struct readSocket {
 
   RData send() {
     NamedArg[] args;
-    if (socket.data !is null) args ~= arg("socket", socket);
+    if (socket.isSet) args ~= arg("socket", socket);
     if (!isNaN(maxlen)) args ~= arg("maxlen", maxlen);
     if (loop != -1) args ~= arg("loop", loop != 0);
     return callR("utils::read.socket", args);
@@ -2749,22 +2749,22 @@ struct readTable {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
+    if (file.isSet) args ~= arg("file", file);
     if (header != -1) args ~= arg("header", header != 0);
     if (sep !is null) args ~= arg("sep", sep);
     if (quote !is null) args ~= arg("quote", quote);
     if (dec !is null) args ~= arg("dec", dec);
     if (numerals !is null) args ~= arg("numerals", numerals);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
-    if (colNames.data !is null) args ~= arg("col.names", colNames);
-    if (asIs.data !is null) args ~= arg("as.is", asIs);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
+    if (colNames.isSet) args ~= arg("col.names", colNames);
+    if (asIs.isSet) args ~= arg("as.is", asIs);
     if (tryLogical != -1) args ~= arg("tryLogical", tryLogical != 0);
     if (naStrings !is null) args ~= arg("na.strings", naStrings);
-    if (colClasses.data !is null) args ~= arg("colClasses", colClasses);
+    if (colClasses.isSet) args ~= arg("colClasses", colClasses);
     if (!isNaN(nrows)) args ~= arg("nrows", nrows);
     if (!isNaN(skip)) args ~= arg("skip", skip);
     if (checkNames != -1) args ~= arg("check.names", checkNames != 0);
-    if (fill.data !is null) args ~= arg("fill", fill);
+    if (fill.isSet) args ~= arg("fill", fill);
     if (stripWhite != -1) args ~= arg("strip.white", stripWhite != 0);
     if (blankLinesSkip != -1) args ~= arg("blank.lines.skip", blankLinesSkip != 0);
     if (commentChar !is null) args ~= arg("comment.char", commentChar);
@@ -2773,7 +2773,7 @@ struct readTable {
     if (stringsAsFactors != -1) args ~= arg("stringsAsFactors", stringsAsFactors != 0);
     if (fileEncoding !is null) args ~= arg("fileEncoding", fileEncoding);
     if (encoding !is null) args ~= arg("encoding", encoding);
-    if (text.data !is null) args ~= arg("text", text);
+    if (text.isSet) args ~= arg("text", text);
     if (skipNul != -1) args ~= arg("skipNul", skipNul != 0);
     return callR("utils::read.table", args);
   }
@@ -2786,8 +2786,8 @@ struct readCitationFile {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
-    if (meta.data !is null) args ~= arg("meta", meta);
+    if (file.isSet) args ~= arg("file", file);
+    if (meta.isSet) args ~= arg("meta", meta);
     return callR("utils::readCitationFile", args);
   }
 }
@@ -2807,8 +2807,8 @@ struct relist {
 
   RData send() {
     NamedArg[] args;
-    if (flesh.data !is null) args ~= arg("flesh", flesh);
-    if (skeleton.data !is null) args ~= arg("skeleton", skeleton);
+    if (flesh.isSet) args ~= arg("flesh", flesh);
+    if (skeleton.isSet) args ~= arg("skeleton", skeleton);
     return callR("utils::relist", args);
   }
 }
@@ -2820,8 +2820,8 @@ struct remhash {
 
   RData send() {
     NamedArg[] args;
-    if (h.data !is null) args ~= arg("h", h);
-    if (key.data !is null) args ~= arg("key", key);
+    if (h.isSet) args ~= arg("h", h);
+    if (key.isSet) args ~= arg("key", key);
     return callR("utils::remhash", args);
   }
 }
@@ -2833,8 +2833,8 @@ struct removePackages {
 
   RData send() {
     NamedArg[] args;
-    if (pkgs.data !is null) args ~= arg("pkgs", pkgs);
-    if (lib.data !is null) args ~= arg("lib", lib);
+    if (pkgs.isSet) args ~= arg("pkgs", pkgs);
+    if (lib.isSet) args ~= arg("lib", lib);
     return callR("utils::remove.packages", args);
   }
 }
@@ -2845,7 +2845,7 @@ struct removeSource {
 
   RData send() {
     NamedArg[] args;
-    if (fn.data !is null) args ~= arg("fn", fn);
+    if (fn.isSet) args ~= arg("fn", fn);
     return callR("utils::removeSource", args);
   }
 }
@@ -2902,9 +2902,9 @@ struct RShowDoc {
 
   RData send() {
     NamedArg[] args;
-    if (what.data !is null) args ~= arg("what", what);
+    if (what.isSet) args ~= arg("what", what);
     if (type !is null) args ~= arg("type", type);
-    if (package_.data !is null) args ~= arg("package", package_);
+    if (package_.isSet) args ~= arg("package", package_);
     return callR("utils::RShowDoc", args);
   }
 }
@@ -2920,9 +2920,9 @@ struct RSiteSearch {
 
   RData send() {
     NamedArg[] args;
-    if (string_.data !is null) args ~= arg("string", string_);
+    if (string_.isSet) args ~= arg("string", string_);
     if (restrict !is null) args ~= arg("restrict", restrict);
-    if (format.data !is null) args ~= arg("format", format);
+    if (format.isSet) args ~= arg("format", format);
     if (sortby !is null) args ~= arg("sortby", sortby);
     if (!isNaN(matchesPerPage)) args ~= arg("matchesPerPage", matchesPerPage);
     if (words !is null) args ~= arg("words", words);
@@ -2947,11 +2947,11 @@ struct rtags {
     if (path !is null) args ~= arg("path", path);
     if (pattern !is null) args ~= arg("pattern", pattern);
     if (recursive != -1) args ~= arg("recursive", recursive != 0);
-    if (src.data !is null) args ~= arg("src", src);
-    if (keepRe.data !is null) args ~= arg("keep.re", keepRe);
+    if (src.isSet) args ~= arg("src", src);
+    if (keepRe.isSet) args ~= arg("keep.re", keepRe);
     if (ofile !is null) args ~= arg("ofile", ofile);
     if (append != -1) args ~= arg("append", append != 0);
-    if (verbose.data !is null) args ~= arg("verbose", verbose);
+    if (verbose.isSet) args ~= arg("verbose", verbose);
     if (type !is null) args ~= arg("type", type);
     return callR("utils::rtags", args);
   }
@@ -2972,7 +2972,7 @@ struct RtangleFinish {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     if (error != -1) args ~= arg("error", error != 0);
     return callR("utils::RtangleFinish", args);
   }
@@ -2984,7 +2984,7 @@ struct RtangleOptions {
 
   RData send() {
     NamedArg[] args;
-    if (options.data !is null) args ~= arg("options", options);
+    if (options.isSet) args ~= arg("options", options);
     return callR("utils::RtangleOptions", args);
   }
 }
@@ -2997,9 +2997,9 @@ struct RtangleRuncode {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
-    if (chunk.data !is null) args ~= arg("chunk", chunk);
-    if (options.data !is null) args ~= arg("options", options);
+    if (object.isSet) args ~= arg("object", object);
+    if (chunk.isSet) args ~= arg("chunk", chunk);
+    if (options.isSet) args ~= arg("options", options);
     return callR("utils::RtangleRuncode", args);
   }
 }
@@ -3018,9 +3018,9 @@ struct RtangleSetup {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
-    if (syntax.data !is null) args ~= arg("syntax", syntax);
-    if (output.data !is null) args ~= arg("output", output);
+    if (file.isSet) args ~= arg("file", file);
+    if (syntax.isSet) args ~= arg("syntax", syntax);
+    if (output.isSet) args ~= arg("output", output);
     if (annotate != -1) args ~= arg("annotate", annotate != 0);
     if (split != -1) args ~= arg("split", split != 0);
     if (quiet != -1) args ~= arg("quiet", quiet != 0);
@@ -3038,8 +3038,8 @@ struct RtangleWritedoc {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
-    if (chunk.data !is null) args ~= arg("chunk", chunk);
+    if (object.isSet) args ~= arg("object", object);
+    if (chunk.isSet) args ~= arg("chunk", chunk);
     return callR("utils::RtangleWritedoc", args);
   }
 }
@@ -3050,7 +3050,7 @@ struct RweaveChunkPrefix {
 
   RData send() {
     NamedArg[] args;
-    if (options.data !is null) args ~= arg("options", options);
+    if (options.isSet) args ~= arg("options", options);
     return callR("utils::RweaveChunkPrefix", args);
   }
 }
@@ -3062,8 +3062,8 @@ struct RweaveEvalWithOpt {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
-    if (options.data !is null) args ~= arg("options", options);
+    if (expr.isSet) args ~= arg("expr", expr);
+    if (options.isSet) args ~= arg("options", options);
     return callR("utils::RweaveEvalWithOpt", args);
   }
 }
@@ -3083,7 +3083,7 @@ struct RweaveLatexFinish {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     if (error != -1) args ~= arg("error", error != 0);
     return callR("utils::RweaveLatexFinish", args);
   }
@@ -3095,7 +3095,7 @@ struct RweaveLatexOptions {
 
   RData send() {
     NamedArg[] args;
-    if (options.data !is null) args ~= arg("options", options);
+    if (options.isSet) args ~= arg("options", options);
     return callR("utils::RweaveLatexOptions", args);
   }
 }
@@ -3112,12 +3112,12 @@ struct RweaveLatexSetup {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
-    if (syntax.data !is null) args ~= arg("syntax", syntax);
-    if (output.data !is null) args ~= arg("output", output);
+    if (file.isSet) args ~= arg("file", file);
+    if (syntax.isSet) args ~= arg("syntax", syntax);
+    if (output.isSet) args ~= arg("output", output);
     if (quiet != -1) args ~= arg("quiet", quiet != 0);
     if (debug_ != -1) args ~= arg("debug", debug_ != 0);
-    if (stylepath.data !is null) args ~= arg("stylepath", stylepath);
+    if (stylepath.isSet) args ~= arg("stylepath", stylepath);
     args ~= dots;
     return callR("utils::RweaveLatexSetup", args);
   }
@@ -3130,8 +3130,8 @@ struct RweaveLatexWritedoc {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
-    if (chunk.data !is null) args ~= arg("chunk", chunk);
+    if (object.isSet) args ~= arg("object", object);
+    if (chunk.isSet) args ~= arg("chunk", chunk);
     return callR("utils::RweaveLatexWritedoc", args);
   }
 }
@@ -3143,8 +3143,8 @@ struct RweaveTryStop {
 
   RData send() {
     NamedArg[] args;
-    if (err.data !is null) args ~= arg("err", err);
-    if (options.data !is null) args ~= arg("options", options);
+    if (err.isSet) args ~= arg("err", err);
+    if (options.isSet) args ~= arg("options", options);
     return callR("utils::RweaveTryStop", args);
   }
 }
@@ -3170,11 +3170,11 @@ struct selectList {
 
   RData send() {
     NamedArg[] args;
-    if (choices.data !is null) args ~= arg("choices", choices);
-    if (preselect.data !is null) args ~= arg("preselect", preselect);
+    if (choices.isSet) args ~= arg("choices", choices);
+    if (preselect.isSet) args ~= arg("preselect", preselect);
     if (multiple != -1) args ~= arg("multiple", multiple != 0);
-    if (title.data !is null) args ~= arg("title", title);
-    if (graphics.data !is null) args ~= arg("graphics", graphics);
+    if (title.isSet) args ~= arg("title", title);
+    if (graphics.isSet) args ~= arg("graphics", graphics);
     return callR("utils::select.list", args);
   }
 }
@@ -3185,7 +3185,7 @@ struct sessionInfo {
 
   RData send() {
     NamedArg[] args;
-    if (package_.data !is null) args ~= arg("package", package_);
+    if (package_.isSet) args ~= arg("package", package_);
     return callR("utils::sessionInfo", args);
   }
 }
@@ -3205,13 +3205,13 @@ struct setBreakpoint {
 
   RData send() {
     NamedArg[] args;
-    if (srcfile.data !is null) args ~= arg("srcfile", srcfile);
-    if (line.data !is null) args ~= arg("line", line);
+    if (srcfile.isSet) args ~= arg("srcfile", srcfile);
+    if (line.isSet) args ~= arg("line", line);
     if (nameonly != -1) args ~= arg("nameonly", nameonly != 0);
-    if (envir.data !is null) args ~= arg("envir", envir);
-    if (lastenv.data !is null) args ~= arg("lastenv", lastenv);
+    if (envir.isSet) args ~= arg("envir", envir);
+    if (lastenv.isSet) args ~= arg("lastenv", lastenv);
     if (verbose != -1) args ~= arg("verbose", verbose != 0);
-    if (tracer.data !is null) args ~= arg("tracer", tracer);
+    if (tracer.isSet) args ~= arg("tracer", tracer);
     if (print != -1) args ~= arg("print", print != 0);
     if (clear != -1) args ~= arg("clear", clear != 0);
     args ~= dots;
@@ -3227,9 +3227,9 @@ struct sethash {
 
   RData send() {
     NamedArg[] args;
-    if (h.data !is null) args ~= arg("h", h);
-    if (key.data !is null) args ~= arg("key", key);
-    if (value.data !is null) args ~= arg("value", value);
+    if (h.isSet) args ~= arg("h", h);
+    if (key.isSet) args ~= arg("key", key);
+    if (value.isSet) args ~= arg("value", value);
     return callR("utils::sethash", args);
   }
 }
@@ -3243,10 +3243,10 @@ struct setRepositories {
 
   RData send() {
     NamedArg[] args;
-    if (graphics.data !is null) args ~= arg("graphics", graphics);
-    if (ind.data !is null) args ~= arg("ind", ind);
-    if (addURLs.data !is null) args ~= arg("addURLs", addURLs);
-    if (name.data !is null) args ~= arg("name", name);
+    if (graphics.isSet) args ~= arg("graphics", graphics);
+    if (ind.isSet) args ~= arg("ind", ind);
+    if (addURLs.isSet) args ~= arg("addURLs", addURLs);
+    if (name.isSet) args ~= arg("name", name);
     return callR("utils::setRepositories", args);
   }
 }
@@ -3260,10 +3260,10 @@ struct setTxtProgressBar {
 
   RData send() {
     NamedArg[] args;
-    if (pb.data !is null) args ~= arg("pb", pb);
-    if (value.data !is null) args ~= arg("value", value);
-    if (title.data !is null) args ~= arg("title", title);
-    if (label.data !is null) args ~= arg("label", label);
+    if (pb.isSet) args ~= arg("pb", pb);
+    if (value.isSet) args ~= arg("value", value);
+    if (title.isSet) args ~= arg("title", title);
+    if (label.isSet) args ~= arg("label", label);
     return callR("utils::setTxtProgressBar", args);
   }
 }
@@ -3275,7 +3275,7 @@ struct stack {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("utils::stack", args);
   }
@@ -3291,9 +3291,9 @@ struct Stangle {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
-    if (driver.data !is null) args ~= arg("driver", driver);
-    if (syntax.data !is null) args ~= arg("syntax", syntax);
+    if (file.isSet) args ~= arg("file", file);
+    if (driver.isSet) args ~= arg("driver", driver);
+    if (syntax.isSet) args ~= arg("syntax", syntax);
     if (encoding !is null) args ~= arg("encoding", encoding);
     args ~= dots;
     return callR("utils::Stangle", args);
@@ -3307,7 +3307,7 @@ struct str {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     args ~= dots;
     return callR("utils::str", args);
   }
@@ -3323,9 +3323,9 @@ struct strcapture {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
-    if (x.data !is null) args ~= arg("x", x);
-    if (proto.data !is null) args ~= arg("proto", proto);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
+    if (x.isSet) args ~= arg("x", x);
+    if (proto.isSet) args ~= arg("proto", proto);
     if (perl != -1) args ~= arg("perl", perl != 0);
     if (useBytes != -1) args ~= arg("useBytes", useBytes != 0);
     return callR("utils::strcapture", args);
@@ -3348,9 +3348,9 @@ struct strOptions {
     if (!isNaN(digitsD)) args ~= arg("digits.d", digitsD);
     if (!isNaN(vecLen)) args ~= arg("vec.len", vecLen);
     if (!isNaN(listLen)) args ~= arg("list.len", listLen);
-    if (deparseLines.data !is null) args ~= arg("deparse.lines", deparseLines);
+    if (deparseLines.isSet) args ~= arg("deparse.lines", deparseLines);
     if (dropDeparseAttr != -1) args ~= arg("drop.deparse.attr", dropDeparseAttr != 0);
-    if (formatNum.data !is null) args ~= arg("formatNum", formatNum);
+    if (formatNum.isSet) args ~= arg("formatNum", formatNum);
     return callR("utils::strOptions", args);
   }
 }
@@ -3374,7 +3374,7 @@ struct summaryRprof {
     if (lines !is null) args ~= arg("lines", lines);
     if (!isNaN(index)) args ~= arg("index", index);
     if (diff != -1) args ~= arg("diff", diff != 0);
-    if (exclude.data !is null) args ~= arg("exclude", exclude);
+    if (exclude.isSet) args ~= arg("exclude", exclude);
     if (!isNaN(basenames)) args ~= arg("basenames", basenames);
     return callR("utils::summaryRprof", args);
   }
@@ -3388,8 +3388,8 @@ struct suppressForeignCheck {
 
   RData send() {
     NamedArg[] args;
-    if (names.data !is null) args ~= arg("names", names);
-    if (package_.data !is null) args ~= arg("package", package_);
+    if (names.isSet) args ~= arg("names", names);
+    if (package_.isSet) args ~= arg("package", package_);
     if (add != -1) args ~= arg("add", add != 0);
     return callR("utils::suppressForeignCheck", args);
   }
@@ -3405,9 +3405,9 @@ struct Sweave {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
-    if (driver.data !is null) args ~= arg("driver", driver);
-    if (syntax.data !is null) args ~= arg("syntax", syntax);
+    if (file.isSet) args ~= arg("file", file);
+    if (driver.isSet) args ~= arg("driver", driver);
+    if (syntax.isSet) args ~= arg("syntax", syntax);
     if (encoding !is null) args ~= arg("encoding", encoding);
     args ~= dots;
     return callR("utils::Sweave", args);
@@ -3430,9 +3430,9 @@ struct SweaveHooks {
 
   RData send() {
     NamedArg[] args;
-    if (options.data !is null) args ~= arg("options", options);
+    if (options.isSet) args ~= arg("options", options);
     if (run != -1) args ~= arg("run", run != 0);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (envir.isSet) args ~= arg("envir", envir);
     return callR("utils::SweaveHooks", args);
   }
 }
@@ -3445,9 +3445,9 @@ struct SweaveSyntConv {
 
   RData send() {
     NamedArg[] args;
-    if (file.data !is null) args ~= arg("file", file);
-    if (syntax.data !is null) args ~= arg("syntax", syntax);
-    if (output.data !is null) args ~= arg("output", output);
+    if (file.isSet) args ~= arg("file", file);
+    if (syntax.isSet) args ~= arg("syntax", syntax);
+    if (output.isSet) args ~= arg("output", output);
     return callR("utils::SweaveSyntConv", args);
   }
 }
@@ -3459,7 +3459,7 @@ struct tail {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("utils::tail", args);
   }
@@ -3475,10 +3475,10 @@ struct tailMatrix {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(n)) args ~= arg("n", n);
     if (keepnums != -1) args ~= arg("keepnums", keepnums != 0);
-    if (addrownums.data !is null) args ~= arg("addrownums", addrownums);
+    if (addrownums.isSet) args ~= arg("addrownums", addrownums);
     args ~= dots;
     return callR("utils::tail.matrix", args);
   }
@@ -3495,11 +3495,11 @@ struct tar {
 
   RData send() {
     NamedArg[] args;
-    if (tarfile.data !is null) args ~= arg("tarfile", tarfile);
-    if (files.data !is null) args ~= arg("files", files);
+    if (tarfile.isSet) args ~= arg("tarfile", tarfile);
+    if (files.isSet) args ~= arg("files", files);
     if (compression !is null) args ~= arg("compression", compression);
     if (!isNaN(compression_level)) args ~= arg("compression_level", compression_level);
-    if (tar.data !is null) args ~= arg("tar", tar);
+    if (tar.isSet) args ~= arg("tar", tar);
     if (extra_flags !is null) args ~= arg("extra_flags", extra_flags);
     return callR("utils::tar", args);
   }
@@ -3514,7 +3514,7 @@ struct timestamp {
 
   RData send() {
     NamedArg[] args;
-    if (stamp.data !is null) args ~= arg("stamp", stamp);
+    if (stamp.isSet) args ~= arg("stamp", stamp);
     if (prefix !is null) args ~= arg("prefix", prefix);
     if (suffix !is null) args ~= arg("suffix", suffix);
     if (quiet != -1) args ~= arg("quiet", quiet != 0);
@@ -3529,7 +3529,7 @@ struct toBibtex {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     args ~= dots;
     return callR("utils::toBibtex", args);
   }
@@ -3542,7 +3542,7 @@ struct toLatex {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     args ~= dots;
     return callR("utils::toLatex", args);
   }
@@ -3566,9 +3566,9 @@ struct txtProgressBar {
     if (!isNaN(max)) args ~= arg("max", max);
     if (!isNaN(initial)) args ~= arg("initial", initial);
     if (char_ !is null) args ~= arg("char", char_);
-    if (width.data !is null) args ~= arg("width", width);
-    if (title.data !is null) args ~= arg("title", title);
-    if (label.data !is null) args ~= arg("label", label);
+    if (width.isSet) args ~= arg("width", width);
+    if (title.isSet) args ~= arg("title", title);
+    if (label.isSet) args ~= arg("label", label);
     if (!isNaN(style)) args ~= arg("style", style);
     if (file !is null) args ~= arg("file", file);
     return callR("utils::txtProgressBar", args);
@@ -3582,7 +3582,7 @@ struct typeConvert {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("utils::type.convert", args);
   }
@@ -3594,7 +3594,7 @@ struct typhash {
 
   RData send() {
     NamedArg[] args;
-    if (h.data !is null) args ~= arg("h", h);
+    if (h.isSet) args ~= arg("h", h);
     return callR("utils::typhash", args);
   }
 }
@@ -3605,7 +3605,7 @@ struct undebugcall {
 
   RData send() {
     NamedArg[] args;
-    if (call.data !is null) args ~= arg("call", call);
+    if (call.isSet) args ~= arg("call", call);
     return callR("utils::undebugcall", args);
   }
 }
@@ -3617,7 +3617,7 @@ struct unstack {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("utils::unstack", args);
   }
@@ -3638,16 +3638,16 @@ struct untar {
 
   RData send() {
     NamedArg[] args;
-    if (tarfile.data !is null) args ~= arg("tarfile", tarfile);
-    if (files.data !is null) args ~= arg("files", files);
+    if (tarfile.isSet) args ~= arg("tarfile", tarfile);
+    if (files.isSet) args ~= arg("files", files);
     if (list != -1) args ~= arg("list", list != 0);
     if (exdir !is null) args ~= arg("exdir", exdir);
-    if (compressed.data !is null) args ~= arg("compressed", compressed);
-    if (extras.data !is null) args ~= arg("extras", extras);
+    if (compressed.isSet) args ~= arg("compressed", compressed);
+    if (extras.isSet) args ~= arg("extras", extras);
     if (verbose != -1) args ~= arg("verbose", verbose != 0);
     if (restore_times != -1) args ~= arg("restore_times", restore_times != 0);
-    if (support_old_tars.data !is null) args ~= arg("support_old_tars", support_old_tars);
-    if (tar.data !is null) args ~= arg("tar", tar);
+    if (support_old_tars.isSet) args ~= arg("support_old_tars", support_old_tars);
+    if (tar.isSet) args ~= arg("tar", tar);
     return callR("utils::untar", args);
   }
 }
@@ -3665,8 +3665,8 @@ struct unzip {
 
   RData send() {
     NamedArg[] args;
-    if (zipfile.data !is null) args ~= arg("zipfile", zipfile);
-    if (files.data !is null) args ~= arg("files", files);
+    if (zipfile.isSet) args ~= arg("zipfile", zipfile);
+    if (files.isSet) args ~= arg("files", files);
     if (list != -1) args ~= arg("list", list != 0);
     if (overwrite != -1) args ~= arg("overwrite", overwrite != 0);
     if (junkpaths != -1) args ~= arg("junkpaths", junkpaths != 0);
@@ -3693,17 +3693,17 @@ struct updatePackages {
 
   RData send() {
     NamedArg[] args;
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
-    if (repos.data !is null) args ~= arg("repos", repos);
-    if (contriburl.data !is null) args ~= arg("contriburl", contriburl);
-    if (method.data !is null) args ~= arg("method", method);
-    if (instlib.data !is null) args ~= arg("instlib", instlib);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
+    if (repos.isSet) args ~= arg("repos", repos);
+    if (contriburl.isSet) args ~= arg("contriburl", contriburl);
+    if (method.isSet) args ~= arg("method", method);
+    if (instlib.isSet) args ~= arg("instlib", instlib);
     if (ask != -1) args ~= arg("ask", ask != 0);
-    if (available.data !is null) args ~= arg("available", available);
-    if (oldPkgs.data !is null) args ~= arg("oldPkgs", oldPkgs);
+    if (available.isSet) args ~= arg("available", available);
+    if (oldPkgs.isSet) args ~= arg("oldPkgs", oldPkgs);
     args ~= dots;
     if (checkBuilt != -1) args ~= arg("checkBuilt", checkBuilt != 0);
-    if (type.data !is null) args ~= arg("type", type);
+    if (type.isSet) args ~= arg("type", type);
     return callR("utils::update.packages", args);
   }
 }
@@ -3715,7 +3715,7 @@ struct upgrade {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     args ~= dots;
     return callR("utils::upgrade", args);
   }
@@ -3732,11 +3732,11 @@ struct urlShow {
 
   RData send() {
     NamedArg[] args;
-    if (url.data !is null) args ~= arg("url", url);
-    if (title.data !is null) args ~= arg("title", title);
-    if (file.data !is null) args ~= arg("file", file);
+    if (url.isSet) args ~= arg("url", url);
+    if (title.isSet) args ~= arg("title", title);
+    if (file.isSet) args ~= arg("file", file);
     if (deleteFile != -1) args ~= arg("delete.file", deleteFile != 0);
-    if (method.data !is null) args ~= arg("method", method);
+    if (method.isSet) args ~= arg("method", method);
     args ~= dots;
     return callR("utils::url.show", args);
   }
@@ -3748,7 +3748,7 @@ struct URLdecode {
 
   RData send() {
     NamedArg[] args;
-    if (URL.data !is null) args ~= arg("URL", URL);
+    if (URL.isSet) args ~= arg("URL", URL);
     return callR("utils::URLdecode", args);
   }
 }
@@ -3761,7 +3761,7 @@ struct URLencode {
 
   RData send() {
     NamedArg[] args;
-    if (URL.data !is null) args ~= arg("URL", URL);
+    if (URL.isSet) args ~= arg("URL", URL);
     if (reserved != -1) args ~= arg("reserved", reserved != 0);
     if (repeated != -1) args ~= arg("repeated", repeated != 0);
     return callR("utils::URLencode", args);
@@ -3775,7 +3775,7 @@ struct vi {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     if (file !is null) args ~= arg("file", file);
     return callR("utils::vi", args);
   }
@@ -3788,8 +3788,8 @@ struct View {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (title.data !is null) args ~= arg("title", title);
+    if (x.isSet) args ~= arg("x", x);
+    if (title.isSet) args ~= arg("title", title);
     return callR("utils::View", args);
   }
 }
@@ -3803,9 +3803,9 @@ struct vignette {
 
   RData send() {
     NamedArg[] args;
-    if (topic.data !is null) args ~= arg("topic", topic);
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (libLoc.data !is null) args ~= arg("lib.loc", libLoc);
+    if (topic.isSet) args ~= arg("topic", topic);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (libLoc.isSet) args ~= arg("lib.loc", libLoc);
     if (all != -1) args ~= arg("all", all != 0);
     return callR("utils::vignette", args);
   }
@@ -3819,9 +3819,9 @@ struct warnErrList {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (warn != -1) args ~= arg("warn", warn != 0);
-    if (errValue.data !is null) args ~= arg("errValue", errValue);
+    if (errValue.isSet) args ~= arg("errValue", errValue);
     return callR("utils::warnErrList", args);
   }
 }
@@ -3855,8 +3855,8 @@ struct writeSocket {
 
   RData send() {
     NamedArg[] args;
-    if (socket.data !is null) args ~= arg("socket", socket);
-    if (string_.data !is null) args ~= arg("string", string_);
+    if (socket.isSet) args ~= arg("socket", socket);
+    if (string_.isSet) args ~= arg("string", string_);
     return callR("utils::write.socket", args);
   }
 }
@@ -3878,7 +3878,7 @@ struct writeTable {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (file !is null) args ~= arg("file", file);
     if (append != -1) args ~= arg("append", append != 0);
     if (quote != -1) args ~= arg("quote", quote != 0);
@@ -3901,7 +3901,7 @@ struct xedit {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     if (file !is null) args ~= arg("file", file);
     return callR("utils::xedit", args);
   }
@@ -3914,7 +3914,7 @@ struct xemacs {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     if (file !is null) args ~= arg("file", file);
     return callR("utils::xemacs", args);
   }
@@ -3930,11 +3930,11 @@ struct zip {
 
   RData send() {
     NamedArg[] args;
-    if (zipfile.data !is null) args ~= arg("zipfile", zipfile);
-    if (files.data !is null) args ~= arg("files", files);
+    if (zipfile.isSet) args ~= arg("zipfile", zipfile);
+    if (files.isSet) args ~= arg("files", files);
     if (flags !is null) args ~= arg("flags", flags);
     if (extras !is null) args ~= arg("extras", extras);
-    if (zip.data !is null) args ~= arg("zip", zip);
+    if (zip.isSet) args ~= arg("zip", zip);
     return callR("utils::zip", args);
   }
 }

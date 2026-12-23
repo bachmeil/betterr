@@ -34,9 +34,9 @@ void main() {
     arg("x0",     rwrap(rawCode("c(-1.2, 0.9)"))),
     arg("eval_f", fn),
     arg("opts",   rwrap(rawCode("list(algorithm='NLOPT_LN_NELDERMEAD', maxeval=1000, xtol_rel=1e-12)"))));
-  auto sol = evalR(res.name ~ "$solution");
-  double s1 = REAL(sol)[0], s2 = REAL(sol)[1];
-  double obj = evalR(res.name ~ "$objective").scalar!double;
+  auto sol = callR("$", [arg("", res), arg("", "solution")]);
+  double s1 = REAL(sol.x)[0], s2 = REAL(sol.x)[1];
+  double obj = callR("$", [arg("", res), arg("", "objective")]).as!double;
   writeln("  nloptr solution: (", s1, ", ", s2, ") objective: ", obj);
   check("nloptr + D objective converges to (1,1)",
     abs(s1 - 1) < 0.01 && abs(s2 - 1) < 0.01 && obj < 1e-6);
@@ -44,8 +44,8 @@ void main() {
   /* 2. the closure stays valid after dFunction returned (temporary
    * bindings removed) - reuse it through optim's generated wrapper */
   auto o = optim(par: rwrap(rawCode("c(-1.2, 0.9)")), fn: fn, method: "Nelder-Mead").send;
-  auto opar = evalR(o.name ~ "$par");
-  double o1 = REAL(opar)[0], o2 = REAL(opar)[1];
+  auto opar = callR("$", [arg("", o), arg("", "par")]);
+  double o1 = REAL(opar.x)[0], o2 = REAL(opar.x)[1];
   writeln("  optim par: (", o1, ", ", o2, ")");
   check("optim (generated wrapper) + same D closure converges",
     abs(o1 - 1) < 0.01 && abs(o2 - 1) < 0.01);
@@ -57,8 +57,8 @@ void main() {
     arg("x0",     rwrap(rawCode("c(0, 0)"))),
     arg("eval_f", wfn),
     arg("opts",   rwrap(rawCode("list(algorithm='NLOPT_LN_NELDERMEAD', maxeval=500, xtol_rel=1e-12)"))));
-  auto sol2 = evalR(res2.name ~ "$solution");
-  double t1 = REAL(sol2)[0], t2 = REAL(sol2)[1];
+  auto sol2 = callR("$", [arg("", res2), arg("", "solution")]);
+  double t1 = REAL(sol2.x)[0], t2 = REAL(sol2.x)[1];
   writeln("  targeted solution: (", t1, ", ", t2, ")");
   check("data-pointer variant converges to the D struct's target",
     abs(t1 - 3) < 0.01 && abs(t2 - 4) < 0.01);

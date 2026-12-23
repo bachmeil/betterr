@@ -1,6 +1,6 @@
 module betterr.list;
 
-import betterr.r;
+import betterr.r, betterr.rcall;
 import betterr.rdata, betterr.vector;
 import std.conv, std.exception, std.stdio, std.string;
 
@@ -12,35 +12,40 @@ struct List {
     data = RData(code);
   }
   
+  /* View constructor: shares the payload with x (migration step 3,
+   * see docs/rdata-redesign.md). */
   this(List x) {
-    this(x.name ~ "[]");
+    data = x.data;
   }
   
   this(long n) {
     this("vector('list', " ~ n.to!string ~ ")");
   }
   
+  /* Duplicates the object (copy semantics, as before) but without
+   * binding a name: RData preserves the duplicate (migration step 3). */
   this(Robj obj) {
     enforce(Rf_isVectorList(obj), "Cannot construct List with anything other than an R list");
-    import std.datetime;
-    auto ct = Clock.currTime().toISOString;
-    string name = "x" ~ ct[0..15] ~ ct[16..$];
-    toR(Rf_duplicate(obj), name);
-    this(name);
+    data = RData(Rf_duplicate(obj));
   }
   
+  /* View constructor: shares the payload with rd (migration step 3,
+   * see docs/rdata-redesign.md). Use this(Robj) explicitly when a
+   * duplicate is wanted. */
   this(RData rd) {
-    this(rd.x);
+    data = rd;
   }
   
   /* This has to return RData because there is no way to know the type
-   * You'll have to do a conversion yourself */
+   * You'll have to do a conversion yourself.
+   * Calls go through callR, so no variable names are bound in R
+   * (migration step 4). */
   RData opIndex(string n) {
-    return RData(data.name ~ "[['" ~ n ~ "']]");
+    return callR("[[", [arg("", data), arg("", n)]);
   }
   
   RData opIndex(long ind) {
-    return RData(data.name ~ "[[" ~ (ind+1).to!string ~ "]]");
+    return callR("[[", [arg("", data), arg("", cast(int)(ind+1))]);
   }
   
   List opIndex(string[] names) {
@@ -59,91 +64,83 @@ struct List {
     return result;
   }    
   
-  /* Note that the underlying Robj pointer can (and probably does)
-   * change when you update the list. */
+  /* [[<- returns the modified list (R's copy-on-modify), which
+   * reset() swaps in - the underlying Robj pointer can and probably
+   * does change (migration step 4). Arithmetic values are passed as
+   * doubles to preserve the old behavior, which interpolated them
+   * into the R code as numeric literals. */
   void opIndexAssign(RData d, string n) {
-    evalRQ(data.name ~ `[['` ~ n ~ `']] <- ` ~ d.name);
-    data.update();
+    auto result = callR("[[<-", [arg("", data), arg("", n), arg("value", d)]);
+    data.reset(result.x);
   }
   
   void opIndexAssign(T)(T x, string n) {
     static if (__traits(isArithmetic, T)) {
-      evalRQ(data.name ~ `[['` ~ n ~ `']] <- ` ~ x.to!string);
-      data.update();
+      auto result = callR("[[<-", [arg("", data), arg("", n), arg("value", cast(double) x)]);
+      data.reset(result.x);
     } else {
       opIndexAssign(x.data, n);
     }
   }
   
   void opIndexAssign(bool v, string n) {
-    if (v) {
-      evalRQ(data.name ~ `[['` ~ n ~ `']] <- TRUE`);
-    } else {
-      evalRQ(data.name ~ `[['` ~ n ~ `']] <- FALSE`);
-    }
-    data.update();
+    auto result = callR("[[<-", [arg("", data), arg("", n), arg("value", v)]);
+    data.reset(result.x);
   }
   
   void opIndexAssign(string s, string n) {
-    evalRQ(data.name ~ `[['` ~ n ~ `']] <- '` ~ s.replace(`'`, `\'`) ~ `'`);
-    data.update();
+    auto result = callR("[[<-", [arg("", data), arg("", n), arg("value", s)]);
+    data.reset(result.x);
   }
   
   void opIndexAssign(RData d, long ind) {
-    evalRQ(data.name ~ `[[` ~ to!string(ind+1) ~ `]] <- ` ~ d.name);
-    data.update();
+    auto result = callR("[[<-", [arg("", data), arg("", cast(int)(ind+1)), arg("value", d)]);
+    data.reset(result.x);
   }
   
-  void opIndexAssign(T)(T a, long ind)
-    if (is(T == int) || is(T == double) || is(T == long)) {
-      evalRQ(data.name ~ `[[` ~ to!string(ind+1) ~ `]] <- ` ~ a.to!string);
-      data.update();
-    }
-  
+  /* One template for both arithmetic values and wrapper types
+   * (Vector, Matrix, ...): the old file had three overlapping
+   * (T, long) templates, which made arithmetic assignment with a
+   * long index ambiguous (a pre-existing landmine). */
   void opIndexAssign(T)(T x, long ind) {
     static if (__traits(isArithmetic, T)) {
-      evalRQ(data.name ~ `[[` ~ to!string(ind+1) ~ `]] <- ` ~ x.to!string);
-      data.update();
+      auto result = callR("[[<-", [arg("", data), arg("", cast(int)(ind+1)), arg("value", cast(double) x)]);
+      data.reset(result.x);
     } else {
       opIndexAssign(x.data, ind);
     }
   }
 
   void opIndexAssign(bool v, long ind) {
-    if (v) {
-      evalRQ(data.name ~ `[[` ~ to!string(ind+1) ~ `]] <- TRUE`);
-    } else {
-      evalRQ(data.name ~ `[[` ~ to!string(ind+1) ~ `]] <- FALSE`);
-    }
-    data.update();
+    auto result = callR("[[<-", [arg("", data), arg("", cast(int)(ind+1)), arg("value", v)]);
+    data.reset(result.x);
   }
   
   void opIndexAssign(string s, long ind) {
-    evalRQ(data.name ~ `[[` ~ to!string(ind+1) ~ `]] <- '` ~ s.replace(`'`, `\'`) ~ `'`);
-    data.update();
+    auto result = callR("[[<-", [arg("", data), arg("", cast(int)(ind+1)), arg("value", s)]);
+    data.reset(result.x);
   }
   
   List opSlice(long i, long j) {
-    return List(data.name ~ "[" ~ to!string(i+1) ~ ":" ~ to!string(j) ~ "]");
+    return List(callR("[", [arg("", data), arg("", rawCode(to!string(i+1) ~ ":" ~ to!string(j)))]));
   }
   
   string[] names() {
-    return stringArray("names(" ~ data.name ~ ")");
+    return stringArray(callR("names", arg("", data)).x);
   }
   
   int opDollar() {
     return data.x.length;
   }
   
+  /* The old dup() evaluated x[], which is x itself in R - it was an
+   * alias with an independent name binding, not a copy. The view
+   * constructor preserves that aliasing (now with a shared payload).
+   * Use List(data.x) for a real duplicate. */
   List dup() {
-    return List(this.name ~ "[]");
+    return List(data);
   }
   
-  /* Matrix, Vector, List, DataFrame, etc. */
-  void opIndexAssign(T)(T x, long ind) {
-    opIndexAssign(x.data, ind);
-  }
-
   void print(string msg="") {
     if (msg != "") { writeln(msg, ":"); }
     printR(data.x);

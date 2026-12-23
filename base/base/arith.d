@@ -20,7 +20,7 @@ struct diff {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::diff", args);
   }
@@ -35,7 +35,7 @@ struct diffDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(lag)) args ~= arg("lag", lag);
     if (!isNaN(differences)) args ~= arg("differences", differences);
     args ~= dots;
@@ -52,7 +52,7 @@ struct diffDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(lag)) args ~= arg("lag", lag);
     if (!isNaN(differences)) args ~= arg("differences", differences);
     args ~= dots;
@@ -69,7 +69,7 @@ struct diffPOSIXt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(lag)) args ~= arg("lag", lag);
     if (!isNaN(differences)) args ~= arg("differences", differences);
     args ~= dots;
@@ -89,8 +89,8 @@ struct findInterval {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (vec.data !is null) args ~= arg("vec", vec);
+    if (x.isSet) args ~= arg("x", x);
+    if (vec.isSet) args ~= arg("vec", vec);
     if (rightmostClosed != -1) args ~= arg("rightmost.closed", rightmostClosed != 0);
     if (allInside != -1) args ~= arg("all.inside", allInside != 0);
     if (leftOpen != -1) args ~= arg("left.open", leftOpen != 0);
@@ -106,7 +106,7 @@ struct sign {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::sign", args);
   }
 }
@@ -118,8 +118,8 @@ struct tabulate {
 
   RData send() {
     NamedArg[] args;
-    if (bin.data !is null) args ~= arg("bin", bin);
-    if (nbins.data !is null) args ~= arg("nbins", nbins);
+    if (bin.isSet) args ~= arg("bin", bin);
+    if (nbins.isSet) args ~= arg("nbins", nbins);
     return callR("base::tabulate", args);
   }
 }
@@ -133,9 +133,9 @@ struct zapsmall {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (digits.data !is null) args ~= arg("digits", digits);
-    if (mFUN.data !is null) args ~= arg("mFUN", mFUN);
+    if (x.isSet) args ~= arg("x", x);
+    if (digits.isSet) args ~= arg("digits", digits);
+    if (mFUN.isSet) args ~= arg("mFUN", mFUN);
     if (!isNaN(minD)) args ~= arg("min.d", minD);
     return callR("base::zapsmall", args);
   }

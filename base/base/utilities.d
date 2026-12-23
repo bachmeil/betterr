@@ -28,8 +28,8 @@ struct activeBindingFunction {
 
   RData send() {
     NamedArg[] args;
-    if (sym.data !is null) args ~= arg("sym", sym);
-    if (env.data !is null) args ~= arg("env", env);
+    if (sym.isSet) args ~= arg("sym", sym);
+    if (env.isSet) args ~= arg("env", env);
     return callR("base::activeBindingFunction", args);
   }
 }
@@ -41,7 +41,7 @@ struct anyNANumeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (recursive != -1) args ~= arg("recursive", recursive != 0);
     return callR("base::anyNA.numeric_version", args);
   }
@@ -54,7 +54,7 @@ struct anyNAPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (recursive != -1) args ~= arg("recursive", recursive != 0);
     return callR("base::anyNA.POSIXlt", args);
   }
@@ -67,7 +67,7 @@ struct asCharacterDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.character.Date", args);
   }
@@ -81,7 +81,7 @@ struct asCharacterHexmode {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (keepStr != -1) args ~= arg("keepStr", keepStr != 0);
     args ~= dots;
     return callR("base::as.character.hexmode", args);
@@ -95,7 +95,7 @@ struct asCharacterNumeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.character.numeric_version", args);
   }
@@ -109,7 +109,7 @@ struct asCharacterOctmode {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (keepStr != -1) args ~= arg("keepStr", keepStr != 0);
     args ~= dots;
     return callR("base::as.character.octmode", args);
@@ -125,8 +125,8 @@ struct asCharacterPOSIXt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (x.isSet) args ~= arg("x", x);
+    if (digits.isSet) args ~= arg("digits", digits);
     if (OutDec !is null) args ~= arg("OutDec", OutDec);
     args ~= dots;
     return callR("base::as.character.POSIXt", args);
@@ -142,8 +142,8 @@ struct asDataFramePOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
+    if (x.isSet) args ~= arg("x", x);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
     return callR("base::as.data.frame.POSIXlt", args);
@@ -157,7 +157,7 @@ struct asDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.Date", args);
   }
@@ -173,8 +173,8 @@ struct asDateCharacter {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (format.data !is null) args ~= arg("format", format);
+    if (x.isSet) args ~= arg("x", x);
+    if (format.isSet) args ~= arg("format", format);
     if (tryFormats !is null) args ~= arg("tryFormats", tryFormats);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
@@ -189,7 +189,7 @@ struct asDateDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.Date.default", args);
   }
@@ -202,7 +202,7 @@ struct asDateFactor {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.Date.factor", args);
   }
@@ -216,8 +216,8 @@ struct asDateNumeric {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (origin.data !is null) args ~= arg("origin", origin);
+    if (x.isSet) args ~= arg("x", x);
+    if (origin.isSet) args ~= arg("origin", origin);
     args ~= dots;
     return callR("base::as.Date.numeric", args);
   }
@@ -231,7 +231,7 @@ struct asDatePOSIXct {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (tz !is null) args ~= arg("tz", tz);
     args ~= dots;
     return callR("base::as.Date.POSIXct", args);
@@ -245,7 +245,7 @@ struct asDatePOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.Date.POSIXlt", args);
   }
@@ -260,7 +260,7 @@ struct asDifftime {
 
   RData send() {
     NamedArg[] args;
-    if (tim.data !is null) args ~= arg("tim", tim);
+    if (tim.isSet) args ~= arg("tim", tim);
     if (format !is null) args ~= arg("format", format);
     if (units !is null) args ~= arg("units", units);
     if (tz !is null) args ~= arg("tz", tz);
@@ -276,7 +276,7 @@ struct asDoubleDifftime {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (units !is null) args ~= arg("units", units);
     args ~= dots;
     return callR("base::as.double.difftime", args);
@@ -290,7 +290,7 @@ struct asDoublePOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.double.POSIXlt", args);
   }
@@ -302,7 +302,7 @@ struct asHexmode {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::as.hexmode", args);
   }
 }
@@ -314,7 +314,7 @@ struct asListDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.list.Date", args);
   }
@@ -327,7 +327,7 @@ struct asListDifftime {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.list.difftime", args);
   }
@@ -340,7 +340,7 @@ struct asListNumeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.list.numeric_version", args);
   }
@@ -353,7 +353,7 @@ struct asListPOSIXct {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.list.POSIXct", args);
   }
@@ -366,7 +366,7 @@ struct asListPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.list.POSIXlt", args);
   }
@@ -379,7 +379,7 @@ struct asMatrixPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.matrix.POSIXlt", args);
   }
@@ -391,7 +391,7 @@ struct asNumeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::as.numeric_version", args);
   }
 }
@@ -402,7 +402,7 @@ struct asOctmode {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::as.octmode", args);
   }
 }
@@ -413,7 +413,7 @@ struct asPackage_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::as.package_version", args);
   }
 }
@@ -426,7 +426,7 @@ struct asPOSIXct {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (tz !is null) args ~= arg("tz", tz);
     args ~= dots;
     return callR("base::as.POSIXct", args);
@@ -441,7 +441,7 @@ struct asPOSIXctDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (tz !is null) args ~= arg("tz", tz);
     args ~= dots;
     return callR("base::as.POSIXct.Date", args);
@@ -456,7 +456,7 @@ struct asPOSIXctDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (tz !is null) args ~= arg("tz", tz);
     args ~= dots;
     return callR("base::as.POSIXct.default", args);
@@ -472,9 +472,9 @@ struct asPOSIXctNumeric {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (tz !is null) args ~= arg("tz", tz);
-    if (origin.data !is null) args ~= arg("origin", origin);
+    if (origin.isSet) args ~= arg("origin", origin);
     args ~= dots;
     return callR("base::as.POSIXct.numeric", args);
   }
@@ -488,7 +488,7 @@ struct asPOSIXctPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (tz !is null) args ~= arg("tz", tz);
     args ~= dots;
     return callR("base::as.POSIXct.POSIXlt", args);
@@ -503,7 +503,7 @@ struct asPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (tz !is null) args ~= arg("tz", tz);
     args ~= dots;
     return callR("base::as.POSIXlt", args);
@@ -521,9 +521,9 @@ struct asPOSIXltCharacter {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (tz !is null) args ~= arg("tz", tz);
-    if (format.data !is null) args ~= arg("format", format);
+    if (format.isSet) args ~= arg("format", format);
     if (tryFormats !is null) args ~= arg("tryFormats", tryFormats);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
@@ -539,7 +539,7 @@ struct asPOSIXltDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (tz !is null) args ~= arg("tz", tz);
     args ~= dots;
     return callR("base::as.POSIXlt.Date", args);
@@ -555,7 +555,7 @@ struct asPOSIXltDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (tz !is null) args ~= arg("tz", tz);
     if (optional != -1) args ~= arg("optional", optional != 0);
     args ~= dots;
@@ -570,7 +570,7 @@ struct asPOSIXltFactor {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.POSIXlt.factor", args);
   }
@@ -585,9 +585,9 @@ struct asPOSIXltNumeric {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (tz !is null) args ~= arg("tz", tz);
-    if (origin.data !is null) args ~= arg("origin", origin);
+    if (origin.isSet) args ~= arg("origin", origin);
     args ~= dots;
     return callR("base::as.POSIXlt.numeric", args);
   }
@@ -601,7 +601,7 @@ struct asPOSIXltPOSIXct {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (tz !is null) args ~= arg("tz", tz);
     args ~= dots;
     return callR("base::as.POSIXlt.POSIXct", args);
@@ -616,7 +616,7 @@ struct balancePOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (fillOnly != -1) args ~= arg("fill.only", fillOnly != 0);
     if (classed != -1) args ~= arg("classed", classed != 0);
     return callR("base::balancePOSIXlt", args);
@@ -630,8 +630,8 @@ struct bindingIsActive {
 
   RData send() {
     NamedArg[] args;
-    if (sym.data !is null) args ~= arg("sym", sym);
-    if (env.data !is null) args ~= arg("env", env);
+    if (sym.isSet) args ~= arg("sym", sym);
+    if (env.isSet) args ~= arg("env", env);
     return callR("base::bindingIsActive", args);
   }
 }
@@ -643,8 +643,8 @@ struct bindingIsLocked {
 
   RData send() {
     NamedArg[] args;
-    if (sym.data !is null) args ~= arg("sym", sym);
-    if (env.data !is null) args ~= arg("env", env);
+    if (sym.isSet) args ~= arg("sym", sym);
+    if (env.isSet) args ~= arg("env", env);
     return callR("base::bindingIsLocked", args);
   }
 }
@@ -656,8 +656,8 @@ struct bindtextdomain {
 
   RData send() {
     NamedArg[] args;
-    if (domain.data !is null) args ~= arg("domain", domain);
-    if (dirname.data !is null) args ~= arg("dirname", dirname);
+    if (domain.isSet) args ~= arg("domain", domain);
+    if (dirname.isSet) args ~= arg("dirname", dirname);
     return callR("base::bindtextdomain", args);
   }
 }
@@ -745,8 +745,8 @@ struct capabilities {
 
   RData send() {
     NamedArg[] args;
-    if (what.data !is null) args ~= arg("what", what);
-    if (Xchk.data !is null) args ~= arg("Xchk", Xchk);
+    if (what.isSet) args ~= arg("what", what);
+    if (Xchk.isSet) args ~= arg("Xchk", Xchk);
     return callR("base::capabilities", args);
   }
 }
@@ -761,7 +761,7 @@ struct chkDots {
     NamedArg[] args;
     args ~= dots;
     if (!isNaN(whichCall)) args ~= arg("which.call", whichCall);
-    if (allowed.data !is null) args ~= arg("allowed", allowed);
+    if (allowed.isSet) args ~= arg("allowed", allowed);
     return callR("base::chkDots", args);
   }
 }
@@ -773,7 +773,7 @@ struct conflicts {
 
   RData send() {
     NamedArg[] args;
-    if (where.data !is null) args ~= arg("where", where);
+    if (where.isSet) args ~= arg("where", where);
     if (detail != -1) args ~= arg("detail", detail != 0);
     return callR("base::conflicts", args);
   }
@@ -802,7 +802,7 @@ struct diffDifftime {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::diff.difftime", args);
   }
@@ -817,9 +817,9 @@ struct difftime_2 {
 
   RData send() {
     NamedArg[] args;
-    if (time1.data !is null) args ~= arg("time1", time1);
-    if (time2.data !is null) args ~= arg("time2", time2);
-    if (tz.data !is null) args ~= arg("tz", tz);
+    if (time1.isSet) args ~= arg("time1", time1);
+    if (time2.isSet) args ~= arg("time2", time2);
+    if (tz.isSet) args ~= arg("tz", tz);
     if (units !is null) args ~= arg("units", units);
     return callR("base::difftime", args);
   }
@@ -833,7 +833,7 @@ struct duplicatedNumeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     args ~= dots;
     return callR("base::duplicated.numeric_version", args);
@@ -848,7 +848,7 @@ struct duplicatedPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     args ~= dots;
     return callR("base::duplicated.POSIXlt", args);
@@ -861,7 +861,7 @@ struct enc2native {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::enc2native", args);
   }
 }
@@ -872,7 +872,7 @@ struct enc2utf8 {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::enc2utf8", args);
   }
 }
@@ -887,7 +887,7 @@ struct encodeString {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(width)) args ~= arg("width", width);
     if (quote !is null) args ~= arg("quote", quote);
     if (naEncode != -1) args ~= arg("na.encode", naEncode != 0);
@@ -902,7 +902,7 @@ struct Encoding {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::Encoding", args);
   }
 }
@@ -913,7 +913,7 @@ struct environmentIsLocked {
 
   RData send() {
     NamedArg[] args;
-    if (env.data !is null) args ~= arg("env", env);
+    if (env.isSet) args ~= arg("env", env);
     return callR("base::environmentIsLocked", args);
   }
 }
@@ -926,7 +926,7 @@ struct formatDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (format !is null) args ~= arg("format", format);
     args ~= dots;
     return callR("base::format.Date", args);
@@ -941,7 +941,7 @@ struct formatDifftime {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     if (withUnits != -1) args ~= arg("with.units", withUnits != 0);
     return callR("base::format.difftime", args);
@@ -957,8 +957,8 @@ struct formatHexmode {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (width.data !is null) args ~= arg("width", width);
+    if (x.isSet) args ~= arg("x", x);
+    if (width.isSet) args ~= arg("width", width);
     if (upperCase != -1) args ~= arg("upper.case", upperCase != 0);
     args ~= dots;
     return callR("base::format.hexmode", args);
@@ -972,7 +972,7 @@ struct formatNumeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::format.numeric_version", args);
   }
@@ -986,8 +986,8 @@ struct formatOctmode {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (width.data !is null) args ~= arg("width", width);
+    if (x.isSet) args ~= arg("x", x);
+    if (width.isSet) args ~= arg("width", width);
     args ~= dots;
     return callR("base::format.octmode", args);
   }
@@ -1003,7 +1003,7 @@ struct formatPOSIXct {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (format !is null) args ~= arg("format", format);
     if (tz !is null) args ~= arg("tz", tz);
     if (usetz != -1) args ~= arg("usetz", usetz != 0);
@@ -1022,10 +1022,10 @@ struct formatPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (format !is null) args ~= arg("format", format);
     if (usetz != -1) args ~= arg("usetz", usetz != 0);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (digits.isSet) args ~= arg("digits", digits);
     args ~= dots;
     return callR("base::format.POSIXlt", args);
   }
@@ -1048,7 +1048,7 @@ struct getHook {
 
   RData send() {
     NamedArg[] args;
-    if (hookName.data !is null) args ~= arg("hookName", hookName);
+    if (hookName.isSet) args ~= arg("hookName", hookName);
     return callR("base::getHook", args);
   }
 }
@@ -1070,7 +1070,7 @@ struct gettext {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (domain.data !is null) args ~= arg("domain", domain);
+    if (domain.isSet) args ~= arg("domain", domain);
     if (trim != -1) args ~= arg("trim", trim != 0);
     return callR("base::gettext", args);
   }
@@ -1097,8 +1097,8 @@ struct grepRaw {
 
   RData send() {
     NamedArg[] args;
-    if (pattern.data !is null) args ~= arg("pattern", pattern);
-    if (x.data !is null) args ~= arg("x", x);
+    if (pattern.isSet) args ~= arg("pattern", pattern);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(offset)) args ~= arg("offset", offset);
     if (ignoreCase != -1) args ~= arg("ignore.case", ignoreCase != 0);
     if (value != -1) args ~= arg("value", value != 0);
@@ -1137,7 +1137,7 @@ struct isFinitePOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.finite.POSIXlt", args);
   }
 }
@@ -1148,7 +1148,7 @@ struct isInfinitePOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.infinite.POSIXlt", args);
   }
 }
@@ -1159,7 +1159,7 @@ struct isNaNumeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.na.numeric_version", args);
   }
 }
@@ -1170,7 +1170,7 @@ struct isNaPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.na.POSIXlt", args);
   }
 }
@@ -1181,7 +1181,7 @@ struct isNanPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.nan.POSIXlt", args);
   }
 }
@@ -1192,7 +1192,7 @@ struct isNumeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.numeric_version", args);
   }
 }
@@ -1203,7 +1203,7 @@ struct isNumericDifftime {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.numeric.difftime", args);
   }
 }
@@ -1214,7 +1214,7 @@ struct isPackage_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.package_version", args);
   }
 }
@@ -1231,9 +1231,9 @@ struct ISOdate {
 
   RData send() {
     NamedArg[] args;
-    if (year.data !is null) args ~= arg("year", year);
-    if (month.data !is null) args ~= arg("month", month);
-    if (day.data !is null) args ~= arg("day", day);
+    if (year.isSet) args ~= arg("year", year);
+    if (month.isSet) args ~= arg("month", month);
+    if (day.isSet) args ~= arg("day", day);
     if (!isNaN(hour)) args ~= arg("hour", hour);
     if (!isNaN(min)) args ~= arg("min", min);
     if (!isNaN(sec)) args ~= arg("sec", sec);
@@ -1254,12 +1254,12 @@ struct ISOdatetime {
 
   RData send() {
     NamedArg[] args;
-    if (year.data !is null) args ~= arg("year", year);
-    if (month.data !is null) args ~= arg("month", month);
-    if (day.data !is null) args ~= arg("day", day);
-    if (hour.data !is null) args ~= arg("hour", hour);
-    if (min.data !is null) args ~= arg("min", min);
-    if (sec.data !is null) args ~= arg("sec", sec);
+    if (year.isSet) args ~= arg("year", year);
+    if (month.isSet) args ~= arg("month", month);
+    if (day.isSet) args ~= arg("day", day);
+    if (hour.isSet) args ~= arg("hour", hour);
+    if (min.isSet) args ~= arg("min", min);
+    if (sec.isSet) args ~= arg("sec", sec);
     if (tz !is null) args ~= arg("tz", tz);
     return callR("base::ISOdatetime", args);
   }
@@ -1295,7 +1295,7 @@ struct lengthPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::length.POSIXlt", args);
   }
 }
@@ -1307,8 +1307,8 @@ struct lockBinding {
 
   RData send() {
     NamedArg[] args;
-    if (sym.data !is null) args ~= arg("sym", sym);
-    if (env.data !is null) args ~= arg("env", env);
+    if (sym.isSet) args ~= arg("sym", sym);
+    if (env.isSet) args ~= arg("env", env);
     return callR("base::lockBinding", args);
   }
 }
@@ -1320,7 +1320,7 @@ struct lockEnvironment {
 
   RData send() {
     NamedArg[] args;
-    if (env.data !is null) args ~= arg("env", env);
+    if (env.isSet) args ~= arg("env", env);
     if (bindings != -1) args ~= arg("bindings", bindings != 0);
     return callR("base::lockEnvironment", args);
   }
@@ -1334,9 +1334,9 @@ struct makeActiveBinding {
 
   RData send() {
     NamedArg[] args;
-    if (sym.data !is null) args ~= arg("sym", sym);
-    if (fun.data !is null) args ~= arg("fun", fun);
-    if (env.data !is null) args ~= arg("env", env);
+    if (sym.isSet) args ~= arg("sym", sym);
+    if (fun.isSet) args ~= arg("fun", fun);
+    if (env.isSet) args ~= arg("env", env);
     return callR("base::makeActiveBinding", args);
   }
 }
@@ -1348,7 +1348,7 @@ struct MathDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::Math.Date", args);
   }
@@ -1361,7 +1361,7 @@ struct MathDifftime {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::Math.difftime", args);
   }
@@ -1374,7 +1374,7 @@ struct MathPOSIXt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::Math.POSIXt", args);
   }
@@ -1387,7 +1387,7 @@ struct maxCol {
 
   RData send() {
     NamedArg[] args;
-    if (m.data !is null) args ~= arg("m", m);
+    if (m.isSet) args ~= arg("m", m);
     if (tiesMethod !is null) args ~= arg("ties.method", tiesMethod);
     return callR("base::max.col", args);
   }
@@ -1400,7 +1400,7 @@ struct meanDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::mean.Date", args);
   }
@@ -1413,7 +1413,7 @@ struct meanDifftime {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::mean.difftime", args);
   }
@@ -1426,7 +1426,7 @@ struct meanPOSIXct {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::mean.POSIXct", args);
   }
@@ -1439,7 +1439,7 @@ struct meanPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::mean.POSIXlt", args);
   }
@@ -1481,7 +1481,7 @@ struct namesPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::names.POSIXlt", args);
   }
 }
@@ -1495,10 +1495,10 @@ struct ngettext {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
-    if (msg1.data !is null) args ~= arg("msg1", msg1);
-    if (msg2.data !is null) args ~= arg("msg2", msg2);
-    if (domain.data !is null) args ~= arg("domain", domain);
+    if (n.isSet) args ~= arg("n", n);
+    if (msg1.isSet) args ~= arg("msg1", msg1);
+    if (msg2.isSet) args ~= arg("msg2", msg2);
+    if (domain.isSet) args ~= arg("domain", domain);
     return callR("base::ngettext", args);
   }
 }
@@ -1511,9 +1511,9 @@ struct normalizePath {
 
   RData send() {
     NamedArg[] args;
-    if (path.data !is null) args ~= arg("path", path);
+    if (path.isSet) args ~= arg("path", path);
     if (winslash !is null) args ~= arg("winslash", winslash);
-    if (mustWork.data !is null) args ~= arg("mustWork", mustWork);
+    if (mustWork.isSet) args ~= arg("mustWork", mustWork);
     return callR("base::normalizePath", args);
   }
 }
@@ -1525,7 +1525,7 @@ struct numeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (strict != -1) args ~= arg("strict", strict != 0);
     return callR("base::numeric_version", args);
   }
@@ -1537,7 +1537,7 @@ struct OlsonNames {
 
   RData send() {
     NamedArg[] args;
-    if (tzdir.data !is null) args ~= arg("tzdir", tzdir);
+    if (tzdir.isSet) args ~= arg("tzdir", tzdir);
     return callR("base::OlsonNames", args);
   }
 }
@@ -1549,8 +1549,8 @@ struct OpsDate {
 
   RData send() {
     NamedArg[] args;
-    if (e1.data !is null) args ~= arg("e1", e1);
-    if (e2.data !is null) args ~= arg("e2", e2);
+    if (e1.isSet) args ~= arg("e1", e1);
+    if (e2.isSet) args ~= arg("e2", e2);
     return callR("base::Ops.Date", args);
   }
 }
@@ -1562,8 +1562,8 @@ struct OpsDifftime {
 
   RData send() {
     NamedArg[] args;
-    if (e1.data !is null) args ~= arg("e1", e1);
-    if (e2.data !is null) args ~= arg("e2", e2);
+    if (e1.isSet) args ~= arg("e1", e1);
+    if (e2.isSet) args ~= arg("e2", e2);
     return callR("base::Ops.difftime", args);
   }
 }
@@ -1575,8 +1575,8 @@ struct OpsNumeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (e1.data !is null) args ~= arg("e1", e1);
-    if (e2.data !is null) args ~= arg("e2", e2);
+    if (e1.isSet) args ~= arg("e1", e1);
+    if (e2.isSet) args ~= arg("e2", e2);
     return callR("base::Ops.numeric_version", args);
   }
 }
@@ -1588,8 +1588,8 @@ struct OpsPOSIXt {
 
   RData send() {
     NamedArg[] args;
-    if (e1.data !is null) args ~= arg("e1", e1);
-    if (e2.data !is null) args ~= arg("e2", e2);
+    if (e1.isSet) args ~= arg("e1", e1);
+    if (e2.isSet) args ~= arg("e2", e2);
     return callR("base::Ops.POSIXt", args);
   }
 }
@@ -1601,7 +1601,7 @@ struct package_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (strict != -1) args ~= arg("strict", strict != 0);
     return callR("base::package_version", args);
   }
@@ -1614,7 +1614,7 @@ struct packageEvent {
 
   RData send() {
     NamedArg[] args;
-    if (pkgname.data !is null) args ~= arg("pkgname", pkgname);
+    if (pkgname.isSet) args ~= arg("pkgname", pkgname);
     if (event !is null) args ~= arg("event", event);
     return callR("base::packageEvent", args);
   }
@@ -1626,7 +1626,7 @@ struct posToEnv {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::pos.to.env", args);
   }
 }
@@ -1639,8 +1639,8 @@ struct printDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (max.data !is null) args ~= arg("max", max);
+    if (x.isSet) args ~= arg("x", x);
+    if (max.isSet) args ~= arg("max", max);
     args ~= dots;
     return callR("base::print.Date", args);
   }
@@ -1654,8 +1654,8 @@ struct printDifftime {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (x.isSet) args ~= arg("x", x);
+    if (digits.isSet) args ~= arg("digits", digits);
     args ~= dots;
     return callR("base::print.difftime", args);
   }
@@ -1668,7 +1668,7 @@ struct printHexmode {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.hexmode", args);
   }
@@ -1682,7 +1682,7 @@ struct printNumeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (quote != -1) args ~= arg("quote", quote != 0);
     args ~= dots;
     return callR("base::print.numeric_version", args);
@@ -1696,7 +1696,7 @@ struct printOctmode {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.octmode", args);
   }
@@ -1713,11 +1713,11 @@ struct printPOSIXct {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (tz !is null) args ~= arg("tz", tz);
     if (usetz != -1) args ~= arg("usetz", usetz != 0);
-    if (max.data !is null) args ~= arg("max", max);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (max.isSet) args ~= arg("max", max);
+    if (digits.isSet) args ~= arg("digits", digits);
     args ~= dots;
     return callR("base::print.POSIXct", args);
   }
@@ -1734,11 +1734,11 @@ struct printPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (tz !is null) args ~= arg("tz", tz);
     if (usetz != -1) args ~= arg("usetz", usetz != 0);
-    if (max.data !is null) args ~= arg("max", max);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (max.isSet) args ~= arg("max", max);
+    if (digits.isSet) args ~= arg("digits", digits);
     args ~= dots;
     return callR("base::print.POSIXlt", args);
   }
@@ -1751,7 +1751,7 @@ struct printProc_time {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.proc_time", args);
   }
@@ -1772,7 +1772,7 @@ struct R_system_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (strict != -1) args ~= arg("strict", strict != 0);
     return callR("base::R_system_version", args);
   }
@@ -1807,7 +1807,7 @@ struct repDifftime {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::rep.difftime", args);
   }
@@ -1820,7 +1820,7 @@ struct repNumeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::rep.numeric_version", args);
   }
@@ -1833,8 +1833,8 @@ struct retracemem {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (previous.data !is null) args ~= arg("previous", previous);
+    if (x.isSet) args ~= arg("x", x);
+    if (previous.isSet) args ~= arg("previous", previous);
     return callR("base::retracemem", args);
   }
 }
@@ -1847,8 +1847,8 @@ struct setHook {
 
   RData send() {
     NamedArg[] args;
-    if (hookName.data !is null) args ~= arg("hookName", hookName);
-    if (value.data !is null) args ~= arg("value", value);
+    if (hookName.isSet) args ~= arg("hookName", hookName);
+    if (value.isSet) args ~= arg("value", value);
     if (action !is null) args ~= arg("action", action);
     return callR("base::setHook", args);
   }
@@ -1861,8 +1861,8 @@ struct setSessionTimeLimit {
 
   RData send() {
     NamedArg[] args;
-    if (cpu.data !is null) args ~= arg("cpu", cpu);
-    if (elapsed.data !is null) args ~= arg("elapsed", elapsed);
+    if (cpu.isSet) args ~= arg("cpu", cpu);
+    if (elapsed.isSet) args ~= arg("elapsed", elapsed);
     return callR("base::setSessionTimeLimit", args);
   }
 }
@@ -1875,8 +1875,8 @@ struct setTimeLimit {
 
   RData send() {
     NamedArg[] args;
-    if (cpu.data !is null) args ~= arg("cpu", cpu);
-    if (elapsed.data !is null) args ~= arg("elapsed", elapsed);
+    if (cpu.isSet) args ~= arg("cpu", cpu);
+    if (elapsed.isSet) args ~= arg("elapsed", elapsed);
     if (transient != -1) args ~= arg("transient", transient != 0);
     return callR("base::setTimeLimit", args);
   }
@@ -1888,7 +1888,7 @@ struct setwd {
 
   RData send() {
     NamedArg[] args;
-    if (dir.data !is null) args ~= arg("dir", dir);
+    if (dir.isSet) args ~= arg("dir", dir);
     return callR("base::setwd", args);
   }
 }
@@ -1900,7 +1900,7 @@ struct shQuote {
 
   RData send() {
     NamedArg[] args;
-    if (string_.data !is null) args ~= arg("string", string_);
+    if (string_.isSet) args ~= arg("string", string_);
     if (type !is null) args ~= arg("type", type);
     return callR("base::shQuote", args);
   }
@@ -1915,8 +1915,8 @@ struct splitDate {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (f.data !is null) args ~= arg("f", f);
+    if (x.isSet) args ~= arg("x", x);
+    if (f.isSet) args ~= arg("f", f);
     if (drop != -1) args ~= arg("drop", drop != 0);
     args ~= dots;
     return callR("base::split.Date", args);
@@ -1932,8 +1932,8 @@ struct splitPOSIXct {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (f.data !is null) args ~= arg("f", f);
+    if (x.isSet) args ~= arg("x", x);
+    if (f.isSet) args ~= arg("f", f);
     if (drop != -1) args ~= arg("drop", drop != 0);
     args ~= dots;
     return callR("base::split.POSIXct", args);
@@ -1950,7 +1950,7 @@ struct strftime {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (format !is null) args ~= arg("format", format);
     if (tz !is null) args ~= arg("tz", tz);
     if (usetz != -1) args ~= arg("usetz", usetz != 0);
@@ -1967,8 +1967,8 @@ struct strptime {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (format.data !is null) args ~= arg("format", format);
+    if (x.isSet) args ~= arg("x", x);
+    if (format.isSet) args ~= arg("format", format);
     if (tz !is null) args ~= arg("tz", tz);
     return callR("base::strptime", args);
   }
@@ -1982,7 +1982,7 @@ struct summaryDate {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     if (!isNaN(digits)) args ~= arg("digits", digits);
     args ~= dots;
     return callR("base::summary.Date", args);
@@ -1997,7 +1997,7 @@ struct SummaryDate {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (naRm.data !is null) args ~= arg("na.rm", naRm);
+    if (naRm.isSet) args ~= arg("na.rm", naRm);
     return callR("base::Summary.Date", args);
   }
 }
@@ -2010,8 +2010,8 @@ struct summaryDifftime {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (object.isSet) args ~= arg("object", object);
+    if (digits.isSet) args ~= arg("digits", digits);
     args ~= dots;
     return callR("base::summary.difftime", args);
   }
@@ -2025,7 +2025,7 @@ struct SummaryDifftime {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (naRm.data !is null) args ~= arg("na.rm", naRm);
+    if (naRm.isSet) args ~= arg("na.rm", naRm);
     return callR("base::Summary.difftime", args);
   }
 }
@@ -2038,7 +2038,7 @@ struct SummaryNumeric_version {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (naRm.data !is null) args ~= arg("na.rm", naRm);
+    if (naRm.isSet) args ~= arg("na.rm", naRm);
     return callR("base::Summary.numeric_version", args);
   }
 }
@@ -2051,7 +2051,7 @@ struct summaryPOSIXct {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     if (!isNaN(digits)) args ~= arg("digits", digits);
     args ~= dots;
     return callR("base::summary.POSIXct", args);
@@ -2067,7 +2067,7 @@ struct SummaryPOSIXct {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (naRm.data !is null) args ~= arg("na.rm", naRm);
+    if (naRm.isSet) args ~= arg("na.rm", naRm);
     if (finite != -1) args ~= arg("finite", finite != 0);
     return callR("base::Summary.POSIXct", args);
   }
@@ -2081,7 +2081,7 @@ struct summaryPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     if (!isNaN(digits)) args ~= arg("digits", digits);
     args ~= dots;
     return callR("base::summary.POSIXlt", args);
@@ -2097,7 +2097,7 @@ struct SummaryPOSIXlt {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (naRm.data !is null) args ~= arg("na.rm", naRm);
+    if (naRm.isSet) args ~= arg("na.rm", naRm);
     if (finite != -1) args ~= arg("finite", finite != 0);
     return callR("base::Summary.POSIXlt", args);
   }
@@ -2110,7 +2110,7 @@ struct summaryProc_time {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     args ~= dots;
     return callR("base::summary.proc_time", args);
   }
@@ -2150,7 +2150,7 @@ struct SysGlob {
 
   RData send() {
     NamedArg[] args;
-    if (paths.data !is null) args ~= arg("paths", paths);
+    if (paths.isSet) args ~= arg("paths", paths);
     if (dirmark != -1) args ~= arg("dirmark", dirmark != 0);
     return callR("base::Sys.glob", args);
   }
@@ -2179,7 +2179,7 @@ struct SysSetLanguage {
 
   RData send() {
     NamedArg[] args;
-    if (lang.data !is null) args ~= arg("lang", lang);
+    if (lang.isSet) args ~= arg("lang", lang);
     if (unset !is null) args ~= arg("unset", unset);
     return callR("base::Sys.setLanguage", args);
   }
@@ -2204,7 +2204,7 @@ struct SysSleep {
 
   RData send() {
     NamedArg[] args;
-    if (time.data !is null) args ~= arg("time", time);
+    if (time.isSet) args ~= arg("time", time);
     return callR("base::Sys.sleep", args);
   }
 }
@@ -2234,7 +2234,7 @@ struct SysWhich {
 
   RData send() {
     NamedArg[] args;
-    if (names.data !is null) args ~= arg("names", names);
+    if (names.isSet) args ~= arg("names", names);
     return callR("base::Sys.which", args);
   }
 }
@@ -2246,7 +2246,7 @@ struct systemTime {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     if (gcFirst != -1) args ~= arg("gcFirst", gcFirst != 0);
     return callR("base::system.time", args);
   }
@@ -2259,7 +2259,7 @@ struct toString {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::toString", args);
   }
@@ -2273,8 +2273,8 @@ struct toStringDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (width.data !is null) args ~= arg("width", width);
+    if (x.isSet) args ~= arg("x", x);
+    if (width.isSet) args ~= arg("width", width);
     args ~= dots;
     return callR("base::toString.default", args);
   }
@@ -2286,7 +2286,7 @@ struct tracemem {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::tracemem", args);
   }
 }
@@ -2297,7 +2297,7 @@ struct unCfillPOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::unCfillPOSIXlt", args);
   }
 }
@@ -2310,7 +2310,7 @@ struct uniqueNumeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     args ~= dots;
     return callR("base::unique.numeric_version", args);
@@ -2325,7 +2325,7 @@ struct uniquePOSIXlt {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     args ~= dots;
     return callR("base::unique.POSIXlt", args);
@@ -2338,7 +2338,7 @@ struct unitsDifftime {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::units.difftime", args);
   }
 }
@@ -2350,8 +2350,8 @@ struct unlockBinding {
 
   RData send() {
     NamedArg[] args;
-    if (sym.data !is null) args ~= arg("sym", sym);
-    if (env.data !is null) args ~= arg("env", env);
+    if (sym.isSet) args ~= arg("sym", sym);
+    if (env.isSet) args ~= arg("env", env);
     return callR("base::unlockBinding", args);
   }
 }
@@ -2363,7 +2363,7 @@ struct unname {
 
   RData send() {
     NamedArg[] args;
-    if (obj.data !is null) args ~= arg("obj", obj);
+    if (obj.isSet) args ~= arg("obj", obj);
     if (force != -1) args ~= arg("force", force != 0);
     return callR("base::unname", args);
   }
@@ -2375,7 +2375,7 @@ struct untracemem {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::untracemem", args);
   }
 }
@@ -2386,7 +2386,7 @@ struct whichMax {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::which.max", args);
   }
 }
@@ -2397,7 +2397,7 @@ struct whichMin {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::which.min", args);
   }
 }
@@ -2408,7 +2408,7 @@ struct xtfrmNumeric_version {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::xtfrm.numeric_version", args);
   }
 }

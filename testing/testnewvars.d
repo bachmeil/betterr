@@ -8,23 +8,31 @@ void check(string what, bool ok) {
   else { fails++; writeln("FAIL: ", what); }
 }
 
+/* Name-free reference comparison (migration step 4): extracts
+ * $coefficients from both fits and compares with all.equal. */
+bool sameCoefficients(RData a, RData b) {
+  auto ca = callR("$", [arg("", a), arg("", "coefficients")]);
+  auto cb = callR("$", [arg("", b), arg("", "coefficients")]);
+  return callR("isTRUE", arg("", callR("all.equal", [arg("", ca), arg("", cb)]))).as!int == 1;
+}
+
 void main() {
   startR();
-  auto y = Matrix(RData(evalR("matrix(rnorm(400), ncol=2)"), genRName()));
+  auto y = Matrix(RData(evalR("matrix(rnorm(400), ncol=2)")));
 
   /* ---- struct style: the target syntax ---- */
   auto est = VAR(y: y, p: 2, ic: "AIC").send;
   check("struct: VAR(y: y, p: 2, ic: \"AIC\").send returns a list",
-    evalR("is.list(" ~ est.name ~ ")").scalar!int == 1);
+    callR("is.list", arg("", est)).as!int == 1);
 
-  auto refR = RData(evalR("vars::VAR(" ~ y.name ~ ", p=2, ic='AIC')"), genRName());
+  auto refR = callR("vars::VAR", [arg("", y), arg("p", 2), arg("ic", "AIC")]);
   check("struct: coefficients match direct R call",
-    evalR("isTRUE(all.equal(" ~ est.name ~ "$coefficients, " ~ refR.name ~ "$coefficients))").scalar!int == 1);
+    sameCoefficients(est, refR));
 
   auto est2 = VAR(y: y).send;
-  auto refR2 = RData(evalR("vars::VAR(" ~ y.name ~ ")"), genRName());
+  auto refR2 = callR("vars::VAR", [arg("", y)]);
   check("struct: omitted args match R defaults",
-    evalR("isTRUE(all.equal(" ~ est2.name ~ "$coefficients, " ~ refR2.name ~ "$coefficients))").scalar!int == 1);
+    sameCoefficients(est2, refR2));
 
   try {
     auto bad = VAR().send;
@@ -37,33 +45,33 @@ void main() {
   // scalar into an RData-typed parameter goes through rwrap
   auto est3 = VAR(y: y, p: 2, lagMax: rwrap(5)).send;
   check("struct: lagMax via rwrap (mangled from lag.max) accepted",
-    evalR("is.list(" ~ est3.name ~ ")").scalar!int == 1);
+    callR("is.list", arg("", est3)).as!int == 1);
 
   // call specs are reusable values
   auto spec = VAR(y: y);
   spec.p = 3;
   auto est4 = spec.send;
-  auto refR4 = RData(evalR("vars::VAR(" ~ y.name ~ ", p=3)"), genRName());
+  auto refR4 = callR("vars::VAR", [arg("", y), arg("p", 3)]);
   check("struct: spec reuse with field mutation matches R",
-    evalR("isTRUE(all.equal(" ~ est4.name ~ "$coefficients, " ~ refR4.name ~ "$coefficients))").scalar!int == 1);
+    sameCoefficients(est4, refR4));
 
   auto sel = VARselect(y: y, lagMax: 8).send;
   check("struct: VARselect(y: y, lagMax: 8) sent",
-    evalR("is.list(" ~ sel.name ~ ")").scalar!int == 1);
+    callR("is.list", arg("", sel)).as!int == 1);
 
   auto at = archTest(x: est).send;
   check("struct: archTest (mangled from arch.test) sent",
-    evalR("is.list(" ~ at.name ~ ")").scalar!int == 1);
+    callR("is.list", arg("", at)).as!int == 1);
 
   // logical sentinel: int field, bool literal converts implicitly
   auto c1 = causality(x: est, boot: true, bootRuns: 50).send;
   check("struct: causality with logical + mangled bootRuns sent",
-    evalR("is.list(" ~ c1.name ~ ")").scalar!int == 1);
+    callR("is.list", arg("", c1)).as!int == 1);
 
   // choice-string optional (c("const", "trend", ...) default -> string field)
   auto est5 = VAR(y: y, p: 1, type: "const").send;
   check("struct: type choice string forwarded",
-    evalR("is.list(" ~ est5.name ~ ")").scalar!int == 1);
+    callR("is.list", arg("", est5)).as!int == 1);
 
   writeln();
   if (fails == 0) writeln("ALL GENERATED WRAPPER TESTS PASSED");

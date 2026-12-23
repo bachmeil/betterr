@@ -18,7 +18,7 @@ struct clearPushBack {
 
   RData send() {
     NamedArg[] args;
-    if (connection.data !is null) args ~= arg("connection", connection);
+    if (connection.isSet) args ~= arg("connection", connection);
     return callR("base::clearPushBack", args);
   }
 }
@@ -45,7 +45,7 @@ struct getConnection {
 
   RData send() {
     NamedArg[] args;
-    if (what.data !is null) args ~= arg("what", what);
+    if (what.isSet) args ~= arg("what", what);
     return callR("base::getConnection", args);
   }
 }
@@ -56,7 +56,7 @@ struct isatty {
 
   RData send() {
     NamedArg[] args;
-    if (con.data !is null) args ~= arg("con", con);
+    if (con.isSet) args ~= arg("con", con);
     return callR("base::isatty", args);
   }
 }
@@ -78,8 +78,8 @@ struct pushBack {
 
   RData send() {
     NamedArg[] args;
-    if (data.data !is null) args ~= arg("data", data);
-    if (connection.data !is null) args ~= arg("connection", connection);
+    if (data.isSet) args ~= arg("data", data);
+    if (connection.isSet) args ~= arg("connection", connection);
     if (newLine != -1) args ~= arg("newLine", newLine != 0);
     if (encoding !is null) args ~= arg("encoding", encoding);
     return callR("base::pushBack", args);
@@ -92,7 +92,7 @@ struct pushBackLength {
 
   RData send() {
     NamedArg[] args;
-    if (connection.data !is null) args ~= arg("connection", connection);
+    if (connection.isSet) args ~= arg("connection", connection);
     return callR("base::pushBackLength", args);
   }
 }
@@ -116,9 +116,9 @@ struct socketSelect {
 
   RData send() {
     NamedArg[] args;
-    if (socklist.data !is null) args ~= arg("socklist", socklist);
+    if (socklist.isSet) args ~= arg("socklist", socklist);
     if (write != -1) args ~= arg("write", write != 0);
-    if (timeout.data !is null) args ~= arg("timeout", timeout);
+    if (timeout.isSet) args ~= arg("timeout", timeout);
     return callR("base::socketSelect", args);
   }
 }

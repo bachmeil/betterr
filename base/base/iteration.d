@@ -23,9 +23,9 @@ struct apply {
 
   RData send() {
     NamedArg[] args;
-    if (X.data !is null) args ~= arg("X", X);
-    if (MARGIN.data !is null) args ~= arg("MARGIN", MARGIN);
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
+    if (X.isSet) args ~= arg("X", X);
+    if (MARGIN.isSet) args ~= arg("MARGIN", MARGIN);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
     args ~= dots;
     if (simplify != -1) args ~= arg("simplify", simplify != 0);
     return callR("base::apply", args);
@@ -42,9 +42,9 @@ struct by {
 
   RData send() {
     NamedArg[] args;
-    if (data.data !is null) args ~= arg("data", data);
-    if (INDICES.data !is null) args ~= arg("INDICES", INDICES);
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
+    if (data.isSet) args ~= arg("data", data);
+    if (INDICES.isSet) args ~= arg("INDICES", INDICES);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
     args ~= dots;
     if (simplify != -1) args ~= arg("simplify", simplify != 0);
     return callR("base::by", args);
@@ -61,9 +61,9 @@ struct byDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (data.data !is null) args ~= arg("data", data);
-    if (INDICES.data !is null) args ~= arg("INDICES", INDICES);
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
+    if (data.isSet) args ~= arg("data", data);
+    if (INDICES.isSet) args ~= arg("INDICES", INDICES);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
     args ~= dots;
     if (simplify != -1) args ~= arg("simplify", simplify != 0);
     return callR("base::by.data.frame", args);
@@ -80,9 +80,9 @@ struct byDefault {
 
   RData send() {
     NamedArg[] args;
-    if (data.data !is null) args ~= arg("data", data);
-    if (INDICES.data !is null) args ~= arg("INDICES", INDICES);
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
+    if (data.isSet) args ~= arg("data", data);
+    if (INDICES.isSet) args ~= arg("INDICES", INDICES);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
     args ~= dots;
     if (simplify != -1) args ~= arg("simplify", simplify != 0);
     return callR("base::by.default", args);
@@ -99,8 +99,8 @@ struct eapply {
 
   RData send() {
     NamedArg[] args;
-    if (env.data !is null) args ~= arg("env", env);
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
+    if (env.isSet) args ~= arg("env", env);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
     args ~= dots;
     if (allNames != -1) args ~= arg("all.names", allNames != 0);
     if (USENAMES != -1) args ~= arg("USE.NAMES", USENAMES != 0);
@@ -116,8 +116,8 @@ struct lapply {
 
   RData send() {
     NamedArg[] args;
-    if (X.data !is null) args ~= arg("X", X);
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
+    if (X.isSet) args ~= arg("X", X);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
     args ~= dots;
     return callR("base::lapply", args);
   }
@@ -131,9 +131,9 @@ struct printBy {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
-    if (vsep.data !is null) args ~= arg("vsep", vsep);
+    if (vsep.isSet) args ~= arg("vsep", vsep);
     return callR("base::print.by", args);
   }
 }
@@ -149,10 +149,10 @@ struct rapply {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
-    if (f.data !is null) args ~= arg("f", f);
+    if (object.isSet) args ~= arg("object", object);
+    if (f.isSet) args ~= arg("f", f);
     if (classes !is null) args ~= arg("classes", classes);
-    if (deflt.data !is null) args ~= arg("deflt", deflt);
+    if (deflt.isSet) args ~= arg("deflt", deflt);
     if (how !is null) args ~= arg("how", how);
     args ~= dots;
     return callR("base::rapply", args);
@@ -167,8 +167,8 @@ struct replicate {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (n.isSet) args ~= arg("n", n);
+    if (expr.isSet) args ~= arg("expr", expr);
     if (simplify !is null) args ~= arg("simplify", simplify);
     return callR("base::replicate", args);
   }
@@ -184,8 +184,8 @@ struct sapply {
 
   RData send() {
     NamedArg[] args;
-    if (X.data !is null) args ~= arg("X", X);
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
+    if (X.isSet) args ~= arg("X", X);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
     args ~= dots;
     if (simplify != -1) args ~= arg("simplify", simplify != 0);
     if (USENAMES != -1) args ~= arg("USE.NAMES", USENAMES != 0);
@@ -201,7 +201,7 @@ struct simplify2array {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (higher != -1) args ~= arg("higher", higher != 0);
     if (!isNaN(except)) args ~= arg("except", except);
     return callR("base::simplify2array", args);
@@ -219,11 +219,11 @@ struct tapply {
 
   RData send() {
     NamedArg[] args;
-    if (X.data !is null) args ~= arg("X", X);
-    if (INDEX.data !is null) args ~= arg("INDEX", INDEX);
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
+    if (X.isSet) args ~= arg("X", X);
+    if (INDEX.isSet) args ~= arg("INDEX", INDEX);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
     args ~= dots;
-    if (default_.data !is null) args ~= arg("default", default_);
+    if (default_.isSet) args ~= arg("default", default_);
     if (simplify != -1) args ~= arg("simplify", simplify != 0);
     return callR("base::tapply", args);
   }
@@ -239,9 +239,9 @@ struct vapply {
 
   RData send() {
     NamedArg[] args;
-    if (X.data !is null) args ~= arg("X", X);
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
-    if (FUNVALUE.data !is null) args ~= arg("FUN.VALUE", FUNVALUE);
+    if (X.isSet) args ~= arg("X", X);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
+    if (FUNVALUE.isSet) args ~= arg("FUN.VALUE", FUNVALUE);
     args ~= dots;
     if (USENAMES != -1) args ~= arg("USE.NAMES", USENAMES != 0);
     return callR("base::vapply", args);

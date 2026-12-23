@@ -1,5 +1,5 @@
 module cran.vars;
-import betterr.r, betterr.list, betterr.matrix, betterr.rdata, betterr.ts;
+import betterr.r, betterr.list, betterr.matrix, betterr.rdata, betterr.ts, betterr.rcall;
 import std.conv;
 import std.stdio, std.sumtype;
 
@@ -10,13 +10,18 @@ struct VAR {
   string ic = "AIC";
   
   VAREst fit(Matrix x) {
-    string cmd = `vars::VAR(` ~ x.name ~ `, p=` ~ p.to!string ~ `, type="` ~ type ~ `"`;
+    /* Migration step 4: the data matrix is passed directly instead
+     * of interpolating its bound name into a command string. longs
+     * become R doubles, matching the old numeric literals. */
+    NamedArg[] args;
+    args ~= arg("", x);
+    args ~= arg("p", p);
+    args ~= arg("type", type);
     if (lagMax > 0) {
-      cmd ~= `, lag.max=` ~ lagMax.to!string;
+      args ~= arg("lag.max", lagMax);
     } 
-    cmd ~= `, ic="` ~ ic ~ `")`;
-    writeln(cmd);
-    return VAREst(RData(cmd));
+    args ~= arg("ic", ic);
+    return VAREst(callR("vars::VAR", args));
   }
   
   VAREst fit(long f)(MTS!f x) {
@@ -32,45 +37,45 @@ struct VAREst {
 	}
 	
 	List varresult() {
-		return List(output.name ~ "$varresult");
+		return List(callR("$", [arg("", output), arg("", "varresult")]));
 	}
 	
 	Matrix datamat() {
-		return Matrix(output.name ~ "$datamat");
+		return Matrix(callR("$", [arg("", output), arg("", "datamat")]));
 	}
 	
 	Matrix y() {
-		return Matrix(output.name ~ "$y");
+		return Matrix(callR("$", [arg("", output), arg("", "y")]));
 	}
 	
 	string type() {
-		return evalR(output.name ~ "$type").scalar!string;
+		return callR("$", [arg("", output), arg("", "type")]).as!string;
 	}
 	
 	int p() {
-		return Rf_asInteger(evalR(output.name ~ "$p"));
+		return callR("$", [arg("", output), arg("", "p")]).as!int;
 	}
 	
 	int K() {
-		return Rf_asInteger(evalR(output.name ~ "$K"));
+		return callR("$", [arg("", output), arg("", "K")]).as!int;
 	}
 	
 	int obs() {
-		return Rf_asInteger(evalR(output.name ~ "$obs"));
+		return callR("$", [arg("", output), arg("", "obs")]).as!int;
 	}
 	
 	int totobs() {
-		return Rf_asInteger(evalR(output.name ~ "$totobs"));
+		return callR("$", [arg("", output), arg("", "totobs")]).as!int;
 	}
 	
 	MaybeMatrix restrictions() {
-		auto tmp = Rf_protect(evalR(output.name ~ "$restrictions"));
-		if (Rf_isNull(tmp)) {
-			Rf_unprotect(1);
+		/* Migration step 4: single extraction, no re-evaluation
+		 * through a bound name. */
+		auto tmp = callR("$", [arg("", output), arg("", "restrictions")]);
+		if (Rf_isNull(tmp.x)) {
 			return MaybeMatrix(empty);
 		} else {
-			Rf_unprotect(1);
-			return MaybeMatrix(Matrix(output.name ~ "$restrictions"));
+			return MaybeMatrix(Matrix(tmp));
 		}
 	}	
 }
@@ -86,7 +91,7 @@ private Empty empty;
 	//~ this(List varfit) {
 		//~ auto tmp = Rf_protect(varfit.name ~ "$varresult");
 		//~ foreach(ii; 0..tmp.length) {
-			//~ equations ~= LMFit(tmp[ii]);
+		//~ equations ~= LMFit(tmp[ii]);
 		//~ }
 	//~ }
 //~ }

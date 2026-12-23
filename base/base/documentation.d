@@ -20,9 +20,9 @@ struct Defunct {
 
   RData send() {
     NamedArg[] args;
-    if (new_.data !is null) args ~= arg("new", new_);
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (msg.data !is null) args ~= arg("msg", msg);
+    if (new_.isSet) args ~= arg("new", new_);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (msg.isSet) args ~= arg("msg", msg);
     return callR("base::.Defunct", args);
   }
 }
@@ -36,10 +36,10 @@ struct Deprecated {
 
   RData send() {
     NamedArg[] args;
-    if (new_.data !is null) args ~= arg("new", new_);
-    if (package_.data !is null) args ~= arg("package", package_);
-    if (msg.data !is null) args ~= arg("msg", msg);
-    if (old.data !is null) args ~= arg("old", old);
+    if (new_.isSet) args ~= arg("new", new_);
+    if (package_.isSet) args ~= arg("package", package_);
+    if (msg.isSet) args ~= arg("msg", msg);
+    if (old.isSet) args ~= arg("old", old);
     return callR("base::.Deprecated", args);
   }
 }
@@ -59,7 +59,7 @@ struct NotYetUsed {
 
   RData send() {
     NamedArg[] args;
-    if (arg_.data !is null) args ~= arg("arg", arg_);
+    if (arg_.isSet) args ~= arg("arg", arg_);
     if (error != -1) args ~= arg("error", error != 0);
     return callR("base::.NotYetUsed", args);
   }
@@ -71,7 +71,7 @@ struct args_ {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     return callR("base::args", args);
   }
 }

@@ -3,43 +3,50 @@
  * all the options you have for plotting. */
 module betterr.plot;
 import betterr.r;
+import betterr.rdata, betterr.rcall;
 import std.path, std.stdio;
 
 struct Plot {
-	string name;
+	/* Migration step 4: the object to plot is stored directly
+	 * instead of its bound name. Note this means the object is
+	 * captured at construction time; the old name-based version
+	 * plotted whatever the name pointed to at create() time. */
+	RData data;
 	string type;
 	string main;
 	string sub;
 	string xlab;
 	string ylab;
 	
-	this(string _name) {
-		name = _name;
+	/* Raw R code evaluating to the object to plot (escape hatch). */
+	this(string code) {
+		data = RData(code);
 	}
 	
 	this(T)(T x) {
-		name = x.name;
+		data = x;
 	}
 	
 	void create(string fn) {
-		string cmd = `pdf("` ~ setExtension(fn, "pdf") ~ `"); plot(` ~ name;
+		callR("pdf", [arg("", setExtension(fn, "pdf"))]);
+		NamedArg[] args;
+		args ~= arg("", data);
 		if (type.length > 0) {
-			cmd ~= `, type='` ~ type ~ `'`;
+			args ~= arg("type", type);
 		}
 		if (main.length > 0) {
-			cmd ~= `, main='` ~ main ~ `'`;
+			args ~= arg("main", main);
 		}
 		if (sub.length > 0) {
-			cmd ~= `, sub='` ~ sub ~ `'`;
+			args ~= arg("sub", sub);
 		}
 		if (xlab.length > 0) {
-			cmd ~= `, xlab='` ~ xlab ~ `'`;
+			args ~= arg("xlab", xlab);
 		}
 		if (ylab.length > 0) {
-			cmd ~= `, ylab='` ~ ylab ~ `'`;
+			args ~= arg("ylab", ylab);
 		}
-		cmd ~= "); dev.off()";
-		writeln(cmd);
-		evalRQ(cmd);
+		callR("plot", args);
+		callR("dev.off");
 	}
 }

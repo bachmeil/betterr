@@ -24,10 +24,10 @@ struct kappa_tri {
 
   RData send() {
     NamedArg[] args;
-    if (z.data !is null) args ~= arg("z", z);
+    if (z.isSet) args ~= arg("z", z);
     if (exact != -1) args ~= arg("exact", exact != 0);
     if (LINPACK != -1) args ~= arg("LINPACK", LINPACK != 0);
-    if (norm.data !is null) args ~= arg("norm", norm);
+    if (norm.isSet) args ~= arg("norm", norm);
     if (uplo !is null) args ~= arg("uplo", uplo);
     args ~= dots;
     return callR("base::.kappa_tri", args);
@@ -40,7 +40,7 @@ struct acos {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::acos", args);
   }
 }
@@ -51,7 +51,7 @@ struct asin {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::asin", args);
   }
 }
@@ -62,7 +62,7 @@ struct atan {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::atan", args);
   }
 }
@@ -74,8 +74,8 @@ struct atan2 {
 
   RData send() {
     NamedArg[] args;
-    if (y.data !is null) args ~= arg("y", y);
-    if (x.data !is null) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::atan2", args);
   }
 }
@@ -88,8 +88,8 @@ struct besselI {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (nu.data !is null) args ~= arg("nu", nu);
+    if (x.isSet) args ~= arg("x", x);
+    if (nu.isSet) args ~= arg("nu", nu);
     if (exponScaled != -1) args ~= arg("expon.scaled", exponScaled != 0);
     return callR("base::besselI", args);
   }
@@ -102,8 +102,8 @@ struct besselJ {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (nu.data !is null) args ~= arg("nu", nu);
+    if (x.isSet) args ~= arg("x", x);
+    if (nu.isSet) args ~= arg("nu", nu);
     return callR("base::besselJ", args);
   }
 }
@@ -116,8 +116,8 @@ struct besselK {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (nu.data !is null) args ~= arg("nu", nu);
+    if (x.isSet) args ~= arg("x", x);
+    if (nu.isSet) args ~= arg("nu", nu);
     if (exponScaled != -1) args ~= arg("expon.scaled", exponScaled != 0);
     return callR("base::besselK", args);
   }
@@ -130,8 +130,8 @@ struct besselY {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (nu.data !is null) args ~= arg("nu", nu);
+    if (x.isSet) args ~= arg("x", x);
+    if (nu.isSet) args ~= arg("nu", nu);
     return callR("base::besselY", args);
   }
 }
@@ -143,8 +143,8 @@ struct beta {
 
   RData send() {
     NamedArg[] args;
-    if (a.data !is null) args ~= arg("a", a);
-    if (b.data !is null) args ~= arg("b", b);
+    if (a.isSet) args ~= arg("a", a);
+    if (b.isSet) args ~= arg("b", b);
     return callR("base::beta", args);
   }
 }
@@ -156,8 +156,8 @@ struct choose {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
-    if (k.data !is null) args ~= arg("k", k);
+    if (n.isSet) args ~= arg("n", n);
+    if (k.isSet) args ~= arg("k", k);
     return callR("base::choose", args);
   }
 }
@@ -168,7 +168,7 @@ struct cos {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::cos", args);
   }
 }
@@ -179,7 +179,7 @@ struct cospi {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::cospi", args);
   }
 }
@@ -190,7 +190,7 @@ struct digamma {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::digamma", args);
   }
 }
@@ -201,7 +201,7 @@ struct factorial {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::factorial", args);
   }
 }
@@ -212,7 +212,7 @@ struct gamma {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::gamma", args);
   }
 }
@@ -224,7 +224,7 @@ struct kappa {
 
   RData send() {
     NamedArg[] args;
-    if (z.data !is null) args ~= arg("z", z);
+    if (z.isSet) args ~= arg("z", z);
     args ~= dots;
     return callR("base::kappa", args);
   }
@@ -243,11 +243,11 @@ struct kappaDefault {
 
   RData send() {
     NamedArg[] args;
-    if (z.data !is null) args ~= arg("z", z);
+    if (z.isSet) args ~= arg("z", z);
     if (exact != -1) args ~= arg("exact", exact != 0);
-    if (norm.data !is null) args ~= arg("norm", norm);
+    if (norm.isSet) args ~= arg("norm", norm);
     if (method !is null) args ~= arg("method", method);
-    if (inv_z.data !is null) args ~= arg("inv_z", inv_z);
+    if (inv_z.isSet) args ~= arg("inv_z", inv_z);
     if (triangular != -1) args ~= arg("triangular", triangular != 0);
     if (uplo !is null) args ~= arg("uplo", uplo);
     args ~= dots;
@@ -262,7 +262,7 @@ struct kappaLm {
 
   RData send() {
     NamedArg[] args;
-    if (z.data !is null) args ~= arg("z", z);
+    if (z.isSet) args ~= arg("z", z);
     args ~= dots;
     return callR("base::kappa.lm", args);
   }
@@ -275,7 +275,7 @@ struct kappaQr {
 
   RData send() {
     NamedArg[] args;
-    if (z.data !is null) args ~= arg("z", z);
+    if (z.isSet) args ~= arg("z", z);
     args ~= dots;
     return callR("base::kappa.qr", args);
   }
@@ -288,8 +288,8 @@ struct lbeta {
 
   RData send() {
     NamedArg[] args;
-    if (a.data !is null) args ~= arg("a", a);
-    if (b.data !is null) args ~= arg("b", b);
+    if (a.isSet) args ~= arg("a", a);
+    if (b.isSet) args ~= arg("b", b);
     return callR("base::lbeta", args);
   }
 }
@@ -301,8 +301,8 @@ struct lchoose {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
-    if (k.data !is null) args ~= arg("k", k);
+    if (n.isSet) args ~= arg("n", n);
+    if (k.isSet) args ~= arg("k", k);
     return callR("base::lchoose", args);
   }
 }
@@ -313,7 +313,7 @@ struct lfactorial {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::lfactorial", args);
   }
 }
@@ -324,7 +324,7 @@ struct lgamma {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::lgamma", args);
   }
 }
@@ -336,8 +336,8 @@ struct logb {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (base.data !is null) args ~= arg("base", base);
+    if (x.isSet) args ~= arg("x", x);
+    if (base.isSet) args ~= arg("base", base);
     return callR("base::logb", args);
   }
 }
@@ -349,7 +349,7 @@ struct norm {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (type !is null) args ~= arg("type", type);
     return callR("base::norm", args);
   }
@@ -361,7 +361,7 @@ struct polyroot {
 
   RData send() {
     NamedArg[] args;
-    if (z.data !is null) args ~= arg("z", z);
+    if (z.isSet) args ~= arg("z", z);
     return callR("base::polyroot", args);
   }
 }
@@ -373,7 +373,7 @@ struct psigamma {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (!isNaN(deriv)) args ~= arg("deriv", deriv);
     return callR("base::psigamma", args);
   }
@@ -389,7 +389,7 @@ struct rcond {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (norm !is null) args ~= arg("norm", norm);
     if (triangular != -1) args ~= arg("triangular", triangular != 0);
     if (uplo !is null) args ~= arg("uplo", uplo);
@@ -404,7 +404,7 @@ struct sin {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::sin", args);
   }
 }
@@ -415,7 +415,7 @@ struct sinpi {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::sinpi", args);
   }
 }
@@ -426,7 +426,7 @@ struct tan {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::tan", args);
   }
 }
@@ -437,7 +437,7 @@ struct tanpi {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::tanpi", args);
   }
 }
@@ -448,7 +448,7 @@ struct trigamma {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::trigamma", args);
   }
 }

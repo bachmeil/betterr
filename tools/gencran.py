@@ -183,9 +183,9 @@ DECL = {
     # missing required arguments still fail: R raises "argument is
     # missing" and callR turns that into a catchable Exception.
     "required": ("RData %s;", "RData %s = RData.init",
-                 "if (%s.data !is null) ", 'arg("%s", %s)'),
+                 "if (%s.isSet) ", 'arg("%s", %s)'),
     "rdata":    ("RData %s;", "RData %s = RData.init",
-                 "if (%s.data !is null) ", 'arg("%s", %s)'),
+                 "if (%s.isSet) ", 'arg("%s", %s)'),
     "double":   ("double %s = double.nan;", "double %s = double.nan",
                  "if (!isNaN(%s)) ", 'arg("%s", %s)'),
     "string":   ("string %s = null;", "string %s = null",

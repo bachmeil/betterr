@@ -7,15 +7,15 @@ void main() {
 	auto df = DataFile("unrate.csv");
 	DataFrame unrate = df.read();
 	unrate.print("Unemployment rate, monthly, Jan 2022-Jan 2023");
-	printR(unrate.classInfo);
+	printR(unrate.classInfo.x);
 	Vector u = unrate["UNRATE"];
 	u.print("Just the unemployment rate");
-	printR(u.classInfo);
+	printR(u.classInfo.x);
 	DataFrame u2 = unrate[["DATE", "UNRATE"]];
 	u2.print("This is a data frame");
 	DataFrame u3 = unrate[["UNRATE"]];
-	writeln("u3.name: ", u3.name);
-	writeln(u3.data.name);
+	/* Names are no longer bound in R (migration step 4); the old
+	 * debug prints of u3.name/u3.data.name are gone. */
 	u3.print("This is also a data frame");
 	writeln("Columns in u3: ", u3.ncol);
 	writeln("Rows in u3: ", u3.nrow);

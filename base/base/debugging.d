@@ -19,7 +19,7 @@ struct isOpen {
 
   RData send() {
     NamedArg[] args;
-    if (srcfile.data !is null) args ~= arg("srcfile", srcfile);
+    if (srcfile.isSet) args ~= arg("srcfile", srcfile);
     return callR("base::.isOpen", args);
   }
 }
@@ -33,9 +33,9 @@ struct asCharacterSrcref {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (useSource != -1) args ~= arg("useSource", useSource != 0);
-    if (to.data !is null) args ~= arg("to", to);
+    if (to.isSet) args ~= arg("to", to);
     args ~= dots;
     return callR("base::as.character.srcref", args);
   }
@@ -81,7 +81,7 @@ struct closeSrcfile {
 
   RData send() {
     NamedArg[] args;
-    if (con.data !is null) args ~= arg("con", con);
+    if (con.isSet) args ~= arg("con", con);
     args ~= dots;
     return callR("base::close.srcfile", args);
   }
@@ -94,7 +94,7 @@ struct closeSrcfilealias {
 
   RData send() {
     NamedArg[] args;
-    if (con.data !is null) args ~= arg("con", con);
+    if (con.isSet) args ~= arg("con", con);
     args ~= dots;
     return callR("base::close.srcfilealias", args);
   }
@@ -108,9 +108,9 @@ struct getSrcLines {
 
   RData send() {
     NamedArg[] args;
-    if (srcfile.data !is null) args ~= arg("srcfile", srcfile);
-    if (first.data !is null) args ~= arg("first", first);
-    if (last.data !is null) args ~= arg("last", last);
+    if (srcfile.isSet) args ~= arg("srcfile", srcfile);
+    if (first.isSet) args ~= arg("first", first);
+    if (last.isSet) args ~= arg("last", last);
     return callR("base::getSrcLines", args);
   }
 }
@@ -123,8 +123,8 @@ struct openSrcfile {
 
   RData send() {
     NamedArg[] args;
-    if (con.data !is null) args ~= arg("con", con);
-    if (line.data !is null) args ~= arg("line", line);
+    if (con.isSet) args ~= arg("con", con);
+    if (line.isSet) args ~= arg("line", line);
     args ~= dots;
     return callR("base::open.srcfile", args);
   }
@@ -138,8 +138,8 @@ struct openSrcfilealias {
 
   RData send() {
     NamedArg[] args;
-    if (con.data !is null) args ~= arg("con", con);
-    if (line.data !is null) args ~= arg("line", line);
+    if (con.isSet) args ~= arg("con", con);
+    if (line.isSet) args ~= arg("line", line);
     args ~= dots;
     return callR("base::open.srcfilealias", args);
   }
@@ -153,8 +153,8 @@ struct openSrcfilecopy {
 
   RData send() {
     NamedArg[] args;
-    if (con.data !is null) args ~= arg("con", con);
-    if (line.data !is null) args ~= arg("line", line);
+    if (con.isSet) args ~= arg("con", con);
+    if (line.isSet) args ~= arg("line", line);
     args ~= dots;
     return callR("base::open.srcfilecopy", args);
   }
@@ -167,7 +167,7 @@ struct printSrcfile {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.srcfile", args);
   }
@@ -181,7 +181,7 @@ struct printSrcref {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (useSource != -1) args ~= arg("useSource", useSource != 0);
     args ~= dots;
     return callR("base::print.srcref", args);
@@ -196,8 +196,8 @@ struct srcfile {
 
   RData send() {
     NamedArg[] args;
-    if (filename.data !is null) args ~= arg("filename", filename);
-    if (encoding.data !is null) args ~= arg("encoding", encoding);
+    if (filename.isSet) args ~= arg("filename", filename);
+    if (encoding.isSet) args ~= arg("encoding", encoding);
     if (Enc !is null) args ~= arg("Enc", Enc);
     return callR("base::srcfile", args);
   }
@@ -210,8 +210,8 @@ struct srcfilealias {
 
   RData send() {
     NamedArg[] args;
-    if (filename.data !is null) args ~= arg("filename", filename);
-    if (srcfile.data !is null) args ~= arg("srcfile", srcfile);
+    if (filename.isSet) args ~= arg("filename", filename);
+    if (srcfile.isSet) args ~= arg("srcfile", srcfile);
     return callR("base::srcfilealias", args);
   }
 }
@@ -225,9 +225,9 @@ struct srcfilecopy {
 
   RData send() {
     NamedArg[] args;
-    if (filename.data !is null) args ~= arg("filename", filename);
-    if (lines.data !is null) args ~= arg("lines", lines);
-    if (timestamp.data !is null) args ~= arg("timestamp", timestamp);
+    if (filename.isSet) args ~= arg("filename", filename);
+    if (lines.isSet) args ~= arg("lines", lines);
+    if (timestamp.isSet) args ~= arg("timestamp", timestamp);
     if (isFile != -1) args ~= arg("isFile", isFile != 0);
     return callR("base::srcfilecopy", args);
   }
@@ -240,8 +240,8 @@ struct srcref {
 
   RData send() {
     NamedArg[] args;
-    if (srcfile.data !is null) args ~= arg("srcfile", srcfile);
-    if (lloc.data !is null) args ~= arg("lloc", lloc);
+    if (srcfile.isSet) args ~= arg("srcfile", srcfile);
+    if (lloc.isSet) args ~= arg("lloc", lloc);
     return callR("base::srcref", args);
   }
 }
@@ -253,7 +253,7 @@ struct summarySrcfile {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     args ~= dots;
     return callR("base::summary.srcfile", args);
   }
@@ -267,7 +267,7 @@ struct summarySrcref {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     if (useSource != -1) args ~= arg("useSource", useSource != 0);
     args ~= dots;
     return callR("base::summary.srcref", args);

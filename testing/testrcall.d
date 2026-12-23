@@ -42,10 +42,11 @@ void main() {
   auto v = Vector([1.0, 2.0, 3.0, 4.0]);
   auto vna = Vector([1.0, 2.0, double.nan, 4.0]);
 
-  /* Basic call, result matches the evalR path */
+  /* Basic call, result matches the evalR path (the reference uses
+   * the same literal vector, so no names are needed - step 5) */
   auto m1 = callR("mean", arg("x", v));
-  checkClose("mean(v)", evalR(m1.name).scalar!double, 2.5);
-  checkClose("mean(v) vs evalR", m1.x.scalar!double, evalR("mean(" ~ v.name ~ ")").scalar!double);
+  checkClose("mean(v)", m1.x.scalar!double, 2.5);
+  checkClose("mean(v) vs evalR", m1.x.scalar!double, evalR("mean(c(1.0, 2.0, 3.0, 4.0))").scalar!double);
 
   /* Defaults: omitting na.rm lets R apply its default (FALSE) */
   auto m2 = callR("mean", arg("x", vna));
@@ -53,7 +54,7 @@ void main() {
   auto m3 = callR("mean", arg("x", vna), arg("na.rm", true));
   checkClose("mean with NA, na.rm=true", m3.x.scalar!double, 7.0/3.0);
   checkClose("mean na.rm=true vs evalR", m3.x.scalar!double,
-    evalR("mean(" ~ vna.name ~ ", na.rm=TRUE)").scalar!double);
+    evalR("mean(c(1.0, 2.0, NA, 4.0), na.rm=TRUE)").scalar!double);
 
   /* Namespace-qualified names load the package on demand */
   auto m4 = callR("stats::median", arg("x", v));
@@ -80,7 +81,7 @@ void main() {
   checkClose("rawCode argument", m5.x.scalar!double, 1.5);
   auto m6 = callR("lm", arg("formula", rawCode("y ~ x")),
     arg("data", rawCode("data.frame(y=c(1,2,3), x=c(2,4,6))")));
-  check("lm result is a list", evalR("is.list(" ~ m6.name ~ ")").scalar!int == 1);
+  check("lm result is a list", callR("is.list", arg("", m6)).as!int == 1);
 
   /* Robj arguments pass through unchanged */
   Robj robj = evalR("c(10, 20, 30)");
@@ -97,39 +98,39 @@ void main() {
   checkThrows("rawCode evaluation error", callR("identity", arg("x", rawCode("stop('raw boom')"))));
   writeln("still alive after all the errors");
 
-  /* The result is a named R variable usable from everywhere */
+  /* The result is directly usable from D; no name is bound
+   * (migration step 5 removed the name binding) */
   auto m8 = callR("rev", arg("x", v));
-  check("result name is bound in R", evalR("exists('" ~ m8.name ~ "')").scalar!int == 1);
   auto rv = Vector(m8);
   checkClose("Vector(result)[0]", rv[0], 4.0);
   checkClose("result as double via as!", callR("sum", arg("x", v)).as!double, 10.0);
 
-  /* Name uniqueness under rapid calls */
-  string[string] names;
-  int collisions = 0;
+  /* Stability under rapid calls. The old name-uniqueness check is
+   * gone - no names are bound anymore (migration step 5). */
+  int loopFails = 0;
   foreach (i; 0..5000) {
     auto r = callR("identity", arg("x", cast(double) i));
-    if (r.name in names) collisions++;
-    names[r.name] = "x";
     if (r.x.scalar!double != cast(double) i) {
-      fails++;
+      loopFails++;
       writeln("FAIL: identity loop at i=", i);
       break;
     }
   }
-  check("no name collisions in 5000 rapid calls", collisions == 0);
+  check("5000 rapid calls stable", loopFails == 0);
 
-  /* A CRAN package, differential against the evalR string path */
-  auto Dmat = Matrix(RData(evalR("matrix(c(1,0,0,1), nrow=2)"), genRName()));
+  /* A CRAN package, differential against the evalR string path.
+   * The reference call uses the same literal matrices, so no names
+   * are needed (migration step 5). */
+  auto Dmat = Matrix(RData(evalR("matrix(c(1,0,0,1), nrow=2)")));
   auto dvec = Vector([0.0, 0.0]);
-  auto Amat = Matrix(RData(evalR("matrix(c(1,1), nrow=2, ncol=1)"), genRName()));
+  auto Amat = Matrix(RData(evalR("matrix(c(1,1), nrow=2, ncol=1)")));
   auto bvec = Vector([1.0]);
   auto qp = callR("quadprog::solve.QP", arg("Dmat", Dmat), arg("dvec", dvec),
     arg("Amat", Amat), arg("bvec", bvec));
-  auto qpRef = RData(evalR("quadprog::solve.QP(" ~ Dmat.name ~ ", " ~ dvec.name ~ ", " ~
-    Amat.name ~ ", " ~ bvec.name ~ ")"), genRName());
-  auto qpSol = Vector(RData(evalR(qp.name ~ "$solution"), genRName()));
-  auto qpRefSol = Vector(RData(evalR(qpRef.name ~ "$solution"), genRName()));
+  auto qpRef = RData(evalR("quadprog::solve.QP(matrix(c(1,0,0,1), nrow=2), " ~
+    "c(0,0), matrix(c(1,1), nrow=2, ncol=1), c(1))"));
+  auto qpSol = Vector(callR("$", [arg("", qp), arg("", "solution")]));
+  auto qpRefSol = Vector(callR("$", [arg("", qpRef), arg("", "solution")]));
   checkClose("solve.QP solution[0]", qpSol[0], qpRefSol[0]);
   checkClose("solve.QP solution[1]", qpSol[1], qpRefSol[1]);
   checkClose("solve.QP solution is (0.5, 0.5)", qpSol[0], 0.5);

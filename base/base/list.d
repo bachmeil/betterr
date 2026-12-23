@@ -30,7 +30,7 @@ struct asList {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.list", args);
   }
@@ -43,7 +43,7 @@ struct asListDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.list.data.frame", args);
   }
@@ -56,7 +56,7 @@ struct asListDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.list.default", args);
   }
@@ -71,7 +71,7 @@ struct asListEnvironment {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (allNames != -1) args ~= arg("all.names", allNames != 0);
     if (sorted != -1) args ~= arg("sorted", sorted != 0);
     args ~= dots;
@@ -86,7 +86,7 @@ struct asListFactor {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.list.factor", args);
   }
@@ -99,7 +99,7 @@ struct asListFunction {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.list.function", args);
   }
@@ -111,7 +111,7 @@ struct asPairlist {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::as.pairlist", args);
   }
 }
@@ -122,7 +122,7 @@ struct isList {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.list", args);
   }
 }
@@ -133,7 +133,7 @@ struct isPairlist {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.pairlist", args);
   }
 }
@@ -168,7 +168,7 @@ struct unlist {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (recursive != -1) args ~= arg("recursive", recursive != 0);
     if (useNames != -1) args ~= arg("use.names", useNames != 0);
     return callR("base::unlist", args);

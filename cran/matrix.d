@@ -82,15 +82,13 @@ struct DenseMatrix {
 
   /* What's different about this versus this(string, long, long) is that
    * it's less efficient but you don't need to know the dimensions at
-   * compile time. */ 
+   * compile time. */
   this(string code) {
-		data.data = new RDataStorage;
-    import std.datetime;
-    auto ct = Clock.currTime().toISOString;
-    data.data.name = "x" ~ ct[0..15] ~ ct[16..$];
-    /* Necessary to do this manually because it forces it to be a symmetric matrix otherwise. */
-    data.data.x = evalR(data.name ~ ` <- ` ~ code ~ `;class(` ~ data.name ~ `) <- 'dgeMatrix';` ~ data.name);
-    data.data.refcount = 1;
+    /* Necessary to do this manually because it forces it to be a symmetric matrix otherwise.
+     * The class assignment happens inside local() so no variable is
+     * left behind in the global environment; RData preserves the
+     * result. */
+    data = RData(evalR(`local({ xx <- ` ~ code ~ `; class(xx) <- "dgeMatrix"; xx })`));
 
     int * dims = INTEGER(R_do_slot(data.x, RSymbol("Dim")));
     rows = dims[0];
@@ -103,15 +101,10 @@ struct DenseMatrix {
   }
 
   this(string code, long r, long c) {
-		data.data = new RDataStorage;
-    import std.datetime;
-    auto ct = Clock.currTime().toISOString;
-    data.data.name = "x" ~ ct[0..15] ~ ct[16..$];
-    data.data.x = evalR(data.name ~ ` <- new("dgeMatrix", x=` ~ code ~ `, Dim=c(` ~ std.conv.to!string(r) ~ `L, ` ~ std.conv.to!string(c) ~ `L))`);
-    data.data.refcount = 1;
+    data = RData(evalR(`new("dgeMatrix", x=` ~ code ~ `, Dim=c(` ~ std.conv.to!string(r) ~ `L, ` ~ std.conv.to!string(c) ~ `L))`));
     rows = r;
     cols = c;
-    ptr = REAL(R_do_slot(data.x, RSymbol("x"))); 
+    ptr = REAL(R_do_slot(data.x, RSymbol("x")));
   }
 
   double opIndex(long r, long c) {

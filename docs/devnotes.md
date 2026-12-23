@@ -1,5 +1,13 @@
 # Notes for developers
 
+> **Staleness warning:** large parts of this document describe the
+> original pre-redesign architecture (RDataStorage, name-based
+> lifetime management, `rm()` on cleanup). The current design is
+> preserve-list handles with SafeRefCounted reference counting and
+> name-free calls through `callR` — see `docs/rdata-redesign.md`
+> and the project log (sections 10-16). Treat the details below as
+> history.
+
 These notes are useful if you want to work on the betterr library itself,
 or if you want to understand how it works under the covers.
 
@@ -42,6 +50,9 @@ obviously eventually lead to running out of memory. When the reference
 count hits zero, `rm` is called inside R.
 
 The most common usage of `RData` is `RData(code)` where `code` is a
-string of R code. An example is `auto x = RData(i"mean($(var.name))".text);`.
+string of R code. An example is `auto x = RData("mean(c(1, 2, 3))");`.
+(Interpolate objects into calls with `callR` from betterr.rcall
+instead of building code strings from variable names - names are no
+longer bound in R.)
 
 

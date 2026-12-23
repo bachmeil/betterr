@@ -22,8 +22,8 @@ struct bincode {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (breaks.data !is null) args ~= arg("breaks", breaks);
+    if (x.isSet) args ~= arg("x", x);
+    if (breaks.isSet) args ~= arg("breaks", breaks);
     if (right != -1) args ~= arg("right", right != 0);
     if (includeLowest != -1) args ~= arg("include.lowest", includeLowest != 0);
     return callR("base::.bincode", args);
@@ -36,7 +36,7 @@ struct validFactor {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     return callR("base::.valid.factor", args);
   }
 }
@@ -48,7 +48,7 @@ struct addNA {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (ifany != -1) args ~= arg("ifany", ifany != 0);
     return callR("base::addNA", args);
   }
@@ -66,13 +66,13 @@ struct asDataFrameTable {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (rowNames.data !is null) args ~= arg("row.names", rowNames);
+    if (x.isSet) args ~= arg("x", x);
+    if (rowNames.isSet) args ~= arg("row.names", rowNames);
     args ~= dots;
     if (responseName !is null) args ~= arg("responseName", responseName);
     if (stringsAsFactors != -1) args ~= arg("stringsAsFactors", stringsAsFactors != 0);
     if (sep !is null) args ~= arg("sep", sep);
-    if (base.data !is null) args ~= arg("base", base);
+    if (base.isSet) args ~= arg("base", base);
     return callR("base::as.data.frame.table", args);
   }
 }
@@ -83,7 +83,7 @@ struct asFactor {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::as.factor", args);
   }
 }
@@ -94,7 +94,7 @@ struct asOrdered {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::as.ordered", args);
   }
 }
@@ -106,7 +106,7 @@ struct asTable {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.table", args);
   }
@@ -119,7 +119,7 @@ struct asTableDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.table.default", args);
   }
@@ -145,7 +145,7 @@ struct cut {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::cut", args);
   }
@@ -164,9 +164,9 @@ struct cutDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (breaks.data !is null) args ~= arg("breaks", breaks);
-    if (labels.data !is null) args ~= arg("labels", labels);
+    if (x.isSet) args ~= arg("x", x);
+    if (breaks.isSet) args ~= arg("breaks", breaks);
+    if (labels.isSet) args ~= arg("labels", labels);
     if (includeLowest != -1) args ~= arg("include.lowest", includeLowest != 0);
     if (right != -1) args ~= arg("right", right != 0);
     if (!isNaN(digLab)) args ~= arg("dig.lab", digLab);
@@ -183,7 +183,7 @@ struct droplevels {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::droplevels", args);
   }
@@ -198,9 +198,9 @@ struct droplevelsDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (except.data !is null) args ~= arg("except", except);
-    if (exclude.data !is null) args ~= arg("exclude", exclude);
+    if (x.isSet) args ~= arg("x", x);
+    if (except.isSet) args ~= arg("except", except);
+    if (exclude.isSet) args ~= arg("exclude", exclude);
     args ~= dots;
     return callR("base::droplevels.data.frame", args);
   }
@@ -214,8 +214,8 @@ struct droplevelsFactor {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (exclude.data !is null) args ~= arg("exclude", exclude);
+    if (x.isSet) args ~= arg("x", x);
+    if (exclude.isSet) args ~= arg("exclude", exclude);
     args ~= dots;
     return callR("base::droplevels.factor", args);
   }
@@ -232,12 +232,12 @@ struct factor {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (levels.data !is null) args ~= arg("levels", levels);
-    if (labels.data !is null) args ~= arg("labels", labels);
-    if (exclude.data !is null) args ~= arg("exclude", exclude);
-    if (ordered.data !is null) args ~= arg("ordered", ordered);
-    if (nmax.data !is null) args ~= arg("nmax", nmax);
+    if (x.isSet) args ~= arg("x", x);
+    if (levels.isSet) args ~= arg("levels", levels);
+    if (labels.isSet) args ~= arg("labels", labels);
+    if (exclude.isSet) args ~= arg("exclude", exclude);
+    if (ordered.isSet) args ~= arg("ordered", ordered);
+    if (nmax.isSet) args ~= arg("nmax", nmax);
     return callR("base::factor", args);
   }
 }
@@ -252,10 +252,10 @@ struct gl {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
-    if (k.data !is null) args ~= arg("k", k);
-    if (length.data !is null) args ~= arg("length", length);
-    if (labels.data !is null) args ~= arg("labels", labels);
+    if (n.isSet) args ~= arg("n", n);
+    if (k.isSet) args ~= arg("k", k);
+    if (length.isSet) args ~= arg("length", length);
+    if (labels.isSet) args ~= arg("labels", labels);
     if (ordered != -1) args ~= arg("ordered", ordered != 0);
     return callR("base::gl", args);
   }
@@ -284,7 +284,7 @@ struct isFactor {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.factor", args);
   }
 }
@@ -295,7 +295,7 @@ struct isOrdered {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.ordered", args);
   }
 }
@@ -306,7 +306,7 @@ struct isTable {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.table", args);
   }
 }
@@ -317,7 +317,7 @@ struct levels {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::levels", args);
   }
 }
@@ -328,7 +328,7 @@ struct levelsDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::levels.default", args);
   }
 }
@@ -340,7 +340,7 @@ struct MathFactor {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::Math.factor", args);
   }
@@ -352,7 +352,7 @@ struct nlevels {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::nlevels", args);
   }
 }
@@ -364,8 +364,8 @@ struct OpsFactor {
 
   RData send() {
     NamedArg[] args;
-    if (e1.data !is null) args ~= arg("e1", e1);
-    if (e2.data !is null) args ~= arg("e2", e2);
+    if (e1.isSet) args ~= arg("e1", e1);
+    if (e2.isSet) args ~= arg("e2", e2);
     return callR("base::Ops.factor", args);
   }
 }
@@ -377,8 +377,8 @@ struct OpsOrdered {
 
   RData send() {
     NamedArg[] args;
-    if (e1.data !is null) args ~= arg("e1", e1);
-    if (e2.data !is null) args ~= arg("e2", e2);
+    if (e1.isSet) args ~= arg("e1", e1);
+    if (e2.isSet) args ~= arg("e2", e2);
     return callR("base::Ops.ordered", args);
   }
 }
@@ -390,7 +390,7 @@ struct ordered {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::ordered", args);
   }
@@ -404,8 +404,8 @@ struct printSummaryTable {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (digits.data !is null) args ~= arg("digits", digits);
+    if (x.isSet) args ~= arg("x", x);
+    if (digits.isSet) args ~= arg("digits", digits);
     args ~= dots;
     return callR("base::print.summary.table", args);
   }
@@ -420,8 +420,8 @@ struct split {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (f.data !is null) args ~= arg("f", f);
+    if (x.isSet) args ~= arg("x", x);
+    if (f.isSet) args ~= arg("f", f);
     if (drop != -1) args ~= arg("drop", drop != 0);
     args ~= dots;
     return callR("base::split", args);
@@ -437,8 +437,8 @@ struct splitDataFrame {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (f.data !is null) args ~= arg("f", f);
+    if (x.isSet) args ~= arg("x", x);
+    if (f.isSet) args ~= arg("f", f);
     if (drop != -1) args ~= arg("drop", drop != 0);
     args ~= dots;
     return callR("base::split.data.frame", args);
@@ -456,8 +456,8 @@ struct splitDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (f.data !is null) args ~= arg("f", f);
+    if (x.isSet) args ~= arg("x", x);
+    if (f.isSet) args ~= arg("f", f);
     if (drop != -1) args ~= arg("drop", drop != 0);
     if (sep !is null) args ~= arg("sep", sep);
     if (lexOrder != -1) args ~= arg("lex.order", lexOrder != 0);
@@ -474,7 +474,7 @@ struct SummaryFactor {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (naRm.data !is null) args ~= arg("na.rm", naRm);
+    if (naRm.isSet) args ~= arg("na.rm", naRm);
     return callR("base::Summary.factor", args);
   }
 }
@@ -487,7 +487,7 @@ struct SummaryOrdered {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (naRm.data !is null) args ~= arg("na.rm", naRm);
+    if (naRm.isSet) args ~= arg("na.rm", naRm);
     return callR("base::Summary.ordered", args);
   }
 }
@@ -499,7 +499,7 @@ struct summaryTable {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     args ~= dots;
     return callR("base::summary.table", args);
   }
@@ -516,9 +516,9 @@ struct table {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (exclude.data !is null) args ~= arg("exclude", exclude);
+    if (exclude.isSet) args ~= arg("exclude", exclude);
     if (useNA !is null) args ~= arg("useNA", useNA);
-    if (dnn.data !is null) args ~= arg("dnn", dnn);
+    if (dnn.isSet) args ~= arg("dnn", dnn);
     if (!isNaN(deparseLevel)) args ~= arg("deparse.level", deparseLevel);
     return callR("base::table", args);
   }
@@ -532,8 +532,8 @@ struct unsplit {
 
   RData send() {
     NamedArg[] args;
-    if (value.data !is null) args ~= arg("value", value);
-    if (f.data !is null) args ~= arg("f", f);
+    if (value.isSet) args ~= arg("value", value);
+    if (f.isSet) args ~= arg("f", f);
     if (drop != -1) args ~= arg("drop", drop != 0);
     return callR("base::unsplit", args);
   }

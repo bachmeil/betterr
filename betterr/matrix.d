@@ -1,7 +1,7 @@
 module betterr.matrix;
 
 import betterr.list, betterr.rdata, betterr.vector;
-import betterr.r;
+import betterr.r, betterr.rcall;
 import std.algorithm, std.array, std.conv, std.exception;
 import std.range, std.stdio, std.traits;
 struct Matrix {
@@ -22,10 +22,14 @@ struct Matrix {
     this("matrix(0.0, nrow=" ~ r.to!string ~ ", ncol=" ~ c.to!string ~ ")");
   }
   
+  /* View constructor: shares the payload with m (migration step 3,
+   * see docs/rdata-redesign.md). The old "force a copy" line was a
+   * no-op - x[] is x in R. */
   this(Matrix m) {
-    this(m.data.name);
-    /* Force a copy */
-    this.data.x = evalR(this.name ~ "[]");
+    data = m.data;
+    rows = m.rows;
+    cols = m.cols;
+    ptr = m.ptr;
   }
  
   this(Submatrix sm) {
@@ -41,12 +45,12 @@ struct Matrix {
   }
 
   this(Vector v) {
-    this("as.matrix(" ~ v.name ~ ")");
+    this(callR("as.matrix", arg("", v)));
   }
   
   this(Vector v, long r, long c) {
     enforce(v.length == r*c, "Number of elements does not match");
-    this("matrix(" ~ v.name ~ ", nrow=" ~ r.to!string ~ ", ncol=" ~ c.to!string ~ ")");
+    this(callR("matrix", [arg("", v), arg("nrow", cast(int) r), arg("ncol", cast(int) c)]));
   }
   
   this(double[] v, long r, long c) {
@@ -57,14 +61,14 @@ struct Matrix {
     }
   }
   
+  /* View constructor: shares the payload with rd (migration step 3). */
   this(RData rd) {
-		if (Rf_isMatrix(rd.x)) {
-			this(rd.name ~ "[]");
-		} else {
-			this(rd.name);
-		}
+    data = rd;
+    rows = Rf_nrows(rd.x);
+    cols = Rf_ncols(rd.x);
+    ptr = REAL(rd.x);
   }
-  
+
   Matrix dup() {
     auto result = Matrix(this.rows, this.cols);
     foreach(ii; 0..this.rows*this.cols) {
@@ -99,33 +103,28 @@ struct Matrix {
     opIndexAssign(v, el.row, el.column);
   }
 	
-	string indexString(Vector v) {
-		return "as.integer(" ~ v.name ~ ")";
+	/* Converts a D index value to a callR argument (migration step 4,
+	 * replacing the string-building indexString family, which was only
+	 * used by opIndex). AllElements becomes a missing argument,
+	 * mirroring the old empty string. Vector indices are converted
+	 * with as.integer eagerly; the converted object is owned by
+	 * `keep` so it stays alive until the call evaluates. */
+	private NamedArg indexArg(T)(T ind, ref RData[] keep) {
+		static if (is(T == AllElements)) {
+			return arg("", missingArg());
+		} else static if (is(T == Vector)) {
+			keep ~= callR("as.integer", arg("", ind));
+			return arg("", keep[$-1].x);
+		} else static if (is(T == long[]) || is(T == int[])) {
+			return arg("", rawCode("c(" ~ ind.map!(x => to!string(x+1)).join(", ") ~ ")"));
+		} else static if (is(T == long) || is(T == int)) {
+			return arg("", cast(int)(ind + 1));
+		} else static if (is(T == SliceIndex)) {
+			return arg("", rawCode(to!string(ind.start + 1) ~ ":" ~ to!string(ind.end)));
+		} else {
+			static assert(false, "Matrix indexing: unsupported index type " ~ T.stringof);
+		}
 	}
-  
-  string indexString(long[] ind) {
-    return "c(" ~ ind.map!(x => to!string(x+1)).join(", ") ~ ")";
-	}
-
-  string indexString(int[] ind) {
-    return "c(" ~ ind.map!(x => to!string(x+1)).join(", ") ~ ")";
-	}
-
-  string indexString(long ind) {
-		return to!string(ind+1);
-	}
-	
-	string indexString(AllElements ae) {
-		return "";
-	}
-	
-  string indexString(long begin, long end) {
-    return to!string(begin+1) ~ ":" ~ to!string(end);
-  }
-  
-  string indexString(SliceIndex si) {
-    return indexString(si.start, si.end);
-  }
   
   /* Multidimensional indexing 
    * Returning a string allows long[2] to be used to specify which
@@ -144,7 +143,10 @@ struct Matrix {
 	}
   
   Matrix opIndex(T1, T2)(T1 rr, T2 cc) {
-		return Matrix(this.name ~ "[" ~ indexString(rr) ~ ", " ~ indexString(cc) ~ ", drop=FALSE]");
+		RData[] keep; // owns eagerly converted index objects (Vector indices)
+		auto a1 = indexArg(rr, keep);
+		auto a2 = indexArg(cc, keep);
+		return Matrix(callR("[", [arg("", this.data), a1, a2, arg("drop", false)]));
   }
   
   void opIndexAssign(T1, T2)(double a, T1 rr, T2 cc) {
@@ -187,35 +189,35 @@ struct Matrix {
   }
   
   Vector rowSums() {
-    return Vector("rowSums(" ~ this.data.name ~ ")");
+    return Vector(callR("rowSums", arg("", this.data)));
   }
   
   Vector colSums() {
-    return Vector("colSums(" ~ this.data.name ~ ")");
+    return Vector(callR("colSums", arg("", this.data)));
   }
   
   Vector rowMeans() {
-    return Vector("rowMeans(" ~ this.data.name ~ ")");
+    return Vector(callR("rowMeans", arg("", this.data)));
   }
   
   Vector colMeans() {
-    return Vector("colMeans(" ~ this.data.name ~ ")");
+    return Vector(callR("colMeans", arg("", this.data)));
   }
   
   Vector row(long ii) {
-		return Vector(this.data.name ~ "[" ~ to!string(ii+1) ~ ",]");
+		return Vector(callR("[", [arg("", this.data), arg("", cast(int)(ii+1)), arg("", missingArg())]));
 	}
   
   Vector column(long ii) {
-		return Vector(this.data.name ~ "[," ~ to!string(ii+1) ~ "]");
+		return Vector(callR("[", [arg("", this.data), arg("", missingArg()), arg("", cast(int)(ii+1))]));
 	}
 	
   Vector column(string name) {
-		return Vector(this.data.name ~ "[,'" ~ name ~ "']");
+		return Vector(callR("[", [arg("", this.data), arg("", missingArg()), arg("", name)]));
 	}
 	
 	Matrix columns(long c0, long c1) {
-		return Matrix(this.data.name ~ "[," ~ to!string(c0+1) ~ ":" ~ to!string(c1) ~ "]");
+		return Matrix(callR("[", [arg("", this.data), arg("", missingArg()), arg("", rawCode(to!string(c0+1) ~ ":" ~ to!string(c1)))]));
 	}
 	
 	Vector lastrow() {
@@ -280,7 +282,7 @@ auto mapRows(alias f)(Matrix m) {
  * A Vector should work though. A Vector will always be treated as a
  * matrix with one column. To treat it as a row, use v.rowMatrix. */
 Matrix matmul(Matrix x, Matrix y) {
-  return Matrix(x.name ~ "%*%" ~ y.name);
+  return Matrix(callR("%*%", [arg("", x), arg("", y)]));
 }
 
 Matrix matmul(Vector v, Matrix y) {
@@ -292,69 +294,69 @@ Matrix matmul(Matrix x, Vector v) {
 }
 
 Matrix elmul(Matrix x, Matrix y) {
-  return Matrix(x.name ~ "*" ~ y.name);
+  return Matrix(callR("*", [arg("", x), arg("", y)]));
 }
 
 Matrix plus(Matrix x, Matrix y) {
-  return Matrix(x.name ~ "+" ~ y.name);
+  return Matrix(callR("+", [arg("", x), arg("", y)]));
 }
 
 Matrix minus(Matrix x, Matrix y) {
-  return Matrix(x.name ~ "-" ~ y.name);
+  return Matrix(callR("-", [arg("", x), arg("", y)]));
 }
 
 Matrix div(Matrix x, Matrix y) {
-  return Matrix(x.name ~ "/" ~ y.name);
+  return Matrix(callR("/", [arg("", x), arg("", y)]));
 }
 
 Matrix mul(Matrix x, double y) {
-  return Matrix(x.name ~ "*" ~ y.to!string);
+  return Matrix(callR("*", [arg("", x), arg("", y)]));
 }
 
 Matrix plus(Matrix x, double y) {
-  return Matrix(x.name ~ "+" ~ y.to!string);
+  return Matrix(callR("+", [arg("", x), arg("", y)]));
 }
 
 Matrix minus(Matrix x, double y) {
-  return Matrix(x.name ~ "-" ~ y.to!string);
+  return Matrix(callR("-", [arg("", x), arg("", y)]));
 }
 
 Matrix div(Matrix x, double y) {
-  return Matrix(x.name ~ "/" ~ y.to!string);
+  return Matrix(callR("/", [arg("", x), arg("", y)]));
 }
 
 Matrix mul(double y, Matrix x) {
-  return Matrix(x.name ~ "*" ~ y.to!string);
+  return Matrix(callR("*", [arg("", y), arg("", x)]));
 }
 
 Matrix plus(double y, Matrix x) {
-  return Matrix(x.name ~ "+" ~ y.to!string);
+  return Matrix(callR("+", [arg("", y), arg("", x)]));
 }
 
 Matrix minus(double y, Matrix x) {
-  return Matrix(y.to!string ~ "-" ~ x.name);
+  return Matrix(callR("-", [arg("", y), arg("", x)]));
 }
 
 Matrix div(double y, Matrix x) {
-  return Matrix(y.to!string ~ "/" ~ x.name);
+  return Matrix(callR("/", [arg("", y), arg("", x)]));
 }
 
 Matrix t(Matrix x) {
-  return Matrix("t(" ~ x.name ~ ")");
+  return Matrix(callR("t", arg("", x)));
 }
 
 Matrix solve(Matrix x) {
-  return Matrix("solve(" ~ x.name ~ ")");
+  return Matrix(callR("solve", arg("", x)));
 }
 
 Matrix solve(Matrix x, Matrix y) {
 	enforce(x.rows == y.rows, "The first argument to solve has to be a square matrix");
-	return Matrix("solve(" ~ x.name ~ ", " ~ y.name ~ ")");
+	return Matrix(callR("solve", [arg("", x), arg("", y)]));
 }
 
 Vector solve(Matrix x, Vector y) {
 	enforce(x.rows == y.rows, "The first argument to solve has to be a square matrix");
-	return Vector("solve(" ~ x.name ~ ", " ~ y.name ~ ")");
+	return Vector(callR("solve", [arg("", x), arg("", y)]));
 }
 
 Matrix inv(Matrix x) {
@@ -362,31 +364,31 @@ Matrix inv(Matrix x) {
 }
 
 Vector diag(Matrix x) {
-  return Vector("diag(" ~ x.name ~ ")");
+  return Vector(callR("diag", arg("", x)));
 }
 
 Matrix kronecker(Matrix x, Matrix y) {
-  return Matrix("kronecker(" ~ x.name ~ "," ~ y.name ~ ")");
+  return Matrix(callR("kronecker", [arg("", x), arg("", y)]));
 }
 
 Matrix crossprod(Matrix x, Matrix y) {
-  return Matrix("crossprod(" ~ x.name ~ ", " ~ y.name ~ ")");
+  return Matrix(callR("crossprod", [arg("", x), arg("", y)]));
 }
 
 Matrix tcrossprod(Matrix x, Matrix y) {
-  return Matrix("tcrossprod(" ~ x.name ~ ", " ~ y.name ~ ")");
+  return Matrix(callR("tcrossprod", [arg("", x), arg("", y)]));
 }
 
 Matrix crossprod(Matrix x) {
-  return Matrix("crossprod(" ~ x.name ~ ")");
+  return Matrix(callR("crossprod", arg("", x)));
 }
 
 Matrix tcrossprod(Matrix x) {
-  return Matrix("tcrossprod(" ~ x.name ~ ")");
+  return Matrix(callR("tcrossprod", arg("", x)));
 }
 
 double det(Matrix x) {
-  return evalR("det(" ~ x.name ~ ")").scalar;
+  return callR("det", arg("", x)).as!double;
 }
 
 Matrix diag(long ii) {
@@ -398,27 +400,27 @@ Matrix eye(long ii) {
 }
 
 Matrix cbind(T1, T2)(T1 m, T2 v) {
-  return Matrix("cbind(" ~ m.name ~ ", " ~ v.name ~ ")");
+  return Matrix(callR("cbind", [arg("", m), arg("", v)]));
 }
 
 Matrix rbind(T1, T2)(T1 m, T2 v) {
-  return Matrix("rbind(" ~ m.name ~ ", " ~ v.name ~ ")");
+  return Matrix(callR("rbind", [arg("", m), arg("", v)]));
 }
 
 Matrix cbind(Matrix m, Vector v) {
-  return Matrix("cbind(" ~ m.name ~ ", " ~ v.name ~ ")");
+  return Matrix(callR("cbind", [arg("", m), arg("", v)]));
 }
 
 Matrix rbind(Matrix m, Vector v) {
-  return Matrix("rbind(" ~ m.name ~ ", " ~ v.name ~ ")");
+  return Matrix(callR("rbind", [arg("", m), arg("", v)]));
 }
 
 Matrix cbind(Matrix m, double[] arr) {
-  return Matrix("cbind(" ~ m.name ~ ", " ~ Vector(arr).name ~ ")");
+  return Matrix(callR("cbind", [arg("", m), arg("", Vector(arr))]));
 }
 
 Matrix rbind(Matrix m, double[] arr) {
-  return Matrix("rbind(" ~ m.name ~ ", " ~ Vector(arr).name ~ ")");
+  return Matrix(callR("rbind", [arg("", m), arg("", Vector(arr))]));
 }
 
 struct SVD {
@@ -427,7 +429,7 @@ struct SVD {
   Matrix v;
   
   this(Matrix m) {
-    auto tmp = List("svd(" ~ m.name ~ ")");
+    auto tmp = List(callR("svd", arg("", m)));
     d = Vector(tmp["d"]);
     u = Matrix(tmp["u"]);
     v = Matrix(tmp["v"]);
@@ -439,7 +441,7 @@ struct Eigen {
   Matrix vectors;
   
   this(Matrix m) {
-    auto tmp = List("eigen(" ~ m.name ~ ")");
+    auto tmp = List(callR("eigen", arg("", m)));
     values = Vector(tmp["values"]);
     vectors = Matrix(tmp["vectors"]);
   }
@@ -1153,6 +1155,15 @@ struct IntMatrix {
     rows = Rf_nrows(data.x);
     cols = Rf_ncols(data.x);
     ptr = INTEGER(data.x);
+  }
+
+  /* View constructor: shares the payload with rd (migration step 3,
+   * see docs/rdata-redesign.md). */
+  this(RData rd) {
+    data = rd;
+    rows = Rf_nrows(rd.x);
+    cols = Rf_ncols(rd.x);
+    ptr = INTEGER(rd.x);
   }
 
   this(long r, long c) {

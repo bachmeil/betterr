@@ -19,7 +19,7 @@ struct Arg {
 
   RData send() {
     NamedArg[] args;
-    if (z.data !is null) args ~= arg("z", z);
+    if (z.isSet) args ~= arg("z", z);
     return callR("base::Arg", args);
   }
 }
@@ -31,7 +31,7 @@ struct asComplex {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.complex", args);
   }
@@ -48,8 +48,8 @@ struct complex {
   RData send() {
     NamedArg[] args;
     if (!isNaN(lengthOut)) args ~= arg("length.out", lengthOut);
-    if (real_.data !is null) args ~= arg("real", real_);
-    if (imaginary.data !is null) args ~= arg("imaginary", imaginary);
+    if (real_.isSet) args ~= arg("real", real_);
+    if (imaginary.isSet) args ~= arg("imaginary", imaginary);
     if (!isNaN(modulus)) args ~= arg("modulus", modulus);
     if (!isNaN(argument)) args ~= arg("argument", argument);
     return callR("base::complex", args);
@@ -62,7 +62,7 @@ struct Conj {
 
   RData send() {
     NamedArg[] args;
-    if (z.data !is null) args ~= arg("z", z);
+    if (z.isSet) args ~= arg("z", z);
     return callR("base::Conj", args);
   }
 }
@@ -73,7 +73,7 @@ struct Im {
 
   RData send() {
     NamedArg[] args;
-    if (z.data !is null) args ~= arg("z", z);
+    if (z.isSet) args ~= arg("z", z);
     return callR("base::Im", args);
   }
 }
@@ -84,7 +84,7 @@ struct isComplex {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.complex", args);
   }
 }
@@ -95,7 +95,7 @@ struct Mod {
 
   RData send() {
     NamedArg[] args;
-    if (z.data !is null) args ~= arg("z", z);
+    if (z.isSet) args ~= arg("z", z);
     return callR("base::Mod", args);
   }
 }
@@ -106,7 +106,7 @@ struct Re {
 
   RData send() {
     NamedArg[] args;
-    if (z.data !is null) args ~= arg("z", z);
+    if (z.isSet) args ~= arg("z", z);
     return callR("base::Re", args);
   }
 }

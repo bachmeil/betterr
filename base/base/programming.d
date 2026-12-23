@@ -24,12 +24,12 @@ struct C {
 
   RData send() {
     NamedArg[] args;
-    if (NAME.data !is null) args ~= arg(".NAME", NAME);
+    if (NAME.isSet) args ~= arg(".NAME", NAME);
     args ~= dots;
     if (NAOK != -1) args ~= arg("NAOK", NAOK != 0);
     if (DUP != -1) args ~= arg("DUP", DUP != 0);
-    if (PACKAGE.data !is null) args ~= arg("PACKAGE", PACKAGE);
-    if (ENCODING.data !is null) args ~= arg("ENCODING", ENCODING);
+    if (PACKAGE.isSet) args ~= arg("PACKAGE", PACKAGE);
+    if (ENCODING.isSet) args ~= arg("ENCODING", ENCODING);
     return callR("base::.C", args);
   }
 }
@@ -42,9 +42,9 @@ struct Call {
 
   RData send() {
     NamedArg[] args;
-    if (NAME.data !is null) args ~= arg(".NAME", NAME);
+    if (NAME.isSet) args ~= arg(".NAME", NAME);
     args ~= dots;
-    if (PACKAGE.data !is null) args ~= arg("PACKAGE", PACKAGE);
+    if (PACKAGE.isSet) args ~= arg("PACKAGE", PACKAGE);
     return callR("base::.Call", args);
   }
 }
@@ -55,7 +55,7 @@ struct deparseOpts {
 
   RData send() {
     NamedArg[] args;
-    if (control.data !is null) args ~= arg("control", control);
+    if (control.isSet) args ~= arg("control", control);
     return callR("base::.deparseOpts", args);
   }
 }
@@ -67,8 +67,8 @@ struct doTrace {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
-    if (msg.data !is null) args ~= arg("msg", msg);
+    if (expr.isSet) args ~= arg("expr", expr);
+    if (msg.isSet) args ~= arg("msg", msg);
     return callR("base::.doTrace", args);
   }
 }
@@ -81,9 +81,9 @@ struct External {
 
   RData send() {
     NamedArg[] args;
-    if (NAME.data !is null) args ~= arg(".NAME", NAME);
+    if (NAME.isSet) args ~= arg(".NAME", NAME);
     args ~= dots;
-    if (PACKAGE.data !is null) args ~= arg("PACKAGE", PACKAGE);
+    if (PACKAGE.isSet) args ~= arg("PACKAGE", PACKAGE);
     return callR("base::.External", args);
   }
 }
@@ -99,12 +99,12 @@ struct Fortran {
 
   RData send() {
     NamedArg[] args;
-    if (NAME.data !is null) args ~= arg(".NAME", NAME);
+    if (NAME.isSet) args ~= arg(".NAME", NAME);
     args ~= dots;
     if (NAOK != -1) args ~= arg("NAOK", NAOK != 0);
     if (DUP != -1) args ~= arg("DUP", DUP != 0);
-    if (PACKAGE.data !is null) args ~= arg("PACKAGE", PACKAGE);
-    if (ENCODING.data !is null) args ~= arg("ENCODING", ENCODING);
+    if (PACKAGE.isSet) args ~= arg("PACKAGE", PACKAGE);
+    if (ENCODING.isSet) args ~= arg("ENCODING", ENCODING);
     return callR("base::.Fortran", args);
   }
 }
@@ -117,9 +117,9 @@ struct handleSimpleError {
 
   RData send() {
     NamedArg[] args;
-    if (h.data !is null) args ~= arg("h", h);
-    if (msg.data !is null) args ~= arg("msg", msg);
-    if (call.data !is null) args ~= arg("call", call);
+    if (h.isSet) args ~= arg("h", h);
+    if (msg.isSet) args ~= arg("msg", msg);
+    if (call.isSet) args ~= arg("call", call);
     return callR("base::.handleSimpleError", args);
   }
 }
@@ -130,7 +130,7 @@ struct LastValue {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     return callR("base::.Last.value", args);
   }
 }
@@ -144,7 +144,7 @@ struct makeMessage {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (domain.data !is null) args ~= arg("domain", domain);
+    if (domain.isSet) args ~= arg("domain", domain);
     if (appendLF != -1) args ~= arg("appendLF", appendLF != 0);
     return callR("base::.makeMessage", args);
   }
@@ -157,8 +157,8 @@ struct signalSimpleWarning {
 
   RData send() {
     NamedArg[] args;
-    if (msg.data !is null) args ~= arg("msg", msg);
-    if (call.data !is null) args ~= arg("call", call);
+    if (msg.isSet) args ~= arg("msg", msg);
+    if (call.isSet) args ~= arg("call", call);
     return callR("base::.signalSimpleWarning", args);
   }
 }
@@ -170,8 +170,8 @@ struct traceback {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (maxLines.data !is null) args ~= arg("max.lines", maxLines);
+    if (x.isSet) args ~= arg("x", x);
+    if (maxLines.isSet) args ~= arg("max.lines", maxLines);
     return callR("base::.traceback", args);
   }
 }
@@ -192,8 +192,8 @@ struct allEqual {
 
   RData send() {
     NamedArg[] args;
-    if (target.data !is null) args ~= arg("target", target);
-    if (current.data !is null) args ~= arg("current", current);
+    if (target.isSet) args ~= arg("target", target);
+    if (current.isSet) args ~= arg("current", current);
     args ~= dots;
     return callR("base::all.equal", args);
   }
@@ -209,8 +209,8 @@ struct allEqualCharacter {
 
   RData send() {
     NamedArg[] args;
-    if (target.data !is null) args ~= arg("target", target);
-    if (current.data !is null) args ~= arg("current", current);
+    if (target.isSet) args ~= arg("target", target);
+    if (current.isSet) args ~= arg("current", current);
     args ~= dots;
     if (checkAttributes != -1) args ~= arg("check.attributes", checkAttributes != 0);
     if (checkClass != -1) args ~= arg("check.class", checkClass != 0);
@@ -227,8 +227,8 @@ struct allEqualDefault {
 
   RData send() {
     NamedArg[] args;
-    if (target.data !is null) args ~= arg("target", target);
-    if (current.data !is null) args ~= arg("current", current);
+    if (target.isSet) args ~= arg("target", target);
+    if (current.isSet) args ~= arg("current", current);
     args ~= dots;
     if (checkClass != -1) args ~= arg("check.class", checkClass != 0);
     return callR("base::all.equal.default", args);
@@ -245,8 +245,8 @@ struct allEqualEnvironment {
 
   RData send() {
     NamedArg[] args;
-    if (target.data !is null) args ~= arg("target", target);
-    if (current.data !is null) args ~= arg("current", current);
+    if (target.isSet) args ~= arg("target", target);
+    if (current.isSet) args ~= arg("current", current);
     if (allNames != -1) args ~= arg("all.names", allNames != 0);
     if (evaluate != -1) args ~= arg("evaluate", evaluate != 0);
     args ~= dots;
@@ -262,8 +262,8 @@ struct allEqualEnvRefClass {
 
   RData send() {
     NamedArg[] args;
-    if (target.data !is null) args ~= arg("target", target);
-    if (current.data !is null) args ~= arg("current", current);
+    if (target.isSet) args ~= arg("target", target);
+    if (current.isSet) args ~= arg("current", current);
     args ~= dots;
     return callR("base::all.equal.envRefClass", args);
   }
@@ -278,8 +278,8 @@ struct allEqualFactor {
 
   RData send() {
     NamedArg[] args;
-    if (target.data !is null) args ~= arg("target", target);
-    if (current.data !is null) args ~= arg("current", current);
+    if (target.isSet) args ~= arg("target", target);
+    if (current.isSet) args ~= arg("current", current);
     args ~= dots;
     if (checkAttributes != -1) args ~= arg("check.attributes", checkAttributes != 0);
     return callR("base::all.equal.factor", args);
@@ -294,8 +294,8 @@ struct allEqualFormula {
 
   RData send() {
     NamedArg[] args;
-    if (target.data !is null) args ~= arg("target", target);
-    if (current.data !is null) args ~= arg("current", current);
+    if (target.isSet) args ~= arg("target", target);
+    if (current.isSet) args ~= arg("current", current);
     args ~= dots;
     return callR("base::all.equal.formula", args);
   }
@@ -310,8 +310,8 @@ struct allEqualFunction {
 
   RData send() {
     NamedArg[] args;
-    if (target.data !is null) args ~= arg("target", target);
-    if (current.data !is null) args ~= arg("current", current);
+    if (target.isSet) args ~= arg("target", target);
+    if (current.isSet) args ~= arg("current", current);
     if (checkEnvironment != -1) args ~= arg("check.environment", checkEnvironment != 0);
     args ~= dots;
     return callR("base::all.equal.function", args);
@@ -326,8 +326,8 @@ struct allEqualLanguage {
 
   RData send() {
     NamedArg[] args;
-    if (target.data !is null) args ~= arg("target", target);
-    if (current.data !is null) args ~= arg("current", current);
+    if (target.isSet) args ~= arg("target", target);
+    if (current.isSet) args ~= arg("current", current);
     args ~= dots;
     return callR("base::all.equal.language", args);
   }
@@ -343,8 +343,8 @@ struct allEqualList {
 
   RData send() {
     NamedArg[] args;
-    if (target.data !is null) args ~= arg("target", target);
-    if (current.data !is null) args ~= arg("current", current);
+    if (target.isSet) args ~= arg("target", target);
+    if (current.isSet) args ~= arg("current", current);
     args ~= dots;
     if (checkAttributes != -1) args ~= arg("check.attributes", checkAttributes != 0);
     if (useNames != -1) args ~= arg("use.names", useNames != 0);
@@ -367,12 +367,12 @@ struct allEqualNumeric {
 
   RData send() {
     NamedArg[] args;
-    if (target.data !is null) args ~= arg("target", target);
-    if (current.data !is null) args ~= arg("current", current);
-    if (tolerance.data !is null) args ~= arg("tolerance", tolerance);
-    if (scale.data !is null) args ~= arg("scale", scale);
+    if (target.isSet) args ~= arg("target", target);
+    if (current.isSet) args ~= arg("current", current);
+    if (tolerance.isSet) args ~= arg("tolerance", tolerance);
+    if (scale.isSet) args ~= arg("scale", scale);
     if (countEQ != -1) args ~= arg("countEQ", countEQ != 0);
-    if (formatFUN.data !is null) args ~= arg("formatFUN", formatFUN);
+    if (formatFUN.isSet) args ~= arg("formatFUN", formatFUN);
     args ~= dots;
     if (checkAttributes != -1) args ~= arg("check.attributes", checkAttributes != 0);
     if (checkClass != -1) args ~= arg("check.class", checkClass != 0);
@@ -392,11 +392,11 @@ struct allEqualPOSIXt {
 
   RData send() {
     NamedArg[] args;
-    if (target.data !is null) args ~= arg("target", target);
-    if (current.data !is null) args ~= arg("current", current);
+    if (target.isSet) args ~= arg("target", target);
+    if (current.isSet) args ~= arg("current", current);
     args ~= dots;
     if (!isNaN(tolerance)) args ~= arg("tolerance", tolerance);
-    if (scale.data !is null) args ~= arg("scale", scale);
+    if (scale.isSet) args ~= arg("scale", scale);
     if (checkTzone != -1) args ~= arg("check.tzone", checkTzone != 0);
     return callR("base::all.equal.POSIXt", args);
   }
@@ -412,8 +412,8 @@ struct allEqualRaw {
 
   RData send() {
     NamedArg[] args;
-    if (target.data !is null) args ~= arg("target", target);
-    if (current.data !is null) args ~= arg("current", current);
+    if (target.isSet) args ~= arg("target", target);
+    if (current.isSet) args ~= arg("current", current);
     args ~= dots;
     if (checkAttributes != -1) args ~= arg("check.attributes", checkAttributes != 0);
     if (checkClass != -1) args ~= arg("check.class", checkClass != 0);
@@ -430,7 +430,7 @@ struct allNames {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     if (functions != -1) args ~= arg("functions", functions != 0);
     if (!isNaN(maxNames)) args ~= arg("max.names", maxNames);
     if (unique != -1) args ~= arg("unique", unique != 0);
@@ -447,7 +447,7 @@ struct allVars {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     if (functions != -1) args ~= arg("functions", functions != 0);
     if (!isNaN(maxNames)) args ~= arg("max.names", maxNames);
     if (unique != -1) args ~= arg("unique", unique != 0);
@@ -461,7 +461,7 @@ struct allowInterrupts {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     return callR("base::allowInterrupts", args);
   }
 }
@@ -472,7 +472,7 @@ struct asCall {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::as.call", args);
   }
 }
@@ -484,7 +484,7 @@ struct asCharacterCondition {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.character.condition", args);
   }
@@ -497,7 +497,7 @@ struct asCharacterError {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.character.error", args);
   }
@@ -510,7 +510,7 @@ struct asExpression {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.expression", args);
   }
@@ -523,7 +523,7 @@ struct asExpressionDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.expression.default", args);
   }
@@ -536,7 +536,7 @@ struct asFunction {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::as.function", args);
   }
@@ -550,8 +550,8 @@ struct asFunctionDefault {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (x.isSet) args ~= arg("x", x);
+    if (envir.isSet) args ~= arg("envir", envir);
     args ~= dots;
     return callR("base::as.function.default", args);
   }
@@ -563,7 +563,7 @@ struct asName {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::as.name", args);
   }
 }
@@ -574,7 +574,7 @@ struct asSymbol {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::as.symbol", args);
   }
 }
@@ -587,7 +587,7 @@ struct asS3 {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     if (flag != -1) args ~= arg("flag", flag != 0);
     if (complete != -1) args ~= arg("complete", complete != 0);
     return callR("base::asS3", args);
@@ -602,7 +602,7 @@ struct asS4 {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     if (flag != -1) args ~= arg("flag", flag != 0);
     if (complete != -1) args ~= arg("complete", complete != 0);
     return callR("base::asS4", args);
@@ -619,8 +619,8 @@ struct attrAllEqual {
 
   RData send() {
     NamedArg[] args;
-    if (target.data !is null) args ~= arg("target", target);
-    if (current.data !is null) args ~= arg("current", current);
+    if (target.isSet) args ~= arg("target", target);
+    if (current.isSet) args ~= arg("current", current);
     args ~= dots;
     if (checkAttributes != -1) args ~= arg("check.attributes", checkAttributes != 0);
     if (checkNames != -1) args ~= arg("check.names", checkNames != 0);
@@ -634,7 +634,7 @@ struct body_ {
 
   RData send() {
     NamedArg[] args;
-    if (fun.data !is null) args ~= arg("fun", fun);
+    if (fun.isSet) args ~= arg("fun", fun);
     return callR("base::body", args);
   }
 }
@@ -647,8 +647,8 @@ struct bquote {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
-    if (where.data !is null) args ~= arg("where", where);
+    if (expr.isSet) args ~= arg("expr", expr);
+    if (where.isSet) args ~= arg("where", where);
     if (splice != -1) args ~= arg("splice", splice != 0);
     return callR("base::bquote", args);
   }
@@ -664,7 +664,7 @@ struct browser {
   RData send() {
     NamedArg[] args;
     if (text !is null) args ~= arg("text", text);
-    if (condition.data !is null) args ~= arg("condition", condition);
+    if (condition.isSet) args ~= arg("condition", condition);
     if (expr != -1) args ~= arg("expr", expr != 0);
     if (!isNaN(skipCalls)) args ~= arg("skipCalls", skipCalls);
     return callR("base::browser", args);
@@ -691,7 +691,7 @@ struct call {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
+    if (name.isSet) args ~= arg("name", name);
     args ~= dots;
     return callR("base::call", args);
   }
@@ -703,7 +703,7 @@ struct callCC {
 
   RData send() {
     NamedArg[] args;
-    if (fun.data !is null) args ~= arg("fun", fun);
+    if (fun.isSet) args ~= arg("fun", fun);
     return callR("base::callCC", args);
   }
 }
@@ -714,7 +714,7 @@ struct computeRestarts {
 
   RData send() {
     NamedArg[] args;
-    if (cond.data !is null) args ~= arg("cond", cond);
+    if (cond.isSet) args ~= arg("cond", cond);
     return callR("base::computeRestarts", args);
   }
 }
@@ -725,7 +725,7 @@ struct conditionCall {
 
   RData send() {
     NamedArg[] args;
-    if (c.data !is null) args ~= arg("c", c);
+    if (c.isSet) args ~= arg("c", c);
     return callR("base::conditionCall", args);
   }
 }
@@ -736,7 +736,7 @@ struct conditionCallCondition {
 
   RData send() {
     NamedArg[] args;
-    if (c.data !is null) args ~= arg("c", c);
+    if (c.isSet) args ~= arg("c", c);
     return callR("base::conditionCall.condition", args);
   }
 }
@@ -747,7 +747,7 @@ struct conditionMessage {
 
   RData send() {
     NamedArg[] args;
-    if (c.data !is null) args ~= arg("c", c);
+    if (c.isSet) args ~= arg("c", c);
     return callR("base::conditionMessage", args);
   }
 }
@@ -758,7 +758,7 @@ struct conditionMessageCondition {
 
   RData send() {
     NamedArg[] args;
-    if (c.data !is null) args ~= arg("c", c);
+    if (c.isSet) args ~= arg("c", c);
     return callR("base::conditionMessage.condition", args);
   }
 }
@@ -772,10 +772,10 @@ struct debug_ {
 
   RData send() {
     NamedArg[] args;
-    if (fun.data !is null) args ~= arg("fun", fun);
+    if (fun.isSet) args ~= arg("fun", fun);
     if (text !is null) args ~= arg("text", text);
-    if (condition.data !is null) args ~= arg("condition", condition);
-    if (signature.data !is null) args ~= arg("signature", signature);
+    if (condition.isSet) args ~= arg("condition", condition);
+    if (signature.isSet) args ~= arg("signature", signature);
     return callR("base::debug", args);
   }
 }
@@ -786,7 +786,7 @@ struct debuggingState {
 
   RData send() {
     NamedArg[] args;
-    if (on.data !is null) args ~= arg("on", on);
+    if (on.isSet) args ~= arg("on", on);
     return callR("base::debuggingState", args);
   }
 }
@@ -800,10 +800,10 @@ struct debugonce {
 
   RData send() {
     NamedArg[] args;
-    if (fun.data !is null) args ~= arg("fun", fun);
+    if (fun.isSet) args ~= arg("fun", fun);
     if (text !is null) args ~= arg("text", text);
-    if (condition.data !is null) args ~= arg("condition", condition);
-    if (signature.data !is null) args ~= arg("signature", signature);
+    if (condition.isSet) args ~= arg("condition", condition);
+    if (signature.isSet) args ~= arg("signature", signature);
     return callR("base::debugonce", args);
   }
 }
@@ -828,10 +828,10 @@ struct delayedAssign {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (value.data !is null) args ~= arg("value", value);
-    if (evalEnv.data !is null) args ~= arg("eval.env", evalEnv);
-    if (assignEnv.data !is null) args ~= arg("assign.env", assignEnv);
+    if (x.isSet) args ~= arg("x", x);
+    if (value.isSet) args ~= arg("value", value);
+    if (evalEnv.isSet) args ~= arg("eval.env", evalEnv);
+    if (assignEnv.isSet) args ~= arg("assign.env", assignEnv);
     return callR("base::delayedAssign", args);
   }
 }
@@ -846,9 +846,9 @@ struct deparse {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     if (!isNaN(widthCutoff)) args ~= arg("width.cutoff", widthCutoff);
-    if (backtick.data !is null) args ~= arg("backtick", backtick);
+    if (backtick.isSet) args ~= arg("backtick", backtick);
     if (control !is null) args ~= arg("control", control);
     if (!isNaN(nlines)) args ~= arg("nlines", nlines);
     return callR("base::deparse", args);
@@ -864,7 +864,7 @@ struct deparse1 {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     if (collapse !is null) args ~= arg("collapse", collapse);
     if (!isNaN(widthCutoff)) args ~= arg("width.cutoff", widthCutoff);
     args ~= dots;
@@ -881,10 +881,10 @@ struct doCall {
 
   RData send() {
     NamedArg[] args;
-    if (what.data !is null) args ~= arg("what", what);
-    if (args_.data !is null) args ~= arg("args", args_);
+    if (what.isSet) args ~= arg("what", what);
+    if (args_.isSet) args ~= arg("args", args_);
     if (quote != -1) args ~= arg("quote", quote != 0);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (envir.isSet) args ~= arg("envir", envir);
     return callR("base::do.call", args);
   }
 }
@@ -895,7 +895,7 @@ struct dontCheck {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::dontCheck", args);
   }
 }
@@ -908,7 +908,7 @@ struct duplicatedWarnings {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     args ~= dots;
     return callR("base::duplicated.warnings", args);
@@ -921,7 +921,7 @@ struct enquote {
 
   RData send() {
     NamedArg[] args;
-    if (cl.data !is null) args ~= arg("cl", cl);
+    if (cl.isSet) args ~= arg("cl", cl);
     return callR("base::enquote", args);
   }
 }
@@ -935,10 +935,10 @@ struct errorCondition {
 
   RData send() {
     NamedArg[] args;
-    if (message.data !is null) args ~= arg("message", message);
+    if (message.isSet) args ~= arg("message", message);
     args ~= dots;
-    if (class_.data !is null) args ~= arg("class", class_);
-    if (call.data !is null) args ~= arg("call", call);
+    if (class_.isSet) args ~= arg("class", class_);
+    if (call.isSet) args ~= arg("call", call);
     return callR("base::errorCondition", args);
   }
 }
@@ -950,8 +950,8 @@ struct Exec {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (expr.isSet) args ~= arg("expr", expr);
+    if (envir.isSet) args ~= arg("envir", envir);
     return callR("base::Exec", args);
   }
 }
@@ -974,8 +974,8 @@ struct Filter {
 
   RData send() {
     NamedArg[] args;
-    if (f.data !is null) args ~= arg("f", f);
-    if (x.data !is null) args ~= arg("x", x);
+    if (f.isSet) args ~= arg("f", f);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::Filter", args);
   }
 }
@@ -989,10 +989,10 @@ struct Find {
 
   RData send() {
     NamedArg[] args;
-    if (f.data !is null) args ~= arg("f", f);
-    if (x.data !is null) args ~= arg("x", x);
+    if (f.isSet) args ~= arg("f", f);
+    if (x.isSet) args ~= arg("x", x);
     if (right != -1) args ~= arg("right", right != 0);
-    if (nomatch.data !is null) args ~= arg("nomatch", nomatch);
+    if (nomatch.isSet) args ~= arg("nomatch", nomatch);
     return callR("base::Find", args);
   }
 }
@@ -1004,8 +1004,8 @@ struct findRestart {
 
   RData send() {
     NamedArg[] args;
-    if (name.data !is null) args ~= arg("name", name);
-    if (cond.data !is null) args ~= arg("cond", cond);
+    if (name.isSet) args ~= arg("name", name);
+    if (cond.isSet) args ~= arg("cond", cond);
     return callR("base::findRestart", args);
   }
 }
@@ -1018,8 +1018,8 @@ struct forceAndCall {
 
   RData send() {
     NamedArg[] args;
-    if (n.data !is null) args ~= arg("n", n);
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
+    if (n.isSet) args ~= arg("n", n);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
     args ~= dots;
     return callR("base::forceAndCall", args);
   }
@@ -1032,8 +1032,8 @@ struct formals {
 
   RData send() {
     NamedArg[] args;
-    if (fun.data !is null) args ~= arg("fun", fun);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (fun.isSet) args ~= arg("fun", fun);
+    if (envir.isSet) args ~= arg("envir", envir);
     return callR("base::formals", args);
   }
 }
@@ -1063,8 +1063,8 @@ struct identical {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (y.data !is null) args ~= arg("y", y);
+    if (x.isSet) args ~= arg("x", x);
+    if (y.isSet) args ~= arg("y", y);
     if (numEq != -1) args ~= arg("num.eq", numEq != 0);
     if (singleNA != -1) args ~= arg("single.NA", singleNA != 0);
     if (attribAsSet != -1) args ~= arg("attrib.as.set", attribAsSet != 0);
@@ -1082,7 +1082,7 @@ struct identity {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::identity", args);
   }
 }
@@ -1093,7 +1093,7 @@ struct invisible {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::invisible", args);
   }
 }
@@ -1105,7 +1105,7 @@ struct invokeRestart {
 
   RData send() {
     NamedArg[] args;
-    if (r.data !is null) args ~= arg("r", r);
+    if (r.isSet) args ~= arg("r", r);
     args ~= dots;
     return callR("base::invokeRestart", args);
   }
@@ -1117,7 +1117,7 @@ struct invokeRestartInteractively {
 
   RData send() {
     NamedArg[] args;
-    if (r.data !is null) args ~= arg("r", r);
+    if (r.isSet) args ~= arg("r", r);
     return callR("base::invokeRestartInteractively", args);
   }
 }
@@ -1128,7 +1128,7 @@ struct isAtomic {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.atomic", args);
   }
 }
@@ -1139,7 +1139,7 @@ struct isCall {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.call", args);
   }
 }
@@ -1150,7 +1150,7 @@ struct isExpression {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.expression", args);
   }
 }
@@ -1161,7 +1161,7 @@ struct isFinite {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.finite", args);
   }
 }
@@ -1172,7 +1172,7 @@ struct isFunction {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.function", args);
   }
 }
@@ -1183,7 +1183,7 @@ struct isInfinite {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.infinite", args);
   }
 }
@@ -1194,7 +1194,7 @@ struct isLanguage {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.language", args);
   }
 }
@@ -1205,7 +1205,7 @@ struct isName {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.name", args);
   }
 }
@@ -1216,7 +1216,7 @@ struct isNan {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.nan", args);
   }
 }
@@ -1227,7 +1227,7 @@ struct isPrimitive {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.primitive", args);
   }
 }
@@ -1238,7 +1238,7 @@ struct isRecursive {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.recursive", args);
   }
 }
@@ -1249,7 +1249,7 @@ struct isSymbol {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::is.symbol", args);
   }
 }
@@ -1261,8 +1261,8 @@ struct isdebugged {
 
   RData send() {
     NamedArg[] args;
-    if (fun.data !is null) args ~= arg("fun", fun);
-    if (signature.data !is null) args ~= arg("signature", signature);
+    if (fun.isSet) args ~= arg("fun", fun);
+    if (signature.isSet) args ~= arg("signature", signature);
     return callR("base::isdebugged", args);
   }
 }
@@ -1273,7 +1273,7 @@ struct isRestart {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::isRestart", args);
   }
 }
@@ -1284,7 +1284,7 @@ struct isS4 {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     return callR("base::isS4", args);
   }
 }
@@ -1296,7 +1296,7 @@ struct Map {
 
   RData send() {
     NamedArg[] args;
-    if (f.data !is null) args ~= arg("f", f);
+    if (f.isSet) args ~= arg("f", f);
     args ~= dots;
     return callR("base::Map", args);
   }
@@ -1310,8 +1310,8 @@ struct matchArg {
 
   RData send() {
     NamedArg[] args;
-    if (arg_.data !is null) args ~= arg("arg", arg_);
-    if (choices.data !is null) args ~= arg("choices", choices);
+    if (arg_.isSet) args ~= arg("arg", arg_);
+    if (choices.isSet) args ~= arg("choices", choices);
     if (severalOk != -1) args ~= arg("several.ok", severalOk != 0);
     return callR("base::match.arg", args);
   }
@@ -1326,10 +1326,10 @@ struct matchCall {
 
   RData send() {
     NamedArg[] args;
-    if (definition.data !is null) args ~= arg("definition", definition);
-    if (call.data !is null) args ~= arg("call", call);
+    if (definition.isSet) args ~= arg("definition", definition);
+    if (call.isSet) args ~= arg("call", call);
     if (expandDots != -1) args ~= arg("expand.dots", expandDots != 0);
-    if (envir.data !is null) args ~= arg("envir", envir);
+    if (envir.isSet) args ~= arg("envir", envir);
     return callR("base::match.call", args);
   }
 }
@@ -1341,7 +1341,7 @@ struct matchFun {
 
   RData send() {
     NamedArg[] args;
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
     if (descend != -1) args ~= arg("descend", descend != 0);
     return callR("base::match.fun", args);
   }
@@ -1356,7 +1356,7 @@ struct message {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (domain.data !is null) args ~= arg("domain", domain);
+    if (domain.isSet) args ~= arg("domain", domain);
     if (appendLF != -1) args ~= arg("appendLF", appendLF != 0);
     return callR("base::message", args);
   }
@@ -1371,10 +1371,10 @@ struct messageCondition {
 
   RData send() {
     NamedArg[] args;
-    if (message.data !is null) args ~= arg("message", message);
+    if (message.isSet) args ~= arg("message", message);
     args ~= dots;
-    if (class_.data !is null) args ~= arg("class", class_);
-    if (call.data !is null) args ~= arg("call", call);
+    if (class_.isSet) args ~= arg("class", class_);
+    if (call.isSet) args ~= arg("call", call);
     return callR("base::messageCondition", args);
   }
 }
@@ -1385,7 +1385,7 @@ struct missing {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::missing", args);
   }
 }
@@ -1404,7 +1404,7 @@ struct Negate {
 
   RData send() {
     NamedArg[] args;
-    if (f.data !is null) args ~= arg("f", f);
+    if (f.isSet) args ~= arg("f", f);
     return callR("base::Negate", args);
   }
 }
@@ -1417,7 +1417,7 @@ struct onExit {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     if (add != -1) args ~= arg("add", add != 0);
     if (after != -1) args ~= arg("after", after != 0);
     return callR("base::on.exit", args);
@@ -1433,7 +1433,7 @@ struct packageStartupMessage {
   RData send() {
     NamedArg[] args;
     args ~= dots;
-    if (domain.data !is null) args ~= arg("domain", domain);
+    if (domain.isSet) args ~= arg("domain", domain);
     if (appendLF != -1) args ~= arg("appendLF", appendLF != 0);
     return callR("base::packageStartupMessage", args);
   }
@@ -1459,10 +1459,10 @@ struct Position {
 
   RData send() {
     NamedArg[] args;
-    if (f.data !is null) args ~= arg("f", f);
-    if (x.data !is null) args ~= arg("x", x);
+    if (f.isSet) args ~= arg("f", f);
+    if (x.isSet) args ~= arg("x", x);
     if (right != -1) args ~= arg("right", right != 0);
-    if (nomatch.data !is null) args ~= arg("nomatch", nomatch);
+    if (nomatch.isSet) args ~= arg("nomatch", nomatch);
     return callR("base::Position", args);
   }
 }
@@ -1474,7 +1474,7 @@ struct printCondition {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.condition", args);
   }
@@ -1487,7 +1487,7 @@ struct printRestart {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.restart", args);
   }
@@ -1500,7 +1500,7 @@ struct printSummaryWarnings {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     args ~= dots;
     return callR("base::print.summary.warnings", args);
   }
@@ -1515,9 +1515,9 @@ struct printWarnings {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (tags.data !is null) args ~= arg("tags", tags);
-    if (header.data !is null) args ~= arg("header", header);
+    if (x.isSet) args ~= arg("x", x);
+    if (tags.isSet) args ~= arg("tags", tags);
+    if (header.isSet) args ~= arg("header", header);
     args ~= dots;
     return callR("base::print.warnings", args);
   }
@@ -1529,7 +1529,7 @@ struct quote {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     return callR("base::quote", args);
   }
 }
@@ -1556,9 +1556,9 @@ struct Reduce {
 
   RData send() {
     NamedArg[] args;
-    if (f.data !is null) args ~= arg("f", f);
-    if (x.data !is null) args ~= arg("x", x);
-    if (init.data !is null) args ~= arg("init", init);
+    if (f.isSet) args ~= arg("f", f);
+    if (x.isSet) args ~= arg("x", x);
+    if (init.isSet) args ~= arg("init", init);
     if (right != -1) args ~= arg("right", right != 0);
     if (accumulate != -1) args ~= arg("accumulate", accumulate != 0);
     if (simplify != -1) args ~= arg("simplify", simplify != 0);
@@ -1574,8 +1574,8 @@ struct regFinalizer {
 
   RData send() {
     NamedArg[] args;
-    if (e.data !is null) args ~= arg("e", e);
-    if (f.data !is null) args ~= arg("f", f);
+    if (e.isSet) args ~= arg("e", e);
+    if (f.isSet) args ~= arg("f", f);
     if (onexit != -1) args ~= arg("onexit", onexit != 0);
     return callR("base::reg.finalizer", args);
   }
@@ -1587,7 +1587,7 @@ struct restartDescription {
 
   RData send() {
     NamedArg[] args;
-    if (r.data !is null) args ~= arg("r", r);
+    if (r.isSet) args ~= arg("r", r);
     return callR("base::restartDescription", args);
   }
 }
@@ -1598,7 +1598,7 @@ struct restartFormals {
 
   RData send() {
     NamedArg[] args;
-    if (r.data !is null) args ~= arg("r", r);
+    if (r.isSet) args ~= arg("r", r);
     return callR("base::restartFormals", args);
   }
 }
@@ -1609,7 +1609,7 @@ struct return_ {
 
   RData send() {
     NamedArg[] args;
-    if (value.data !is null) args ~= arg("value", value);
+    if (value.isSet) args ~= arg("value", value);
     return callR("base::return", args);
   }
 }
@@ -1620,7 +1620,7 @@ struct returnValue {
 
   RData send() {
     NamedArg[] args;
-    if (default_.data !is null) args ~= arg("default", default_);
+    if (default_.isSet) args ~= arg("default", default_);
     return callR("base::returnValue", args);
   }
 }
@@ -1631,7 +1631,7 @@ struct signalCondition {
 
   RData send() {
     NamedArg[] args;
-    if (cond.data !is null) args ~= arg("cond", cond);
+    if (cond.isSet) args ~= arg("cond", cond);
     return callR("base::signalCondition", args);
   }
 }
@@ -1643,8 +1643,8 @@ struct simpleCondition {
 
   RData send() {
     NamedArg[] args;
-    if (message.data !is null) args ~= arg("message", message);
-    if (call.data !is null) args ~= arg("call", call);
+    if (message.isSet) args ~= arg("message", message);
+    if (call.isSet) args ~= arg("call", call);
     return callR("base::simpleCondition", args);
   }
 }
@@ -1656,8 +1656,8 @@ struct simpleError {
 
   RData send() {
     NamedArg[] args;
-    if (message.data !is null) args ~= arg("message", message);
-    if (call.data !is null) args ~= arg("call", call);
+    if (message.isSet) args ~= arg("message", message);
+    if (call.isSet) args ~= arg("call", call);
     return callR("base::simpleError", args);
   }
 }
@@ -1669,8 +1669,8 @@ struct simpleMessage {
 
   RData send() {
     NamedArg[] args;
-    if (message.data !is null) args ~= arg("message", message);
-    if (call.data !is null) args ~= arg("call", call);
+    if (message.isSet) args ~= arg("message", message);
+    if (call.isSet) args ~= arg("call", call);
     return callR("base::simpleMessage", args);
   }
 }
@@ -1682,8 +1682,8 @@ struct simpleWarning {
 
   RData send() {
     NamedArg[] args;
-    if (message.data !is null) args ~= arg("message", message);
-    if (call.data !is null) args ~= arg("call", call);
+    if (message.isSet) args ~= arg("message", message);
+    if (call.isSet) args ~= arg("call", call);
     return callR("base::simpleWarning", args);
   }
 }
@@ -1695,8 +1695,8 @@ struct standardGeneric {
 
   RData send() {
     NamedArg[] args;
-    if (f.data !is null) args ~= arg("f", f);
-    if (fdef.data !is null) args ~= arg("fdef", fdef);
+    if (f.isSet) args ~= arg("f", f);
+    if (fdef.isSet) args ~= arg("fdef", fdef);
     return callR("base::standardGeneric", args);
   }
 }
@@ -1708,8 +1708,8 @@ struct substitute {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
-    if (env.data !is null) args ~= arg("env", env);
+    if (expr.isSet) args ~= arg("expr", expr);
+    if (env.isSet) args ~= arg("env", env);
     return callR("base::substitute", args);
   }
 }
@@ -1721,7 +1721,7 @@ struct summaryWarnings {
 
   RData send() {
     NamedArg[] args;
-    if (object.data !is null) args ~= arg("object", object);
+    if (object.isSet) args ~= arg("object", object);
     args ~= dots;
     return callR("base::summary.warnings", args);
   }
@@ -1734,7 +1734,7 @@ struct suppressMessages {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     if (classes !is null) args ~= arg("classes", classes);
     return callR("base::suppressMessages", args);
   }
@@ -1746,7 +1746,7 @@ struct suppressPackageStartupMessages {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     return callR("base::suppressPackageStartupMessages", args);
   }
 }
@@ -1758,7 +1758,7 @@ struct suppressWarnings {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     if (classes !is null) args ~= arg("classes", classes);
     return callR("base::suppressWarnings", args);
   }
@@ -1770,7 +1770,7 @@ struct suspendInterrupts {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     return callR("base::suspendInterrupts", args);
   }
 }
@@ -1782,7 +1782,7 @@ struct switch_ {
 
   RData send() {
     NamedArg[] args;
-    if (EXPR.data !is null) args ~= arg("EXPR", EXPR);
+    if (EXPR.isSet) args ~= arg("EXPR", EXPR);
     args ~= dots;
     return callR("base::switch", args);
   }
@@ -1887,7 +1887,7 @@ struct Tailcall {
 
   RData send() {
     NamedArg[] args;
-    if (FUN.data !is null) args ~= arg("FUN", FUN);
+    if (FUN.isSet) args ~= arg("FUN", FUN);
     args ~= dots;
     return callR("base::Tailcall", args);
   }
@@ -1900,8 +1900,8 @@ struct topenv {
 
   RData send() {
     NamedArg[] args;
-    if (envir.data !is null) args ~= arg("envir", envir);
-    if (matchThisEnv.data !is null) args ~= arg("matchThisEnv", matchThisEnv);
+    if (envir.isSet) args ~= arg("envir", envir);
+    if (matchThisEnv.isSet) args ~= arg("matchThisEnv", matchThisEnv);
     return callR("base::topenv", args);
   }
 }
@@ -1919,13 +1919,13 @@ struct trace {
 
   RData send() {
     NamedArg[] args;
-    if (what.data !is null) args ~= arg("what", what);
-    if (tracer.data !is null) args ~= arg("tracer", tracer);
-    if (exit.data !is null) args ~= arg("exit", exit);
-    if (at.data !is null) args ~= arg("at", at);
-    if (print.data !is null) args ~= arg("print", print);
-    if (signature.data !is null) args ~= arg("signature", signature);
-    if (where.data !is null) args ~= arg("where", where);
+    if (what.isSet) args ~= arg("what", what);
+    if (tracer.isSet) args ~= arg("tracer", tracer);
+    if (exit.isSet) args ~= arg("exit", exit);
+    if (at.isSet) args ~= arg("at", at);
+    if (print.isSet) args ~= arg("print", print);
+    if (signature.isSet) args ~= arg("signature", signature);
+    if (where.isSet) args ~= arg("where", where);
     if (edit != -1) args ~= arg("edit", edit != 0);
     return callR("base::trace", args);
   }
@@ -1938,8 +1938,8 @@ struct traceback_2 {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
-    if (maxLines.data !is null) args ~= arg("max.lines", maxLines);
+    if (x.isSet) args ~= arg("x", x);
+    if (maxLines.isSet) args ~= arg("max.lines", maxLines);
     return callR("base::traceback", args);
   }
 }
@@ -1950,7 +1950,7 @@ struct tracingState {
 
   RData send() {
     NamedArg[] args;
-    if (on.data !is null) args ~= arg("on", on);
+    if (on.isSet) args ~= arg("on", on);
     return callR("base::tracingState", args);
   }
 }
@@ -1963,9 +1963,9 @@ struct try_ {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     if (silent != -1) args ~= arg("silent", silent != 0);
-    if (outFile.data !is null) args ~= arg("outFile", outFile);
+    if (outFile.isSet) args ~= arg("outFile", outFile);
     return callR("base::try", args);
   }
 }
@@ -1978,9 +1978,9 @@ struct tryCatch {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     args ~= dots;
-    if (finally_.data !is null) args ~= arg("finally", finally_);
+    if (finally_.isSet) args ~= arg("finally", finally_);
     return callR("base::tryCatch", args);
   }
 }
@@ -1992,7 +1992,7 @@ struct tryInvokeRestart {
 
   RData send() {
     NamedArg[] args;
-    if (r.data !is null) args ~= arg("r", r);
+    if (r.isSet) args ~= arg("r", r);
     args ~= dots;
     return callR("base::tryInvokeRestart", args);
   }
@@ -2005,8 +2005,8 @@ struct undebug {
 
   RData send() {
     NamedArg[] args;
-    if (fun.data !is null) args ~= arg("fun", fun);
-    if (signature.data !is null) args ~= arg("signature", signature);
+    if (fun.isSet) args ~= arg("fun", fun);
+    if (signature.isSet) args ~= arg("signature", signature);
     return callR("base::undebug", args);
   }
 }
@@ -2019,7 +2019,7 @@ struct uniqueWarnings {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     if (incomparables != -1) args ~= arg("incomparables", incomparables != 0);
     args ~= dots;
     return callR("base::unique.warnings", args);
@@ -2034,9 +2034,9 @@ struct untrace {
 
   RData send() {
     NamedArg[] args;
-    if (what.data !is null) args ~= arg("what", what);
-    if (signature.data !is null) args ~= arg("signature", signature);
-    if (where.data !is null) args ~= arg("where", where);
+    if (what.isSet) args ~= arg("what", what);
+    if (signature.isSet) args ~= arg("signature", signature);
+    if (where.isSet) args ~= arg("where", where);
     return callR("base::untrace", args);
   }
 }
@@ -2055,7 +2055,7 @@ struct warning {
     if (call_ != -1) args ~= arg("call.", call_ != 0);
     if (immediate_ != -1) args ~= arg("immediate.", immediate_ != 0);
     if (noBreaks_ != -1) args ~= arg("noBreaks.", noBreaks_ != 0);
-    if (domain.data !is null) args ~= arg("domain", domain);
+    if (domain.isSet) args ~= arg("domain", domain);
     return callR("base::warning", args);
   }
 }
@@ -2069,10 +2069,10 @@ struct warningCondition {
 
   RData send() {
     NamedArg[] args;
-    if (message.data !is null) args ~= arg("message", message);
+    if (message.isSet) args ~= arg("message", message);
     args ~= dots;
-    if (class_.data !is null) args ~= arg("class", class_);
-    if (call.data !is null) args ~= arg("call", call);
+    if (class_.isSet) args ~= arg("class", class_);
+    if (call.isSet) args ~= arg("call", call);
     return callR("base::warningCondition", args);
   }
 }
@@ -2095,7 +2095,7 @@ struct withCallingHandlers {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     args ~= dots;
     return callR("base::withCallingHandlers", args);
   }
@@ -2108,7 +2108,7 @@ struct withRestarts {
 
   RData send() {
     NamedArg[] args;
-    if (expr.data !is null) args ~= arg("expr", expr);
+    if (expr.isSet) args ~= arg("expr", expr);
     args ~= dots;
     return callR("base::withRestarts", args);
   }
@@ -2120,7 +2120,7 @@ struct withVisible {
 
   RData send() {
     NamedArg[] args;
-    if (x.data !is null) args ~= arg("x", x);
+    if (x.isSet) args ~= arg("x", x);
     return callR("base::withVisible", args);
   }
 }

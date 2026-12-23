@@ -157,6 +157,14 @@ void teardownRinC() {
 alias startR = setupRinC;
 alias closeR = teardownRinC;
 
+/* True while embedded R is running (after startR, before closeR).
+ * RData's payload destructor checks this before calling into R, so
+ * objects destroyed after closeR() are skipped instead of calling
+ * into a dead R. */
+@nogc bool rActive() {
+  return rStarted;
+}
+
 /* Adds standard site/user library directories to .libPaths() when they
  * exist but are missing. Embedded R does not pick up the site
  * libraries the way Rscript does (this bit us when funcptr lived in
@@ -1299,6 +1307,7 @@ extern (C) {
   int Rf_nrows(Robj x);
   extern __gshared Robj R_NilValue;
   alias RNil = R_NilValue;
+  extern __gshared Robj R_MissingArg;   // missing-argument marker, for calls like x[i, ]
   extern __gshared Robj R_DimSymbol;
   extern __gshared Robj	R_GlobalEnv;
   
@@ -1380,6 +1389,8 @@ extern (C) {
   Robj Rf_allocSExp(uint type);
   @nogc Robj R_tryEval(Robj e, Robj env, int * ErrorOccurred);
   void R_PreserveObject(Robj x);
+  @nogc void R_ReleaseObject(Robj x);
+  @nogc void R_removeVarFromFrame(Robj sym, Robj frame);
   int Rf_isFunction(Robj x);
   char * R_curErrorBuf();
   

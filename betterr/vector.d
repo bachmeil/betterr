@@ -1,6 +1,6 @@
 module betterr.vector;
 import betterr.matrix, betterr.rdata;
-import betterr.r;
+import betterr.r, betterr.rcall;
 import std.conv, std.exception, std.stdio, std.traits, std.utf;
 
 struct Vector {
@@ -26,18 +26,22 @@ struct Vector {
     ptr = REAL(data.x);
   }
   
+  /* View constructor: shares the payload with v instead of
+   * re-evaluating the object in R (migration step 3, see
+   * docs/rdata-redesign.md). */
   this(Vector v) {
-    this(v.data.name ~ "[]");
+    data = v.data;
+    rows = v.rows;
+    ptr = v.ptr;
   }
   
+  /* View constructor: shares the payload with rd (migration step 3). */
   this(RData rd) {
-		if (Rf_isVector(rd.x)) {
-			this(rd.name ~ "[]");
-		} else {
-			this(rd.name);
-		}
+    data = rd;
+    rows = Rf_length(rd.x);
+    ptr = REAL(rd.x);
   }
-  
+
   this(double[] v) {
     this(v.length);
     foreach(ii; 0..to!int(v.length)) {
@@ -106,7 +110,7 @@ struct Vector {
   Vector opSlice(long i, long j) {
     enforce(j <= rows, "Index out of range: index on RVector slice is too large. index=" ~ to!string(j) ~ " # rows=" ~ to!string(rows));
     enforce(i < j, "First index has to be less than second index");
-    return Vector(data.name ~ "[" ~ to!string(i+1) ~ ":" ~ to!string(j) ~ "]");
+    return Vector(callR("[", [arg("", data), arg("", rawCode(to!string(i+1) ~ ":" ~ to!string(j)))]));
   }
   
   Vector opSlice() {
@@ -168,11 +172,12 @@ struct Vector {
   }
   
   Matrix matrix() {
-		return Matrix("as.matrix(" ~ this.name ~ ")");
+		return Matrix(callR("as.matrix", arg("", this)));
 	}
 	
 	Matrix rowMatrix() {
-		return Matrix("t(as.matrix(" ~ this.name ~ "))");
+		auto m = callR("as.matrix", arg("", this));
+		return Matrix(callR("t", arg("", m)));
 	}
   
   double[] opCast(T: double[])() {
@@ -192,19 +197,19 @@ struct Vector {
   
   auto opBinary(string op)(Vector v) {
 		static if (op == "+") {
-			return Vector(this.name ~ " + " ~ v.name);
+			return Vector(callR("+", [arg("", this), arg("", v)]));
 		}
 		
 		static if (op == "-") {
-			return Vector(this.name ~ " - " ~ v.name);
+			return Vector(callR("-", [arg("", this), arg("", v)]));
 		}
 		
 		static if (op == "*") {
-			return Vector(this.name ~ " * " ~ v.name);
+			return Vector(callR("*", [arg("", this), arg("", v)]));
 		}
 		
 		static if (op == "/") {
-			return Vector(this.name ~ " / " ~ v.name);
+			return Vector(callR("/", [arg("", this), arg("", v)]));
 		}
 
     static if (op == "~") {
@@ -214,11 +219,11 @@ struct Vector {
 }
 
 Vector head(Vector v, long n=6) {
-	return Vector(`head(` ~ v.name ~ `, ` ~ n.to!string ~ `)`);
+	return Vector(callR("head", [arg("", v), arg("n", n)]));
 }
 
 Vector tail(Vector v, long n=6) {
-	return Vector(`tail(` ~ v.name ~ `, ` ~ n.to!string ~ `)`);
+	return Vector(callR("tail", [arg("", v), arg("n", n)]));
 }
 
 /* f should be able to be evaluated at any positive number
@@ -362,22 +367,23 @@ struct IntVector {
     ptr = INTEGER(data.x);
   }
   
+  /* View constructor: shares the payload with v (migration step 3). */
   this(IntVector v) {
-    this(v.data.name ~ "[]");
+    data = v.data;
+    rows = v.rows;
+    ptr = v.ptr;
   }
-  
-  /* Tempting to try to do this more efficiently, but what happens
-   * if the underlying pointer to the data changes, if for instance
-   * you change the data? There is no guarantee that the pointer will
-   * stay the same. */
+
+  /* View constructor: shares the payload with rd (migration step 3).
+   * The cached ptr goes stale if the object is replaced in R - call
+   * update() on the source RData and reconstruct, as with every
+   * constructor that caches a pointer. */
   this(RData rd) {
-		if (Rf_isVector(rd.x)) {
-			this(rd.name ~ "[]");
-		} else {
-			this(rd.name);
-		}
+    data = rd;
+    rows = Rf_length(rd.x);
+    ptr = INTEGER(rd.x);
   }
-  
+
   this(long[] v) {
     this(v.length);
     foreach(ii; 0..to!int(v.length)) {
@@ -448,7 +454,7 @@ struct IntVector {
   IntVector opSlice(long i, long j) {
     enforce(j <= rows, "Index out of range: index on RVector slice is too large. index=" ~ to!string(j) ~ " # rows=" ~ to!string(rows));
     enforce(i < j, "First index has to be less than second index");
-    return IntVector(data.name ~ "[" ~ to!string(i+1) ~ ":" ~ to!string(j) ~ "]");
+    return IntVector(callR("[", [arg("", data), arg("", rawCode(to!string(i+1) ~ ":" ~ to!string(j)))]));
   }
   
   IntVector opSlice() {
@@ -514,22 +520,20 @@ struct BoolVector {
     this("logical(" ~ r.to!string ~ ")");
   }
   
+  /* View constructor: shares the payload with v (migration step 3). */
   this(BoolVector v) {
-    this(v.data.name ~ "[]");
+    data = v.data;
+    rows = v.rows;
+    ptr = v.ptr;
   }
-  
-  /* Tempting to try to do this more efficiently, but what happens
-   * if the underlying pointer to the data changes, if for instance
-   * you change the data? There is no guarantee that the pointer will
-   * stay the same. */
+
+  /* View constructor: shares the payload with rd (migration step 3). */
   this(RData rd) {
-		if (Rf_isVector(rd.x)) {
-			this(rd.name ~ "[]");
-		} else {
-			this(rd.name);
-		}
+    data = rd;
+    rows = Rf_length(rd.x);
+    ptr = LOGICAL(rd.x);
   }
-  
+
   this(bool[] v) {
     this(v.length);
     foreach(ii; 0..to!int(v.length)) {
@@ -608,7 +612,7 @@ struct BoolVector {
   BoolVector opSlice(long i, long j) {
     enforce(j <= rows, "Index out of range: index on RVector slice is too large. index=" ~ to!string(j) ~ " # rows=" ~ to!string(rows));
     enforce(i < j, "First index has to be less than second index");
-    return BoolVector(data.name ~ "[" ~ to!string(i+1) ~ ":" ~ to!string(j) ~ "]");
+    return BoolVector(callR("[", [arg("", data), arg("", rawCode(to!string(i+1) ~ ":" ~ to!string(j)))]));
   }
   
   BoolVector opSlice() {
@@ -660,18 +664,18 @@ struct StringVector {
     this("character(" ~ r.to!string ~ ")");
   }
   
+  /* View constructor: shares the payload with v (migration step 3). */
   this(StringVector v) {
-    this(v.data.name ~ "[]");
+    data = v.data;
+    rows = v.rows;
   }
-  
+
+  /* View constructor: shares the payload with rd (migration step 3). */
   this(RData rd) {
-		if (Rf_isVector(rd.x)) {
-			this(rd.name ~ "[]");
-		} else {
-			this(rd.name);
-		}
+    data = rd;
+    rows = Rf_length(rd.x);
   }
-  
+
   this(string[] v) {
     this(v.length);
     foreach(ii; 0..to!int(v.length)) {
@@ -720,7 +724,7 @@ struct StringVector {
   StringVector opSlice(long i, long j) {
     enforce(j <= rows, "Index out of range: index on StringVector slice is too large. index=" ~ to!string(j) ~ " # rows=" ~ to!string(rows));
     enforce(i < j, "First index has to be less than second index");
-    return StringVector(data.name ~ "[" ~ to!string(i+1) ~ ":" ~ to!string(j) ~ "]");
+    return StringVector(callR("[", [arg("", data), arg("", rawCode(to!string(i+1) ~ ":" ~ to!string(j)))]));
   }
   
   StringVector opSlice() {
